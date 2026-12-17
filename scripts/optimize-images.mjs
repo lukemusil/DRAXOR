@@ -16,6 +16,9 @@ const jobs = [
   { key: "roof", file: "timber_cottage_roof_1788273742830.jpg" },
   { key: "brushed", file: "brushed_wood_texture_1788273998324.jpg" },
   { key: "wood", file: "wood_construction_1787995128643.jpg" },
+  { key: "stropCelkovy", file: "strop_celkovy_pohled.png" },
+  { key: "stropKrokve", file: "strop_priznane_krokve.png" },
+  { key: "stropHreben", file: "strop_detail_hreben.png" },
 ];
 
 const candidateWidths = [480, 768, 960, 1200, 1440];
