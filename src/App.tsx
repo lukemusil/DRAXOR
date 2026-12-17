@@ -70,6 +70,21 @@ interface GalleryItem {
   category: string;
 }
 
+const interiorCeilings: { image: ResponsiveAsset; title: string }[] = [
+  {
+    image: images.stropCelkovy,
+    title: "Dřevěný strop a podlaha z masivu – celkový pohled",
+  },
+  {
+    image: images.stropKrokve,
+    title: "Přiznané krokve, dřevěná podlaha a obklad stěny",
+  },
+  {
+    image: images.stropHreben,
+    title: "Detail hřebenového trámu a dřevěného obkladu stropu",
+  },
+];
+
 // --- Logo Component ---
 const DraxorLogo = ({ className = "h-9 w-auto" }: { className?: string }) => (
   <svg
@@ -487,6 +502,46 @@ const FeaturedProducts = () => {
             </motion.div>
           ))}
         </div>
+        {selectedCategory !== "Stavby" && (
+          <div className="mt-16 border-t border-[#1f1914] pt-12">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">
+              Interiér
+            </span>
+            <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
+              Dřevěný strop a podlaha
+            </h3>
+            <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed max-w-3xl mb-6">
+              Pohledový strop z prken s přiznanými krokvemi a podlahu z masivu vyrábíme na míru z kvalitního dřeva.
+              Čisté tesařské spoje a povrch sladěný s interiérem drží teplou, přirozenou atmosféru. Hodí se do chat i
+              do bydlení v Brně a okolí.
+            </p>
+            <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <p className="text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
+              <a
+                href="/#poptavka"
+                className="inline-flex items-center gap-2 bg-[#c59b6d] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
+              >
+                Poptat strop a podlahu
+                <ArrowRight size={16} />
+              </a>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {interiorCeilings.map((item) => (
+                <figure key={item.title} className="border border-[#221c16] bg-[#0c0c0c]">
+                  <ResponsiveImage
+                    image={item.image}
+                    alt={item.title}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <figcaption className="border-t border-[#221c16] px-4 py-3 text-sm leading-snug text-[#f5f2ed]">
+                    {item.title}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
         <p className="mt-10 text-sm text-[#b8aea2] font-light">
           Stavíme také{" "}
           <a href="/altany" className="text-[#d8a876] underline underline-offset-4">
@@ -658,6 +713,11 @@ const GallerySection = () => {
       title: "Dubové akustické lamelové panely",
       category: "Interiéry",
     },
+    ...interiorCeilings.map((item) => ({
+      image: item.image,
+      title: item.title,
+      category: "Interiéry",
+    })),
   ];
 
   return (
