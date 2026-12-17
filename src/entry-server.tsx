@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import App from "./App";
 import { images } from "./image-manifest";
 import { articles } from "./content/articles";
+import { buildCabinProductsJsonLd, cabinsPath } from "./content/cabins";
 import { htmlRoutes, resolvePage, sitemapPaths } from "./content/routes";
 import {
   analyticsHeadHtml,
@@ -109,7 +110,9 @@ export function documentMeta(url: string) {
       page.kind === "home"
         ? buildLocalBusinessJsonLd()
         : product
-          ? faqJsonLd(product)
+          ? product.path === cabinsPath
+            ? [...buildCabinProductsJsonLd(), faqJsonLd(product)]
+            : faqJsonLd(product)
           : article
             ? [articleJsonLd(article), faqJsonLd(article)]
             : null,

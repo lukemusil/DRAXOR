@@ -19,6 +19,15 @@ export type ProductPageData = {
 };
 
 const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | "gallery">> = {
+  "/chaty": {
+    buildingType: "Dřevěná chata",
+    eyebrow: "Dřevěné chaty",
+    gallery: [
+      { image: "timberHouse", alt: "Dřevěná stavba s obkladem a falcovanou střechou" },
+      { image: "roof", alt: "Rámová dřevěná chata s obkladem během stavby" },
+      { image: "brushed", alt: "Detail dřevěného obkladu" },
+    ],
+  },
   "/a-frame-chata": {
     buildingType: "A-frame chata",
     eyebrow: "Chata se štítem",

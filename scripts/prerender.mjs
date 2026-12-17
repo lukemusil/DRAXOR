@@ -114,6 +114,10 @@ fs.writeFileSync(
 );
 const blogArticles = routes.filter((route) => route.url.startsWith("/blog/"));
 const sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+if (!sitemapLocs.includes("https://draxor.cz/chaty")) {
+  console.error("Sitemap neobsahuje https://draxor.cz/chaty.");
+  process.exit(1);
+}
 if (blogArticles.length === 0) {
   if (sitemap.includes("/blog")) {
     console.error("Prázdný blog nesmí být v sitemapě.");
@@ -274,6 +278,77 @@ if (jsonLd.address || jsonLd.telephone !== "+420732527871") {
 const areas = JSON.stringify(jsonLd.areaServed || {});
 if (!areas.includes("Brno") || !areas.includes("Jihomoravský kraj")) {
   console.error("JSON-LD nemá oblast Brno a Jihomoravský kraj.");
+  process.exit(1);
+}
+
+const cabinPriceLabels = ["od 625 000 Kč", "od 1 000 000 Kč", "od 1 500 000 Kč"];
+const cabinTitles = ["Chata 25 m²", "Chata 40 m²", "Chata 60 m²"];
+const cabinNote = "Přesnou cenu spočítáme podle materiálů, provedení a vašeho pozemku.";
+const chaty = fs.readFileSync(path.join(root, "dist/chaty/index.html"), "utf8");
+for (const needle of [
+  ...cabinTitles,
+  ...cabinPriceLabels,
+  cabinNote,
+  "základní provedení",
+  "bez základové desky",
+  "Nezávazná poptávka",
+  'href="/#poptavka"',
+  "Dřevěné chaty s obkladem",
+]) {
+  if (!chaty.includes(needle)) {
+    console.error(`Stránka /chaty neobsahuje: ${needle}`);
+    process.exit(1);
+  }
+}
+if (chaty.includes("s DPH") || chaty.includes("bez DPH") || chaty.includes("highPrice")) {
+  console.error("Stránka /chaty nesmí uvádět DPH ani horní cenu.");
+  process.exit(1);
+}
+const chatyLd = [...chaty.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((match) =>
+  JSON.parse(match[1]),
+);
+const cabinProducts = chatyLd.filter((item) => item["@type"] === "Product");
+if (cabinProducts.length !== 3) {
+  console.error(`Stránka /chaty má mít 3 Product JSON-LD, má ${cabinProducts.length}.`);
+  process.exit(1);
+}
+const expectedPrices = [625000, 1000000, 1500000];
+const seenPrices = cabinProducts.map((item) => item.offers?.price).sort((a, b) => a - b);
+const seenLow = cabinProducts.map((item) => item.offers?.lowPrice).sort((a, b) => a - b);
+if (
+  seenPrices.join(",") !== expectedPrices.join(",") ||
+  seenLow.join(",") !== expectedPrices.join(",") ||
+  cabinProducts.some(
+    (item) =>
+      item.offers?.priceCurrency !== "CZK" ||
+      item.offers?.["@type"] !== "Offer" ||
+      item.brand?.["@type"] !== "Brand" ||
+      item.brand?.name !== "DRAXOR" ||
+      item.offers?.highPrice != null ||
+      item.address ||
+      item.offers?.address,
+  )
+) {
+  console.error("Product JSON-LD chat nemá schválené ceny od, měnu CZK nebo značku DRAXOR.");
+  process.exit(1);
+}
+const served = JSON.stringify(cabinProducts.map((item) => item.areaServed));
+if (!served.includes("Brno a okolí") || !served.includes("Jihomoravský kraj")) {
+  console.error("Product JSON-LD nemá oblast Brno a okolí a Jihomoravský kraj.");
+  process.exit(1);
+}
+if (!chatyLd.some((item) => item["@type"] === "FAQPage")) {
+  console.error("Stránka /chaty nemá FAQ JSON-LD.");
+  process.exit(1);
+}
+for (const needle of [...cabinTitles, ...cabinPriceLabels, cabinNote, "základní provedení", "bez základové desky", 'href="/chaty"']) {
+  if (!home.includes(needle)) {
+    console.error(`Úvodní sekce chat neobsahuje: ${needle}`);
+    process.exit(1);
+  }
+}
+if (home.includes("s DPH") || home.includes("bez DPH") || home.includes("highPrice")) {
+  console.error("Úvod nesmí uvádět DPH ani horní cenu chat.");
   process.exit(1);
 }
 

@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
+import { CabinOffers } from "../components/CabinOffers";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { articlesForProduct } from "../content/articles";
+import { cabinsPath } from "../content/cabins";
 import type { Block, ProductPageData } from "../content/products";
 import { images } from "../image-manifest";
 import { siteConfig } from "../site.config";
@@ -93,16 +95,28 @@ function Blocks({ blocks, inquiryHref }: { blocks: Block[]; inquiryHref: string 
 export function ProductPage({ product }: { product: ProductPageData }) {
   const inquiryHref = `/?typ=${encodeURIComponent(product.buildingType)}#poptavka`;
   const related = articlesForProduct(product.path);
+  const isCabins = product.path === cabinsPath;
 
   return (
     <article className="pt-32 pb-20">
       <div className="container mx-auto px-6 max-w-3xl">
         <p className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold mb-3">{product.eyebrow}</p>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight font-headline text-[#fbf8f5] mb-8">
+        <h1 className={`text-4xl md:text-5xl font-bold tracking-tight font-headline text-[#fbf8f5] ${isCabins ? "" : "mb-8"}`}>
           {product.h1}
         </h1>
-        <Blocks blocks={product.lead} inquiryHref={inquiryHref} />
+        {!isCabins && <Blocks blocks={product.lead} inquiryHref={inquiryHref} />}
       </div>
+
+      {isCabins && (
+        <>
+          <div className="container mx-auto px-6 mt-10">
+            <CabinOffers placement="page" />
+          </div>
+          <div className="container mx-auto px-6 max-w-3xl mt-16">
+            <Blocks blocks={product.lead} inquiryHref={inquiryHref} />
+          </div>
+        </>
+      )}
 
       {product.gallery.length > 0 && (
         <div className="container mx-auto px-6 mt-16">
