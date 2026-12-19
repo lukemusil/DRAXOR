@@ -378,3 +378,26 @@ if (!fs.existsSync(path.join(root, "dist/CNAME"))) {
   console.error("V dist chybí CNAME. Nasazení na draxor.cz by přišlo o vlastní doménu.");
   process.exit(1);
 }
+
+const gardenHtml = fs.readFileSync(path.join(root, "dist/zahrada/index.html"), "utf8");
+const gardenWorkHtml = fs.readFileSync(path.join(root, "dist/zahradni-prace/index.html"), "utf8");
+for (const needle of ["Zahrada", "Terasy", "Pergoly", "Zahradní práce", "Altány", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahradni-prace"', 'href="/altany"']) {
+  if (!home.includes(needle) || !gardenHtml.includes(needle)) {
+    console.error(`Úvod nebo /zahrada neobsahuje: ${needle}`);
+    process.exit(1);
+  }
+}
+if (!sitemap.includes("<loc>https://draxor.cz/zahrada</loc>") || !sitemap.includes("<loc>https://draxor.cz/zahradni-prace</loc>")) {
+  console.error("Sitemap neobsahuje /zahrada nebo /zahradni-prace.");
+  process.exit(1);
+}
+for (const needle of ["Zahradní práce", "Cena na zakázku", 'href="/#poptavka"', "Brně a okolí", "Jihomoravském kraji"]) {
+  if (!gardenWorkHtml.includes(needle)) {
+    console.error(`Stránka /zahradni-prace neobsahuje: ${needle}`);
+    process.exit(1);
+  }
+}
+if (gardenWorkHtml.includes("Kč")) {
+  console.error("Stránka /zahradni-prace nesmí uvádět číselnou cenu.");
+  process.exit(1);
+}

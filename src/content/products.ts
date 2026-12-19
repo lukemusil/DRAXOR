@@ -68,6 +68,15 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
     eyebrow: "Interiér",
     gallery: [{ image: "acoustic", alt: "Dřevěné akustické lamelové panely na akustickém filcu" }],
   },
+  "/zahradni-prace": {
+    buildingType: "Zahradní práce",
+    eyebrow: "Zahrada",
+    gallery: [
+      { image: "brushed", alt: "Kartáčovaný dřevěný povrch pro zahradní prvky na míru" },
+      { image: "wood", alt: "Příprava dřevěné konstrukce" },
+      { image: "timberHouse", alt: "Dřevěné napojení stavby na zahradu a terasu" },
+    ],
+  },
 };
 
 const fromCopy: ProductPageData[] = productCopy.map((copy) => {
