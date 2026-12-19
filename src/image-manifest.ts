@@ -695,5 +695,179 @@ export const images = {
         "width": 1152
       }
     ]
+  },
+  "chata25": {
+    "width": 1152,
+    "height": 864,
+    "avif": [
+      {
+        "src": "/images/chata25-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/chata25-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/chata25-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/chata25-1152.avif",
+        "width": 1152
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/chata25-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/chata25-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/chata25-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/chata25-1152.webp",
+        "width": 1152
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/chata25-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/chata25-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/chata25-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/chata25-1152.jpg",
+        "width": 1152
+      }
+    ]
+  },
+  "chata40": {
+    "width": 1152,
+    "height": 864,
+    "avif": [
+      {
+        "src": "/images/chata40-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/chata40-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/chata40-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/chata40-1152.avif",
+        "width": 1152
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/chata40-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/chata40-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/chata40-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/chata40-1152.webp",
+        "width": 1152
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/chata40-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/chata40-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/chata40-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/chata40-1152.jpg",
+        "width": 1152
+      }
+    ]
+  },
+  "chata60": {
+    "width": 1152,
+    "height": 864,
+    "avif": [
+      {
+        "src": "/images/chata60-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/chata60-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/chata60-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/chata60-1152.avif",
+        "width": 1152
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/chata60-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/chata60-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/chata60-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/chata60-1152.webp",
+        "width": 1152
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/chata60-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/chata60-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/chata60-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/chata60-1152.jpg",
+        "width": 1152
+      }
+    ]
   }
 } as const;

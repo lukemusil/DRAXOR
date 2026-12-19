@@ -50,8 +50,8 @@ export const cabinOffers: CabinOffer[] = [
       "Kompaktní chata na víkend ve dvou. Místo na spaní, vaření a posezení, když na pozemku nechcete velkou stavbu.",
     priceCzk: 625000,
     priceLabel: cabinPriceLabel(625000),
-    image: "roof",
-    imageAlt: "Ilustrační foto menší rámové chaty s dřevěným obkladem",
+    image: "chata25",
+    imageAlt: "Chata 25 m² s rámovou konstrukcí a obkladem z thermowoodových palubek",
   },
   {
     anchor: "chata-40",
@@ -62,8 +62,8 @@ export const cabinOffers: CabinOffer[] = [
       "Rekreační chata pro menší rodinu. Víc místa než víkendová velikost, dispozici navrhneme podle vás a podle pozemku.",
     priceCzk: 1000000,
     priceLabel: cabinPriceLabel(1000000),
-    image: "timberHouse",
-    imageAlt: "Ilustrační foto dřevěné chaty s obkladem a falcovanou střechou",
+    image: "chata40",
+    imageAlt: "Chata 40 m² s rámovou konstrukcí, obkladem z thermowoodových palubek a krytou terasou",
   },
   {
     anchor: "chata-60",
@@ -74,8 +74,8 @@ export const cabinOffers: CabinOffer[] = [
       "Prostornější chata na delší pobyt. Hodí se, když chcete víc místností, úložného prostoru a klidu pro rodinu.",
     priceCzk: 1500000,
     priceLabel: cabinPriceLabel(1500000),
-    image: "hero",
-    imageAlt: "Ilustrační foto prostornější dřevěné chaty s obkladem",
+    image: "chata60",
+    imageAlt: "Chata 60 m² s rámovou konstrukcí, obkladem z thermowoodových palubek a krytou terasou",
   },
 ];
 

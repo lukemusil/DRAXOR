@@ -21,7 +21,7 @@ function CabinCards({ placement }: { placement: "home" | "page" }) {
                   image={images[cabin.image]}
                   alt={cabin.imageAlt}
                   sizes="(min-width: 768px) 33vw, 100vw"
-                  className="aspect-video w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover"
                 />
               </a>
             ) : (
@@ -31,7 +31,7 @@ function CabinCards({ placement }: { placement: "home" | "page" }) {
                   alt={cabin.imageAlt}
                   sizes="(min-width: 768px) 33vw, 100vw"
                   priority={index === 0}
-                  className="aspect-video w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover"
                 />
               </div>
             )}
@@ -89,8 +89,8 @@ export function CabinOffers({ placement }: { placement: "home" | "page" }) {
               Dřevěné chaty s obkladem
             </h2>
             <p className="text-[#b8aea2] text-lg font-light leading-relaxed">
-              Rámové chaty ve třech velikostech. Konstrukce ze smrku KVH a BSH, fasáda z obkladu, například z modřínu
-              nebo thermowoodu. Stavíme v Brně a okolí a v Jihomoravském kraji.
+              Rámové chaty ve třech velikostech, v systému two-by-four. Fasáda z dřevěného obkladu, například z
+              thermowoodových palubek. Stavíme v Brně a okolí a v Jihomoravském kraji.
             </p>
           </div>
           {note}

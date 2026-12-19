@@ -23,9 +23,9 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
     buildingType: "Dřevěná chata",
     eyebrow: "Dřevěné chaty",
     gallery: [
-      { image: "timberHouse", alt: "Dřevěná stavba s obkladem a falcovanou střechou" },
-      { image: "roof", alt: "Rámová dřevěná chata s obkladem během stavby" },
-      { image: "brushed", alt: "Detail dřevěného obkladu" },
+      { image: "chata25", alt: "Chata 25 m² s obkladem z thermowoodových palubek" },
+      { image: "chata40", alt: "Chata 40 m² s obkladem z thermowoodových palubek a krytou terasou" },
+      { image: "chata60", alt: "Chata 60 m² s obkladem z thermowoodových palubek a krytou terasou" },
     ],
   },
   "/a-frame-chata": {

@@ -24,7 +24,7 @@ export const productCopy: ProductCopy[] = [
     "lead": [
       {
         "t": "p",
-        "text": "V Brně a okolí a v Jihomoravském kraji stavíme dřevěné chaty s obkladem. Konstrukce je rámová, ze smrkových hranolů KVH a BSH. Zvenku je dřevěný obklad, například z modřínu nebo thermowoodu. Není to srub z kulatiny: stěna má skelet, izolaci a fasádu z prken."
+        "text": "V Brně a okolí a v Jihomoravském kraji stavíme dřevěné chaty s obkladem. Konstrukce je rámová, v systému two-by-four, ze smrkových hranolů KVH a BSH. Fasádu tvoří dřevěný obklad, například thermowoodové palubky nebo modřín. Není to srub z kulatiny: stěna má skelet, izolaci a fasádu z palubek."
       },
       {
         "t": "h2",
@@ -44,7 +44,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Nosné hranoly jsou smrk KVH nebo BSH: sušené, tříděné a rozměrově klidné. Na fasádu se hodí modřín, který venku přirozeně odolává, nebo thermowood, tepelně upravené dřevo s klidnějším povrchem. Konkrétní dřevinu, skladbu stěny a izolaci volíme podle toho, jak budete chatu používat. Víkendový provoz a pobyt i v chladnějších měsících nejsou stejné zadání."
+        "text": "Nosné hranoly jsou smrk KVH nebo BSH: sušené, tříděné a rozměrově klidné. Rámová konstrukce v systému two-by-four drží stěny rovné a nechává místo na izolaci. Na fasádu se hodí thermowoodové palubky, tepelně upravené dřevo s klidnějším povrchem, nebo modřín, který venku přirozeně odolává. Konkrétní dřevinu, skladbu stěny a izolaci volíme podle toho, jak budete chatu používat. Víkendový provoz a pobyt i v chladnějších měsících nejsou stejné zadání."
       },
       {
         "t": "h2",
@@ -79,7 +79,7 @@ export const productCopy: ProductCopy[] = [
     "faqs": [
       {
         "q": "Je dřevěná chata s obkladem srub?",
-        "a": "Ne. Chata má rámovou konstrukci ze smrkových hranolů a fasádu z obkladu. Srub z kulatiny je jiný typ stavby, s jiným vzhledem i postupem."
+        "a": "Ne. Chata má rámovou konstrukci v systému two-by-four ze smrkových hranolů a fasádu z dřevěných palubek, například z thermowoodu. Srub z kulatiny je jiný typ stavby, s jiným vzhledem i postupem."
       },
       {
         "q": "Co znamená uvedená cena?",
