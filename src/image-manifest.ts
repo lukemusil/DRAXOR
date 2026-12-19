@@ -521,5 +521,179 @@ export const images = {
         "width": 896
       }
     ]
+  },
+  "stropCelkovy": {
+    "width": 1152,
+    "height": 864,
+    "avif": [
+      {
+        "src": "/images/stropCelkovy-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/stropCelkovy-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/stropCelkovy-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/stropCelkovy-1152.avif",
+        "width": 1152
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/stropCelkovy-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/stropCelkovy-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/stropCelkovy-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/stropCelkovy-1152.webp",
+        "width": 1152
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/stropCelkovy-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/stropCelkovy-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/stropCelkovy-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/stropCelkovy-1152.jpg",
+        "width": 1152
+      }
+    ]
+  },
+  "stropKrokve": {
+    "width": 1152,
+    "height": 864,
+    "avif": [
+      {
+        "src": "/images/stropKrokve-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/stropKrokve-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/stropKrokve-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/stropKrokve-1152.avif",
+        "width": 1152
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/stropKrokve-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/stropKrokve-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/stropKrokve-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/stropKrokve-1152.webp",
+        "width": 1152
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/stropKrokve-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/stropKrokve-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/stropKrokve-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/stropKrokve-1152.jpg",
+        "width": 1152
+      }
+    ]
+  },
+  "stropHreben": {
+    "width": 1152,
+    "height": 864,
+    "avif": [
+      {
+        "src": "/images/stropHreben-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/stropHreben-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/stropHreben-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/stropHreben-1152.avif",
+        "width": 1152
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/stropHreben-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/stropHreben-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/stropHreben-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/stropHreben-1152.webp",
+        "width": 1152
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/stropHreben-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/stropHreben-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/stropHreben-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/stropHreben-1152.jpg",
+        "width": 1152
+      }
+    ]
   }
 } as const;
