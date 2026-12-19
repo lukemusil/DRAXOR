@@ -19,24 +19,24 @@ export const productCopy: ProductCopy[] = [
   {
     "path": "/chaty",
     "title": "Dřevěné chaty s obkladem | Brno a okolí | DRAXOR",
-    "description": "Dřevěné chaty s obkladem v Brně a okolí. Chata 25 m² od 625 000 Kč, chata 40 m² od 1 000 000 Kč a chata 60 m² od 1 500 000 Kč.",
+    "description": "Stavíme jakoukoliv dřevěnou chatu na zakázku v Brně a okolí. Orientační příklady rozměrů: 25 m² od 625 000 Kč, 40 m² od 1 000 000 Kč a 60 m² od 1 500 000 Kč.",
     "h1": "Dřevěné chaty s obkladem v Brně a okolí",
     "lead": [
       {
         "t": "p",
-        "text": "V Brně a okolí a v Jihomoravském kraji stavíme dřevěné chaty s obkladem. Konstrukce je rámová, v systému two-by-four, ze smrkových hranolů KVH a BSH. Fasádu tvoří dřevěný obklad, například thermowoodové palubky nebo modřín. Není to srub z kulatiny: stěna má skelet, izolaci a fasádu z palubek."
+        "text": "V Brně a okolí a v Jihomoravském kraji stavíme jakoukoliv dřevěnou chatu na zakázku. Rozměr, půdorys, dispozici i obklad navrhneme přesně podle pozemku a vašeho přání. Konstrukce je rámová, v systému two-by-four, ze smrkových hranolů KVH a BSH. Fasádu tvoří dřevěný obklad, například thermowoodové palubky nebo modřín. Není to srub z kulatiny: stěna má skelet, izolaci a fasádu z palubek."
       },
       {
         "t": "h2",
-        "text": "K čemu se velikosti hodí"
+        "text": "Jakoukoliv chatu na zakázku"
       },
       {
         "t": "p",
-        "text": "Chata 25 m² je víkendová. Stačí, když jezdíte ve dvou a chcete spaní, vaření a posezení bez velké stavby na pozemku. Chata 40 m² je rekreační, s větším obytným prostorem pro menší rodinu. Chata 60 m² je prostornější a hodí se na delší pobyt, když potřebujete víc místností a úložného prostoru."
+        "text": "Nestavíme uzavřenou řadu modelů. Chatu navrhneme v rozměru, který sedí na pozemek a na to, jak ji budete používat: na víkend, na rekreaci, nebo na delší pobyt. Dispozici, terasu i vybavení ladíme individuálně."
       },
       {
         "t": "p",
-        "text": "Tři velikosti v kartách jsou výchozí. Dispozici, terasu i to, jestli bude chata spíš na víkendy, nebo i mimo sezonu, navrhneme podle vás a podle pozemku."
+        "text": "Karty s rozměry 25 m², 40 m² a 60 m² jsou jen orientační příklady. Ukazují, od jaké částky se u základního provedení dá začít. Nejsou to jediné rozměry, které umíme postavit."
       },
       {
         "t": "h2",
@@ -87,7 +87,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "q": "Dá se velikost nebo dispozice změnit?",
-        "a": "Ano. 25, 40 a 60 m² jsou výchozí velikosti. Dispozici, obklad i míru izolace upravíme podle způsobu užívání a podle pozemku."
+        "a": "Ano. Stavíme jakoukoliv chatu na zakázku. Rozměry 25, 40 a 60 m² jsou jen orientační příklady k ceně od. Dispozici, obklad i míru izolace navrhneme podle způsobu užívání a podle pozemku."
       },
       {
         "q": "Na čem chata stojí?",
@@ -105,7 +105,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Pošlete pár vět o pozemku a o tom, jestli chcete víkendovou, rekreační, nebo prostornější chatu. Ozveme se s nezávaznou nabídkou. Zavolejte na **+420 732 527 871** nebo vyplňte poptávkový formulář."
+        "text": "Pošlete pár vět o pozemku a o tom, jak má chata sloužit. Rozměr, půdorys i dispozici navrhneme na zakázku. Ozveme se s nezávaznou nabídkou. Zavolejte na **+420 732 527 871** nebo vyplňte poptávkový formulář."
       }
     ]
   },

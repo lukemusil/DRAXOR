@@ -13,6 +13,8 @@ export type GardenItem = {
   imageAlt: string;
   priceLabel?: string;
   linkLabel: string;
+  ctaHref?: string;
+  ctaLabel?: string;
 };
 
 export const gardenItems: GardenItem[] = [
@@ -57,11 +59,24 @@ export const gardenItems: GardenItem[] = [
     imageAlt: "Tesařská dřevěná konstrukce při stavbě",
     linkLabel: "Více o altánech",
   },
+  {
+    id: "zahradni-architektura",
+    title: "Zahradní architektura",
+    description:
+      "Dřevěné prvky zahradní architektury na míru: altány, pergoly, terasy, vyvýšené záhony, ploty, dřevěné chodníky, posezení a úpravy zahrad v Brně a okolí.",
+    href: gardenWorkPath,
+    image: images.roof,
+    imageAlt: "Dřevěná stavba s obkladem při realizaci zahradní architektury",
+    priceLabel: "Cena na zakázku",
+    linkLabel: "Více o zahradních pracích",
+    ctaHref: "/#poptavka",
+    ctaLabel: "Nezávazná poptávka",
+  },
 ];
 
 export const gardenSeo = {
   title: "Zahrada – terasy, pergoly, altány a zahradní práce | DRAXOR",
   description:
-    "Zahradní stavby DRAXOR z Brna: terasy, pergoly, altány a zahradní práce na míru v Brně a okolí a v Jihomoravském kraji.",
+    "Zahradní stavby DRAXOR z Brna: terasy, pergoly, altány, zahradní práce a zahradní architektura na míru v Brně a okolí a v Jihomoravském kraji.",
   h1: "Zahrada",
 } as const;

@@ -4,7 +4,7 @@ import { gardenItems, gardenSeo } from "../content/garden";
 
 export function GardenCards() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {gardenItems.map((item) => (
         <article key={item.id} className="group flex flex-col border border-[#221c16] bg-[#0c0c0c]">
           <a href={item.href} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
@@ -31,6 +31,14 @@ export function GardenCards() {
               <span>{item.linkLabel}</span>
               <ArrowRight size={14} />
             </a>
+            {item.ctaHref && item.ctaLabel && (
+              <a
+                href={item.ctaHref}
+                className="mt-4 inline-flex items-center justify-center bg-[#c59b6d] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
+              >
+                {item.ctaLabel}
+              </a>
+            )}
           </div>
         </article>
       ))}
@@ -45,8 +53,8 @@ export function GardenPage() {
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Brno a okolí</p>
         <h1 className="mb-6 text-4xl font-bold tracking-tight font-headline text-[#fbf8f5] md:text-5xl">{gardenSeo.h1}</h1>
         <p className="mb-10 max-w-3xl text-base leading-relaxed font-light text-[#d6cec3]">
-          Terasy, pergoly, altány a zahradní práce držíme jako samostatné položky. Každá má vlastní stránku, vlastní
-          zadání a cenu podle konkrétního pozemku. Stavíme v Brně a okolí a v Jihomoravském kraji.
+          Terasy, pergoly, altány, zahradní práce a zahradní architekturu vedeme v kategorii Zahrada. Zadání i cenu
+          domluvíme podle konkrétního pozemku. Stavíme v Brně a okolí a v Jihomoravském kraji.
         </p>
         <GardenCards />
         <div className="mt-12 flex flex-col items-start gap-4 border border-[#221c16] bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:justify-between">
