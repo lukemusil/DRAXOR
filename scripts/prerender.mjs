@@ -351,6 +351,29 @@ if (home.includes("s DPH") || home.includes("bez DPH") || home.includes("highPri
   console.error("Úvod nesmí uvádět DPH ani horní cenu chat.");
   process.exit(1);
 }
+const cabinCatalogPhrases = ["tři velikosti", "Tři velikosti", "třech velikostech", "tři druhy", "tři varianty", "tři typy", "výchozí velikosti"];
+for (const phrase of cabinCatalogPhrases) {
+  if (home.includes(phrase) || chaty.includes(phrase)) {
+    console.error(`Text nesmí nabízet chaty jako uzavřenou řadu: ${phrase}`);
+    process.exit(1);
+  }
+}
+if (!home.includes("jakoukoliv chatu na zakázku") || !chaty.includes("jakoukoliv dřevěnou chatu na zakázku")) {
+  console.error("Chybí věta, že stavíme jakoukoliv chatu na zakázku.");
+  process.exit(1);
+}
+if (!home.includes('id="drevene-chaty"') || !home.includes('href="/a-frame-chata"')) {
+  console.error("Úvod má mít chaty v produktech a odkazy na ostatní stavby mají zůstat dostupné.");
+  process.exit(1);
+}
+if (home.includes("Designová A-frame chata Alpin</a>") || home.includes("Moderní srubový dům Harmonie</a>") || home.includes("Moderní dřevostavba na míru</a>")) {
+  console.error("Úvodní kategorie Stavby má ukazovat chaty, ne staré karty A-frame, srubu a dřevostavby.");
+  process.exit(1);
+}
+if (!home.includes("Zahradní architektura") || !home.includes("Cena na zakázku") || !home.includes('href="/#poptavka"')) {
+  console.error("Úvodní kategorie Zahrada nemá zahradní architekturu s cenou na zakázku a poptávkou.");
+  process.exit(1);
+}
 
 const clientJs = fs
   .readdirSync(path.join(root, "dist/assets"))
@@ -381,7 +404,7 @@ if (!fs.existsSync(path.join(root, "dist/CNAME"))) {
 
 const gardenHtml = fs.readFileSync(path.join(root, "dist/zahrada/index.html"), "utf8");
 const gardenWorkHtml = fs.readFileSync(path.join(root, "dist/zahradni-prace/index.html"), "utf8");
-for (const needle of ["Zahrada", "Terasy", "Pergoly", "Zahradní práce", "Altány", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahradni-prace"', 'href="/altany"']) {
+for (const needle of ["Zahrada", "Terasy", "Pergoly", "Zahradní práce", "Zahradní architektura", "Altány", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahradni-prace"', 'href="/altany"']) {
   if (!home.includes(needle) || !gardenHtml.includes(needle)) {
     console.error(`Úvod nebo /zahrada neobsahuje: ${needle}`);
     process.exit(1);

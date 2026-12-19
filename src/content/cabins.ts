@@ -45,9 +45,9 @@ export const cabinOffers: CabinOffer[] = [
     anchor: "chata-25",
     title: "Chata 25 m²",
     area: "25 m²",
-    use: "Víkendová chata",
+    use: "Orientační příklad",
     description:
-      "Kompaktní chata na víkend ve dvou. Místo na spaní, vaření a posezení, když na pozemku nechcete velkou stavbu.",
+      "Příklad menšího rozměru kolem 25 m². Chatu stavíme na zakázku: rozměr, půdorys, dispozici i obklad podle pozemku a vašeho přání.",
     priceCzk: 625000,
     priceLabel: cabinPriceLabel(625000),
     image: "chata25",
@@ -57,9 +57,9 @@ export const cabinOffers: CabinOffer[] = [
     anchor: "chata-40",
     title: "Chata 40 m²",
     area: "40 m²",
-    use: "Rekreační chata",
+    use: "Orientační příklad",
     description:
-      "Rekreační chata pro menší rodinu. Víc místa než víkendová velikost, dispozici navrhneme podle vás a podle pozemku.",
+      "Příklad rozměru kolem 40 m². Není to pevný model. Jakoukoliv chatu navrhneme na zakázku podle pozemku a vašeho přání.",
     priceCzk: 1000000,
     priceLabel: cabinPriceLabel(1000000),
     image: "chata40",
@@ -69,9 +69,9 @@ export const cabinOffers: CabinOffer[] = [
     anchor: "chata-60",
     title: "Chata 60 m²",
     area: "60 m²",
-    use: "Prostorná chata",
+    use: "Orientační příklad",
     description:
-      "Prostornější chata na delší pobyt. Hodí se, když chcete víc místností, úložného prostoru a klidu pro rodinu.",
+      "Příklad rozměru kolem 60 m². Větší i menší chatu postavíme na zakázku, s půdorysem a dispozicí podle pozemku.",
     priceCzk: 1500000,
     priceLabel: cabinPriceLabel(1500000),
     image: "chata60",
@@ -85,7 +85,7 @@ function cabinImageUrl(image: ImageKey): string {
   return `${siteConfig.siteUrl}${src}`;
 }
 
-/** Product + Offer pro tři chaty. Bez adresy, bez horní ceny. */
+/** Product + Offer pro orientační příklady rozměrů chaty. Bez adresy, bez horní ceny. */
 export function buildCabinProductsJsonLd(): Record<string, unknown>[] {
   return cabinOffers.map((cabin) => {
     const url = `${siteConfig.siteUrl}${cabinsPath}#${cabin.anchor}`;

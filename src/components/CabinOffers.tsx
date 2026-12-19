@@ -77,38 +77,34 @@ export function CabinOffers({ placement }: { placement: "home" | "page" }) {
 
   if (placement === "home") {
     return (
-      <section
-        id="drevene-chaty"
-        data-cabin-offers="home"
-        className="py-24 bg-black text-[#f5f2ed] border-t border-[#1f1914]"
-      >
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mb-8">
-            <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">Brno a okolí</span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
-              Dřevěné chaty s obkladem
-            </h2>
-            <p className="text-[#b8aea2] text-lg font-light leading-relaxed">
-              Rámové chaty ve třech velikostech, v systému two-by-four. Fasáda z dřevěného obkladu, například z
-              thermowoodových palubek. Stavíme v Brně a okolí a v Jihomoravském kraji.
-            </p>
-          </div>
-          {note}
-          <CabinCards placement="home" />
-          <p className="mt-8 text-sm font-light text-[#b8aea2]">
-            <a href={cabinsPath} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
-              Více o dřevěných chatách
-            </a>
+      <div id="drevene-chaty" data-cabin-offers="home" className="mb-12">
+        <div className="max-w-3xl mb-8">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">Stavby</span>
+          <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
+            Dřevěné chaty na zakázku
+          </h3>
+          <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed">
+            Stavíme jakoukoliv chatu na zakázku. Rozměr, půdorys, dispozici i obklad navrhneme podle pozemku a vašeho
+            přání. Konstrukce je rámová, v systému two-by-four, fasáda z dřevěného obkladu, například z thermowoodových
+            palubek. Karty níže jsou orientační příklady rozměrů s cenou od. Stavíme v Brně a okolí a v Jihomoravském
+            kraji.
           </p>
         </div>
-      </section>
+        {note}
+        <CabinCards placement="home" />
+        <p className="mt-8 text-sm font-light text-[#b8aea2]">
+          <a href={cabinsPath} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+            Více o dřevěných chatách
+          </a>
+        </p>
+      </div>
     );
   }
 
   return (
     <div id="velikosti-chat" data-cabin-offers="page">
       <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] mb-6">
-        Tři velikosti
+        Orientační příklady rozměrů
       </h2>
       {note}
       <CabinCards placement="page" />

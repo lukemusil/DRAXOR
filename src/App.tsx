@@ -346,35 +346,6 @@ const FeaturedProducts = () => {
 
   const products: Product[] = [
     {
-      id: "prod-aframe",
-      title: "Designová A-frame chata Alpin",
-      description: "Ikonická architektura na kompaktní ploše ~50 m². Štítové prosklení, obytné podkroví, masivní dřevěné trámy a terasa pro moderní glamping či rekreaci.",
-      category: "Stavby",
-      image: images.aframe,
-      tag: "50 m²",
-      buildingType: "A-frame chata",
-      href: "/a-frame-chata",
-    },
-    {
-      id: "prod-5",
-      title: "Moderní srubový dům Harmonie",
-      description: "Kompaktní luxusní srub o výměře ~50 m² z poctivé severské kulatiny s panoramatickým prosklením, krbem a krytou vyhlídkovou terasou.",
-      category: "Stavby",
-      image: images.srub,
-      tag: "50 m²",
-      buildingType: "Srub",
-      href: "/srub",
-    },
-    {
-      id: "prod-1",
-      title: "Moderní dřevostavba na míru",
-      description: "Zakázková nízkoenergetická dřevostavba s precizní falcovanou střechou, modřínovou fasádou a velkoformátovým prosklením.",
-      category: "Stavby",
-      image: images.timberHouse,
-      buildingType: "Dřevostavba",
-      href: "/drevostavby",
-    },
-    {
       id: "prod-2",
       title: "Dubové akustické panely",
       description: "Zlepšete akustiku a estetiku svého interiéru s prémiovými lamelovými panely na akustickém filcu.",
@@ -457,7 +428,8 @@ const FeaturedProducts = () => {
           </div>
         </div>
 
-        {selectedCategory !== "Zahrada" && (
+        {(selectedCategory === "all" || selectedCategory === "Stavby") && <CabinOffers placement="home" />}
+        {selectedCategory !== "Zahrada" && filtered.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {filtered.map((product, index) => (
             <motion.div
@@ -518,8 +490,8 @@ const FeaturedProducts = () => {
               Zahrada
             </h3>
             <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed max-w-3xl mb-8">
-              Terasy, pergoly, zahradní práce a altány vedeme jako samostatné položky. Každá má vlastní stránku a cenu
-              podle zakázky. Stavíme v Brně a okolí a v Jihomoravském kraji.
+              Terasy, pergoly, zahradní práce, altány a zahradní architekturu vedeme jako položky kategorie Zahrada.
+              Cena je podle zakázky. Stavíme v Brně a okolí a v Jihomoravském kraji.
             </p>
             <GardenCards />
             <p className="mt-8">
@@ -1719,7 +1691,6 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <>
             <Hero />
             <Features />
-            <CabinOffers placement="home" />
             <FeaturedProducts />
             <ProcessSection />
             <MaterialsSection />
