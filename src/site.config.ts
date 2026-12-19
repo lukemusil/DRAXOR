@@ -80,6 +80,7 @@ export const buildingTypes = [
   "Akustické panely",
   "Altán",
   "Terasa",
+  "Zahradní práce",
   "Jiné",
 ] as const;
 

@@ -33,6 +33,7 @@ import { resolvePage } from "./content/routes";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { BlogArticle, BlogIndex } from "./pages/BlogPages";
 import { ProductPage } from "./pages/ProductPage";
+import { GardenCards, GardenPage } from "./pages/GardenPage";
 import {
   budgetRanges,
   buildingTypes,
@@ -112,6 +113,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
   const navItems = [
     { name: "Produkty", id: "produkty" },
     { name: "Chaty", id: "chaty", href: "/chaty" },
+    { name: "Zahrada", id: "zahrada", href: "/zahrada" },
     { name: "Spolupráce", id: "spoluprace" },
     { name: "Materiály", id: "materialy" },
     { name: "Galerie", id: "galerie" },
@@ -373,16 +375,6 @@ const FeaturedProducts = () => {
       href: "/drevostavby",
     },
     {
-      id: "prod-pergola",
-      title: "Bioklimatická pergola",
-      description:
-        "Hliníková pergola s natáčecími lamelami a stíněním. Odolná konstrukce s minimální údržbou, navržená na míru k domu, chatě nebo terase.",
-      category: "Stavby",
-      image: images.pergola,
-      buildingType: "Hliníková pergola",
-      href: "/bioklimaticke-pergoly",
-    },
-    {
       id: "prod-2",
       title: "Dubové akustické panely",
       description: "Zlepšete akustiku a estetiku svého interiéru s prémiovými lamelovými panely na akustickém filcu.",
@@ -417,7 +409,7 @@ const FeaturedProducts = () => {
             </p>
           </motion.div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => setSelectedCategory("all")}
               aria-pressed={selectedCategory === "all"}
@@ -441,6 +433,17 @@ const FeaturedProducts = () => {
               Stavby
             </button>
             <button
+              onClick={() => setSelectedCategory("Zahrada")}
+              aria-pressed={selectedCategory === "Zahrada"}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                selectedCategory === "Zahrada"
+                  ? "bg-[#c59b6d] text-[#120e0b]"
+                  : "bg-[#121212] text-[#b8aea2] hover:text-[#f5f2ed] border border-[#261d14]"
+              }`}
+            >
+              Zahrada
+            </button>
+            <button
               onClick={() => setSelectedCategory("Interiér")}
               aria-pressed={selectedCategory === "Interiér"}
               className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
@@ -454,6 +457,7 @@ const FeaturedProducts = () => {
           </div>
         </div>
 
+        {selectedCategory !== "Zahrada" && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {filtered.map((product, index) => (
             <motion.div
@@ -504,7 +508,28 @@ const FeaturedProducts = () => {
             </motion.div>
           ))}
         </div>
-        {selectedCategory !== "Stavby" && (
+        )}
+        {(selectedCategory === "all" || selectedCategory === "Zahrada") && (
+          <div className={`${selectedCategory === "all" ? "mt-16 border-t border-[#1f1914] pt-12" : ""}`} id="zahrada">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">
+              Venkovní stavby a prvky
+            </span>
+            <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
+              Zahrada
+            </h3>
+            <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed max-w-3xl mb-8">
+              Terasy, pergoly, zahradní práce a altány vedeme jako samostatné položky. Každá má vlastní stránku a cenu
+              podle zakázky. Stavíme v Brně a okolí a v Jihomoravském kraji.
+            </p>
+            <GardenCards />
+            <p className="mt-8">
+              <a href="/zahrada" className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+                Celá kategorie Zahrada
+              </a>
+            </p>
+          </div>
+        )}
+        {(selectedCategory === "all" || selectedCategory === "Interiér") && (
           <div className="mt-16 border-t border-[#1f1914] pt-12">
             <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">
               Interiér
@@ -544,21 +569,31 @@ const FeaturedProducts = () => {
             </div>
           </div>
         )}
+        {selectedCategory !== "Zahrada" && selectedCategory !== "Interiér" && (
         <p className="mt-10 text-sm text-[#b8aea2] font-light">
           Nabízíme také{" "}
           <a href="/chaty" className="text-[#d8a876] underline underline-offset-4">
             dřevěné chaty s obkladem
           </a>
           ,{" "}
-          <a href="/altany" className="text-[#d8a876] underline underline-offset-4">
-            dřevěné altány
+          <a href="/terasy" className="text-[#d8a876] underline underline-offset-4">
+            terasy
+          </a>
+          ,{" "}
+          <a href="/bioklimaticke-pergoly" className="text-[#d8a876] underline underline-offset-4">
+            pergoly
+          </a>
+          ,{" "}
+          <a href="/zahradni-prace" className="text-[#d8a876] underline underline-offset-4">
+            zahradní práce
           </a>{" "}
           a{" "}
-          <a href="/terasy" className="text-[#d8a876] underline underline-offset-4">
-            dřevěné terasy
+          <a href="/altany" className="text-[#d8a876] underline underline-offset-4">
+            altány
           </a>
           .
         </p>
+        )}
       </div>
     </section>
   );
@@ -706,8 +741,23 @@ const GallerySection = () => {
     },
     {
       image: images.pergola,
-      title: "Bioklimatická pergola a stínění",
-      category: "Pergoly & Kov",
+      title: "Pergoly – bioklimatická pergola a stínění",
+      category: "Zahrada",
+    },
+    {
+      image: images.timberHouse,
+      title: "Terasy – dřevěná terasa u dřevostavby",
+      category: "Zahrada",
+    },
+    {
+      image: images.brushed,
+      title: "Zahradní práce – dřevěné prvky na míru",
+      category: "Zahrada",
+    },
+    {
+      image: images.wood,
+      title: "Altány – tesařská dřevěná konstrukce",
+      category: "Zahrada",
     },
     {
       image: images.roof,
@@ -1421,6 +1471,11 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
+              <a href="/zahrada" className="hover:text-[#d8a876] transition-colors">
+                Zahrada
+              </a>
+            </li>
+            <li>
               <a href={sectionHref(onHome, "galerie")} className="hover:text-[#d8a876] transition-colors">
                 Galerie
               </a>
@@ -1490,18 +1545,28 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
-              <a href="/bioklimaticke-pergoly" className="hover:text-[#d8a876] transition-colors">
-                Bioklimatické pergoly
-              </a>
-            </li>
-            <li>
-              <a href="/altany" className="hover:text-[#d8a876] transition-colors">
-                Dřevěné altány
+              <a href="/zahrada" className="hover:text-[#d8a876] transition-colors">
+                Zahrada
               </a>
             </li>
             <li>
               <a href="/terasy" className="hover:text-[#d8a876] transition-colors">
-                Dřevěné terasy
+                Terasy
+              </a>
+            </li>
+            <li>
+              <a href="/bioklimaticke-pergoly" className="hover:text-[#d8a876] transition-colors">
+                Pergoly
+              </a>
+            </li>
+            <li>
+              <a href="/zahradni-prace" className="hover:text-[#d8a876] transition-colors">
+                Zahradní práce
+              </a>
+            </li>
+            <li>
+              <a href="/altany" className="hover:text-[#d8a876] transition-colors">
+                Altány
               </a>
             </li>
             <li>
@@ -1666,6 +1731,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
           </>
         )}
         {page.kind === "privacy" && <PrivacyPolicy />}
+        {page.kind === "garden" && <GardenPage />}
         {page.kind === "product" && <ProductPage product={page.product} />}
         {page.kind === "blog" && <BlogIndex />}
         {page.kind === "article" && <BlogArticle article={page.article} />}

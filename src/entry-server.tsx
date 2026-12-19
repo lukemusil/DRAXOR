@@ -4,6 +4,7 @@ import App from "./App";
 import { images } from "./image-manifest";
 import { articles } from "./content/articles";
 import { buildCabinProductsJsonLd, cabinsPath } from "./content/cabins";
+import { gardenSeo } from "./content/garden";
 import { htmlRoutes, resolvePage, sitemapPaths } from "./content/routes";
 import {
   analyticsHeadHtml,
@@ -74,9 +75,11 @@ export function documentMeta(url: string) {
       ? seo.privacy
       : page.kind === "home"
         ? seo.home
-        : product
-          ? { title: product.title, description: product.description }
-          : page.kind === "blog"
+        : page.kind === "garden"
+          ? { title: gardenSeo.title, description: gardenSeo.description }
+          : product
+            ? { title: product.title, description: product.description }
+            : page.kind === "blog"
             ? {
                 title: "Blog | DRAXOR",
                 description:

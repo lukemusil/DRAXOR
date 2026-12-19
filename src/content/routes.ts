@@ -1,4 +1,5 @@
 import { articles } from "./articles";
+import { gardenPath, gardenSeo } from "./garden";
 import { productByPath, productPages, type ProductPageData } from "./products";
 import type { Article } from "./articles";
 import { normalizePath, seo, siteConfig } from "../site.config";
@@ -6,6 +7,7 @@ import { normalizePath, seo, siteConfig } from "../site.config";
 export type ResolvedPage =
   | { kind: "home" }
   | { kind: "privacy" }
+  | { kind: "garden" }
   | { kind: "product"; product: ProductPageData }
   | { kind: "blog" }
   | { kind: "article"; article: Article }
@@ -15,6 +17,7 @@ export function resolvePage(pathname: string): ResolvedPage {
   const path = normalizePath(pathname);
   if (path === "/" || path === "") return { kind: "home" };
   if (path === "/ochrana-osobnich-udaju") return { kind: "privacy" };
+  if (path === gardenPath) return { kind: "garden" };
   if (path === "/blog") return { kind: "blog" };
   if (path.startsWith("/blog/")) {
     const slug = path.slice("/blog/".length);
@@ -28,7 +31,7 @@ export function resolvePage(pathname: string): ResolvedPage {
 }
 
 export function sitemapPaths(): { loc: string; lastmod?: string }[] {
-  const paths = ["/", "/ochrana-osobnich-udaju", ...productPages.map((product) => product.path)];
+  const paths = ["/", "/ochrana-osobnich-udaju", gardenPath, ...productPages.map((product) => product.path)];
   const entries: { loc: string; lastmod?: string }[] = paths.map((path) => ({
     loc: path === "/" ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${path}`,
   }));
@@ -57,6 +60,12 @@ export function htmlRoutes(): { url: string; file: string; title: string; h1: st
       file: "dist/ochrana-osobnich-udaju/index.html",
       title: seo.privacy.title,
       h1: "Zásady ochrany osobních údajů",
+    },
+    {
+      url: gardenPath,
+      file: "dist/zahrada/index.html",
+      title: gardenSeo.title,
+      h1: gardenSeo.h1,
     },
     ...productPages.map((product) => ({
       url: product.path,

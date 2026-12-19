@@ -908,5 +908,107 @@ export const productCopy: ProductCopy[] = [
         "text": "Pošlete nám fotku místnosti a přibližný rozměr stěny a připravíme vám vizualizaci akustických panelů na míru. Zavolejte na **+420 732 527 871** nebo vyplňte poptávkový formulář."
       }
     ]
+  },
+  {
+    "path": "/zahradni-prace",
+    "title": "Zahradní práce a dřevěné prvky na míru | Brno | DRAXOR",
+    "description": "Zahradní práce z Brna: dřevěné prvky do zahrady na míru, ploty, vyvýšené záhony, schody, zábradlí, přístřešky a úpravy okolí chaty či terasy. Cena na zakázku.",
+    "h1": "Zahradní práce – dřevěné prvky na míru v Brně a okolí",
+    "lead": [
+      {
+        "t": "p",
+        "text": "Zahrada často potřebuje víc než terasu, pergolu nebo altán. Děláme dřevěné prvky do zahrady na míru, drobné tesařské a zahradní stavby a úpravy okolí chaty či terasy. Působíme v Brně a okolí a v celém Jihomoravském kraji."
+      },
+      {
+        "t": "p",
+        "text": "Cena na zakázku. Rozsah, materiál i provedení domluvíme podle místa a podle toho, k čemu mají prvky sloužit."
+      },
+      {
+        "t": "h2",
+        "text": "Co do zahradních prací patří"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "**Dřevěné prvky do zahrady na míru:** lavice, zástěny, květinové konstrukce a další kusy podle pozemku.",
+          "**Drobné tesařské a zahradní stavby:** menší konstrukce, které doplní dům, chatu nebo stávající terasu.",
+          "**Ploty:** dřevěné oplocení, které vymezí pozemek a ladí se stavbou i zahradou.",
+          "**Vyvýšené záhony:** dřevěné záhony v rozměru, který se vejde k domu, chatě nebo terase.",
+          "**Schody a zábradlí:** bezpečný přechod mezi terasou, zahradou a výškovým rozdílem v terénu.",
+          "**Přístřešky:** jednoduché krytí na dřevo, kola nebo posezení, navržené k místu.",
+          "**Příprava dřevěných konstrukcí:** nachystání prvků a spojů, které se pak osadí na zahradě.",
+          "**Úpravy okolí chaty či terasy:** napojení na terén, cesty a dřevěné detaily kolem stavby."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Samostatně, vedle terasy i pergoly"
+      },
+      {
+        "t": "p",
+        "text": "Zahradní práce jsou samostatná položka. Terasy mají vlastní stránku, pergoly také. Když potřebujete jen plot, záhon, schody nebo přístřešek, řešíme právě to. Když má zahrada navázat na terasu, pergolu nebo altán, sladíme dřevo, výšky a detaily tak, aby celek držel pohromadě."
+      },
+      {
+        "t": "h2",
+        "text": "Dřevo a provedení"
+      },
+      {
+        "t": "p",
+        "text": "Na venkovní prvky volíme dřevo, které má v zahradě smysl, typicky severský smrk, borovici nebo modřín. Povrch můžeme nechat kartáčovat a ošetřit olejem. Konkrétní dřevinu, kotvení a ochranu proti vlhkosti navrhneme podle místa: jinak se chová prvek u terasy, jinak plot na hranici pozemku."
+      },
+      {
+        "t": "h2",
+        "text": "Jak to probíhá"
+      },
+      {
+        "t": "ol",
+        "items": [
+          "**Poptávka:** napište, co v zahradě potřebujete, a přiložte fotku místa.",
+          "**Návrh a nabídka:** připravíme řešení a cenu na zakázku. Termín upřesníme v nabídce.",
+          "**Příprava:** dřevěné prvky a konstrukce nachystáme podle odsouhlaseného rozsahu.",
+          "**Osazení a předání:** práci dokončíme na místě a společně ji projdeme."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Kde pracujeme"
+      },
+      {
+        "t": "p",
+        "text": "Sídlíme v Brně. Zahradní práce děláme v Brně a okolí a v Jihomoravském kraji. Jinde po domluvě, stačí napsat, kde pozemek leží."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Jsou zahradní práce totéž co terasa nebo pergola?",
+        "a": "Ne. Terasy a pergoly jsou samostatné položky s vlastními stránkami. Zahradní práce pokrývají dřevěné prvky a drobné stavby v zahradě: ploty, záhony, schody, zábradlí, přístřešky a úpravy okolí chaty či terasy."
+      },
+      {
+        "q": "Jaká je cena zahradních prací?",
+        "a": "Cena na zakázku. Částku stanovíme podle rozsahu, materiálu, přístupu na pozemek a toho, co má být hotové. Číselný ceník u těchto prací neuvádíme."
+      },
+      {
+        "q": "Uděláte jen jeden prvek, třeba záhon nebo schody?",
+        "a": "Ano. Nemusíte objednávat celou zahradu. Stačí popsat jeden prvek, nebo víc věcí, které mají vzniknout najednou."
+      },
+      {
+        "q": "Potřebuji na plot nebo přístřešek povolení?",
+        "a": "Záleží na rozměrech, umístění a pravidlech pro váš pozemek. Doporučujeme si to ověřit předem. Rádi s vámi projdeme, co bude pro konkrétní místo potřeba."
+      },
+      {
+        "q": "Kde zahradní práce děláte?",
+        "a": "V Brně a okolí a v Jihomoravském kraji. Mimo kraj po domluvě."
+      }
+    ],
+    "closing": [
+      {
+        "t": "h2",
+        "text": "Napište nám, co v zahradě potřebujete"
+      },
+      {
+        "t": "p",
+        "text": "Pošlete fotku zahrady, chaty nebo terasy a pár vět o tom, co má vzniknout. Ozveme se s cenou na zakázku. Zavolejte na **+420 732 527 871** nebo vyplňte poptávkový formulář."
+      }
+    ]
   }
 ];
