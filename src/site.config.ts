@@ -72,6 +72,7 @@ export const productPrices: Record<string, string> = {
 };
 
 export const buildingTypes = [
+  "Dřevěná chata",
   "Dřevostavba",
   "A-frame chata",
   "Srub",
@@ -103,7 +104,7 @@ export const seo = {
   home: {
     title: "DRAXOR – Dřevostavby, A-frame chaty, sruby a pergoly",
     description:
-      "DRAXOR z Brna navrhuje a staví dřevostavby, A-frame chaty, sruby, hliníkové pergoly a akustické dřevěné panely. Nezávazná kalkulace na míru.",
+      "DRAXOR z Brna navrhuje a staví dřevěné chaty s obkladem, dřevostavby, A-frame chaty, sruby, hliníkové pergoly a akustické dřevěné panely. Nezávazná kalkulace na míru.",
   },
   privacy: {
     title: "Zásady ochrany osobních údajů | DRAXOR",

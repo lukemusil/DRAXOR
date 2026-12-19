@@ -1,0 +1,117 @@
+import { ResponsiveImage } from "./ResponsiveImage";
+import { cabinOffers, cabinPriceNote, cabinsPath } from "../content/cabins";
+import { images } from "../image-manifest";
+
+const inquiryHref = "/#poptavka";
+
+function CabinCards({ placement }: { placement: "home" | "page" }) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {cabinOffers.map((cabin, index) => {
+        const detailsHref = `${cabinsPath}#${cabin.anchor}`;
+        return (
+          <article
+            key={cabin.anchor}
+            id={placement === "page" ? cabin.anchor : undefined}
+            className="flex flex-col border border-[#221c16] bg-[#0c0c0c] scroll-mt-28"
+          >
+            {placement === "home" ? (
+              <a href={detailsHref} className="block border-b border-[#221c16]">
+                <ResponsiveImage
+                  image={images[cabin.image]}
+                  alt={cabin.imageAlt}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </a>
+            ) : (
+              <div className="border-b border-[#221c16]">
+                <ResponsiveImage
+                  image={images[cabin.image]}
+                  alt={cabin.imageAlt}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  priority={index === 0}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            )}
+            <div className="flex flex-1 flex-col p-6">
+              <p className="text-[10px] uppercase tracking-widest font-semibold text-[#d8a876]">
+                {cabin.area}
+                <span className="px-2 text-[#8f8274]">/</span>
+                {cabin.use}
+              </p>
+              <h3 className="mt-3 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
+                {placement === "home" ? (
+                  <a href={detailsHref} className="hover:text-[#d8a876] transition-colors">
+                    {cabin.title}
+                  </a>
+                ) : (
+                  cabin.title
+                )}
+              </h3>
+              <p className="mt-3 flex-grow text-sm leading-relaxed font-light text-[#b8aea2]">{cabin.description}</p>
+              <p className="mt-6 border-t border-[#221c16] pt-4 text-3xl font-bold tracking-tight text-[#d8a876]">
+                {cabin.priceLabel}
+              </p>
+              <a
+                href={inquiryHref}
+                className="mt-5 inline-flex items-center justify-center bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5eee6]"
+              >
+                Nezávazná poptávka
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+export function CabinOffers({ placement }: { placement: "home" | "page" }) {
+  const note = (
+    <p className="mb-8 max-w-3xl border border-[#221c16] bg-[#0c0c0c] px-5 py-4 text-sm leading-relaxed font-light text-[#d6cec3]">
+      {cabinPriceNote}
+    </p>
+  );
+
+  if (placement === "home") {
+    return (
+      <section
+        id="drevene-chaty"
+        data-cabin-offers="home"
+        className="py-24 bg-black text-[#f5f2ed] border-t border-[#1f1914]"
+      >
+        <div className="container mx-auto px-6">
+          <div className="max-w-3xl mb-8">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">Brno a okolí</span>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
+              Dřevěné chaty s obkladem
+            </h2>
+            <p className="text-[#b8aea2] text-lg font-light leading-relaxed">
+              Rámové chaty ve třech velikostech, v systému two-by-four. Fasáda z dřevěného obkladu, například z
+              thermowoodových palubek. Stavíme v Brně a okolí a v Jihomoravském kraji.
+            </p>
+          </div>
+          {note}
+          <CabinCards placement="home" />
+          <p className="mt-8 text-sm font-light text-[#b8aea2]">
+            <a href={cabinsPath} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+              Více o dřevěných chatách
+            </a>
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <div id="velikosti-chat" data-cabin-offers="page">
+      <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] mb-6">
+        Tři velikosti
+      </h2>
+      {note}
+      <CabinCards placement="page" />
+    </div>
+  );
+}

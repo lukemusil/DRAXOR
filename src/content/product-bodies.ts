@@ -17,6 +17,99 @@ export type ProductCopy = {
 
 export const productCopy: ProductCopy[] = [
   {
+    "path": "/chaty",
+    "title": "Dřevěné chaty s obkladem | Brno a okolí | DRAXOR",
+    "description": "Dřevěné chaty s obkladem v Brně a okolí. Chata 25 m² od 625 000 Kč, chata 40 m² od 1 000 000 Kč a chata 60 m² od 1 500 000 Kč.",
+    "h1": "Dřevěné chaty s obkladem v Brně a okolí",
+    "lead": [
+      {
+        "t": "p",
+        "text": "V Brně a okolí a v Jihomoravském kraji stavíme dřevěné chaty s obkladem. Konstrukce je rámová, v systému two-by-four, ze smrkových hranolů KVH a BSH. Fasádu tvoří dřevěný obklad, například thermowoodové palubky nebo modřín. Není to srub z kulatiny: stěna má skelet, izolaci a fasádu z palubek."
+      },
+      {
+        "t": "h2",
+        "text": "K čemu se velikosti hodí"
+      },
+      {
+        "t": "p",
+        "text": "Chata 25 m² je víkendová. Stačí, když jezdíte ve dvou a chcete spaní, vaření a posezení bez velké stavby na pozemku. Chata 40 m² je rekreační, s větším obytným prostorem pro menší rodinu. Chata 60 m² je prostornější a hodí se na delší pobyt, když potřebujete víc místností a úložného prostoru."
+      },
+      {
+        "t": "p",
+        "text": "Tři velikosti v kartách jsou výchozí. Dispozici, terasu i to, jestli bude chata spíš na víkendy, nebo i mimo sezonu, navrhneme podle vás a podle pozemku."
+      },
+      {
+        "t": "h2",
+        "text": "Obklad, konstrukce a izolace"
+      },
+      {
+        "t": "p",
+        "text": "Nosné hranoly jsou smrk KVH nebo BSH: sušené, tříděné a rozměrově klidné. Rámová konstrukce v systému two-by-four drží stěny rovné a nechává místo na izolaci. Na fasádu se hodí thermowoodové palubky, tepelně upravené dřevo s klidnějším povrchem, nebo modřín, který venku přirozeně odolává. Konkrétní dřevinu, skladbu stěny a izolaci volíme podle toho, jak budete chatu používat. Víkendový provoz a pobyt i v chladnějších měsících nejsou stejné zadání."
+      },
+      {
+        "t": "h2",
+        "text": "Základní provedení a základy"
+      },
+      {
+        "t": "p",
+        "text": "Částky u karet platí pro základní provedení. Základová deska ani jiné základy v nich nejsou. Jak chatu založíme, záleží na terénu a podloží: patky, zemní vruty, nebo deska. Vhodné řešení doporučíme po seznámení s pozemkem a domluvíme, jak základy zajistíme."
+      },
+      {
+        "t": "h2",
+        "text": "Jak spolupráce probíhá"
+      },
+      {
+        "t": "ol",
+        "items": [
+          "**Konzultace:** probereme pozemek, účel chaty a velikost, která dává smysl.",
+          "**Návrh:** připravíme řešení a nezávaznou nabídku. Termíny upřesníme v nabídce.",
+          "**Výroba:** konstrukci a obklad připravíme s důrazem na přesné spoje a zvolený materiál.",
+          "**Montáž a předání:** stavbu složíme na připravené základy v domluveném rozsahu a společně ji předáme."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Kde stavíme"
+      },
+      {
+        "t": "p",
+        "text": "Sídlíme v Brně. Dřevěné chaty stavíme v Brně a okolí a v Jihomoravském kraji: na Blanensku, Vyškovsku, Znojemsku, Břeclavsku i Hodonínsku. Jinde stavíme po domluvě."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Je dřevěná chata s obkladem srub?",
+        "a": "Ne. Chata má rámovou konstrukci v systému two-by-four ze smrkových hranolů a fasádu z dřevěných palubek, například z thermowoodu. Srub z kulatiny je jiný typ stavby, s jiným vzhledem i postupem."
+      },
+      {
+        "q": "Co znamená uvedená cena?",
+        "a": "Je to orientační cena od pro základní provedení, bez základové desky a základů. Přesnou cenu spočítáme podle materiálů, provedení a vašeho pozemku."
+      },
+      {
+        "q": "Dá se velikost nebo dispozice změnit?",
+        "a": "Ano. 25, 40 a 60 m² jsou výchozí velikosti. Dispozici, obklad i míru izolace upravíme podle způsobu užívání a podle pozemku."
+      },
+      {
+        "q": "Na čem chata stojí?",
+        "a": "Na patkách, zemních vrutech, nebo na základové desce. Záleží na terénu a podloží. Základy v orientační ceně nejsou a jejich řešení domluvíme podle pozemku."
+      },
+      {
+        "q": "Kde DRAXOR chaty staví?",
+        "a": "V Brně a okolí a v Jihomoravském kraji. Mimo kraj stavíme po domluvě, stačí napsat, kde pozemek leží."
+      }
+    ],
+    "closing": [
+      {
+        "t": "h2",
+        "text": "Napište nám, spočítáme chatu na váš pozemek"
+      },
+      {
+        "t": "p",
+        "text": "Pošlete pár vět o pozemku a o tom, jestli chcete víkendovou, rekreační, nebo prostornější chatu. Ozveme se s nezávaznou nabídkou. Zavolejte na **+420 732 527 871** nebo vyplňte poptávkový formulář."
+      }
+    ]
+  },
+  {
     "path": "/a-frame-chata",
     "title": "A-frame chata na klíč 50 m² | Brno a jižní Morava | DRAXOR",
     "description": "Designová A-frame chata Alpin (~50 m²) na klíč z Brna. Štítové prosklení, obytné podkroví a masivní trámy. Stavíme po celé jižní Moravě.",

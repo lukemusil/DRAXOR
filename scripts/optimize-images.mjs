@@ -19,6 +19,9 @@ const jobs = [
   { key: "stropCelkovy", file: "strop_celkovy_pohled.png" },
   { key: "stropKrokve", file: "strop_priznane_krokve.png" },
   { key: "stropHreben", file: "strop_detail_hreben.png" },
+  { key: "chata25", file: "chata-25m2-v2.png" },
+  { key: "chata40", file: "chata-40m2-v2.png" },
+  { key: "chata60", file: "chata-60m2-v2.png" },
 ];
 
 const candidateWidths = [480, 768, 960, 1200, 1440];

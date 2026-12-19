@@ -24,6 +24,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import React, { useState, useEffect } from "react";
+import { CabinOffers } from "./components/CabinOffers";
 import { ConfigValue } from "./components/ConfigValue";
 import { ResponsiveImage, type ResponsiveAsset } from "./components/ResponsiveImage";
 import { images } from "./image-manifest";
@@ -110,6 +111,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
 
   const navItems = [
     { name: "Produkty", id: "produkty" },
+    { name: "Chaty", id: "chaty", href: "/chaty" },
     { name: "Spolupráce", id: "spoluprace" },
     { name: "Materiály", id: "materialy" },
     { name: "Galerie", id: "galerie" },
@@ -141,7 +143,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
         </div>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex space-x-4 xl:space-x-5 items-center">
+        <div className="hidden lg:flex space-x-3 xl:space-x-5 items-center">
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -543,7 +545,11 @@ const FeaturedProducts = () => {
           </div>
         )}
         <p className="mt-10 text-sm text-[#b8aea2] font-light">
-          Stavíme také{" "}
+          Nabízíme také{" "}
+          <a href="/chaty" className="text-[#d8a876] underline underline-offset-4">
+            dřevěné chaty s obkladem
+          </a>
+          ,{" "}
           <a href="/altany" className="text-[#d8a876] underline underline-offset-4">
             dřevěné altány
           </a>{" "}
@@ -1464,6 +1470,11 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
           <h2 className={footerHeading}>Služby</h2>
           <ul className="space-y-3 text-sm text-[#b8aea2] font-light">
             <li>
+              <a href="/chaty" className="hover:text-[#d8a876] transition-colors">
+                Dřevěné chaty
+              </a>
+            </li>
+            <li>
               <a href="/drevostavby" className="hover:text-[#d8a876] transition-colors">
                 Dřevostavby na míru
               </a>
@@ -1643,6 +1654,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <>
             <Hero />
             <Features />
+            <CabinOffers placement="home" />
             <FeaturedProducts />
             <ProcessSection />
             <MaterialsSection />
