@@ -113,7 +113,6 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
   const navItems = [
     { name: "Produkty", id: "produkty" },
     { name: "Chaty", id: "chaty", href: "/chaty" },
-    { name: "Zahrada", id: "zahrada", href: "/zahrada" },
     { name: "Spolupráce", id: "spoluprace" },
     { name: "Materiály", id: "materialy" },
     { name: "Galerie", id: "galerie" },
