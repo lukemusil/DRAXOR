@@ -1,5 +1,6 @@
 import { moreArticles } from "./articles-batch";
 import { laterArticles } from "./articles-batch-3";
+import { earlierArticles } from "./articles-batch-4";
 
 export type ArticleBlock =
   | { t: "h2"; text: string }
@@ -840,7 +841,7 @@ const materialArticles: Article[] = [
   }
 ];
 
-export const articles: Article[] = [...materialArticles, ...moreArticles, ...laterArticles].sort(
+export const articles: Article[] = [...materialArticles, ...moreArticles, ...laterArticles, ...earlierArticles].sort(
   (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug, "cs"),
 );
 
