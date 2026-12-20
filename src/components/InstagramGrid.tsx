@@ -82,7 +82,7 @@ export function InstagramGrid() {
                 <p className="font-headline text-base font-bold uppercase leading-tight tracking-tight text-[#fbf8f5] sm:text-2xl md:text-3xl">
                   Sledujte aktuální stavby z terénu
                 </p>
-                <p className="mt-3 border-b border-[#d8a876] pb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#d8a876] sm:mt-6 sm:text-[11px] sm:tracking-[0.18em]">
+                <p className="mt-3 whitespace-nowrap border-b border-[#d8a876] pb-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#d8a876] sm:mt-6 sm:text-[11px] sm:tracking-[0.18em]">
                   Otevřít Instagram →
                 </p>
               </div>
