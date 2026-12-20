@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   Menu,
   X,
@@ -123,55 +123,47 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-black/95 backdrop-blur-md py-3 shadow-lg border-b border-[#221c16]"
-          : "bg-gradient-to-b from-black/90 to-transparent py-6"
+      className={`fixed top-0 w-full z-50 border-b border-[#221c16] transition-colors duration-300 ${
+        isScrolled ? "bg-black" : "bg-black/90"
       }`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
+      <div className="hidden border-b border-[#221c16] md:block">
+        <div className="container mx-auto flex items-center justify-between px-6 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#b8aea2]">
+          <span>Brno a okolí</span>
+          <span>Dřevostavby na zakázku</span>
+        </div>
+      </div>
+      <div className="container mx-auto flex items-center justify-between px-6 py-4">
         <div className="flex items-center space-x-3.5">
           <a
             href={sectionHref(onHome, "loga")}
             title="Loga ke stažení"
             className="flex items-center space-x-3.5 group text-left"
           >
-            <DraxorLogo className="h-9 w-auto group-hover:scale-105 transition-transform" />
-            <span className="text-3xl font-black tracking-tighter text-[#f5f2ed] font-headline group-hover:text-[#d8a876] transition-colors">
+            <DraxorLogo className="h-8 w-auto" />
+            <span className="font-headline text-2xl font-black uppercase tracking-[0.18em] text-[#f5f2ed] transition-colors group-hover:text-[#d8a876] md:text-3xl">
               DRAXOR
             </span>
           </a>
         </div>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex space-x-3 xl:space-x-5 items-center">
+        <div className="hidden items-center gap-6 lg:flex xl:gap-8">
           {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href ?? sectionHref(onHome, item.id)}
-              className="text-[11px] uppercase tracking-widest font-bold text-[#b8aea2] hover:text-[#d8a876] transition-colors"
+              className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d6cec3] transition-colors hover:text-[#d8a876]"
             >
               {item.name}
             </a>
           ))}
 
           <a
-            href={siteConfig.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Sledujte nás na Instagramu @draxor.cz"
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-[#121212] border border-[#221c16] hover:border-[#c59b6d]/50 text-[11px] uppercase tracking-wider font-bold text-[#b8aea2] hover:text-[#d8a876] transition-all"
-          >
-            <Instagram size={13} className="text-[#d8a876]" />
-            <span>@draxor.cz</span>
-          </a>
-
-          <a
             href={sectionHref(onHome, "poptavka")}
-            className="bg-[#c59b6d] text-[#120e0b] hover:bg-[#d8a876] px-6 py-2.5 rounded-full text-xs font-bold transition-all shadow-[#c59b6d]/15 shadow-lg uppercase tracking-wider flex items-center space-x-1.5"
+            className="bg-[#c59b6d] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#120e0b] transition-colors hover:bg-[#d8a876]"
           >
-            <span>Poptat</span>
-            <ChevronRight size={14} />
+            Nezávazná poptávka
           </a>
         </div>
 
@@ -223,116 +215,179 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
 };
 
 const Hero = () => {
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 600], [0, 180]);
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black text-[#f5f2ed] pt-20 pb-16">
-      <motion.div style={{ y: y1 }} className="absolute inset-0 z-0">
+    <section className="relative min-h-[100svh] overflow-hidden bg-black text-[#f5f2ed]">
+      <div className="absolute inset-0">
         <ResponsiveImage
-          image={images.hero}
-          alt="Designová A-frame chata v přírodě"
+          image={images.chata60}
+          alt="Dřevěná chata s obkladem z thermowoodových palubek"
           sizes="100vw"
           priority
-          className="w-full h-full object-cover opacity-50"
+          className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/45 to-black" />
-      </motion.div>
-
-      <div className="container mx-auto px-6 relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto"
-        >
-          <div className="inline-flex items-center space-x-2 bg-[#c59b6d]/15 backdrop-blur-md border border-[#c59b6d]/30 px-4 py-1.5 rounded-full mb-6">
-            <ShieldCheck size={14} className="text-[#d8a876]" />
-            <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#ecd7be]">
-              {siteConfig.tagline}
-            </span>
-          </div>
-
-          <h1 className="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tighter mb-8 leading-[0.95] text-[#fbf8f5]">
-            Tvoříme vaši vizi ve <span className="text-[#d8a876]">dřevě a kovu</span>
-          </h1>
-
-          <p className="text-lg md:text-xl text-[#d6cec3] max-w-2xl mx-auto mb-10 font-light leading-relaxed">
-            Od nadčasových A-frame chat a srubů po moderní dřevostavby a hliníkové konstrukce. Přinášíme architektonické sny k životu s důrazem na kvalitu a detail.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="#produkty"
-              className="bg-[#f5eee6] text-[#15110d] px-8 sm:px-10 py-4 sm:py-5 rounded-full text-sm font-bold flex items-center space-x-2 group hover:bg-[#e8dcce] transition-all shadow-xl shadow-black/80"
-            >
-              <span>Prozkoumat produkty</span>
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform text-[#8f5d2b]" />
-            </a>
-            <a
-              href="#poptavka"
-              className="bg-[#121212]/80 backdrop-blur-md text-[#f5f2ed] border border-[#c59b6d]/35 hover:border-[#c59b6d]/60 px-8 sm:px-10 py-4 sm:py-5 rounded-full text-sm font-bold hover:bg-[#c59b6d]/15 transition-all"
-            >
-              Poptat nabídku
-            </a>
-          </div>
-        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
       </div>
 
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none"
-      >
-        <span className="text-[10px] uppercase tracking-widest text-[#b8aea2]/60 mb-2">Dolů</span>
-        <div className="w-px h-10 bg-gradient-to-b from-[#c59b6d]/60 to-transparent" />
-      </motion.div>
+      <div className="container relative z-10 mx-auto flex min-h-[100svh] flex-col justify-end px-6 pb-16 pt-36 md:pb-20">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d8a876]">
+          Dřevostavby na míru / Brno a okolí
+        </p>
+        <h1 className="mt-5 max-w-5xl font-headline text-5xl font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#fbf8f5] sm:text-6xl md:text-7xl lg:text-8xl">
+          Tvoříme vaši vizi ve dřevě a kovu
+        </h1>
+        <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-[#d6cec3] md:text-lg">
+          Stavíme jakoukoliv chatu na zakázku. Rozměr, půdorys, dispozici i obklad navrhneme podle pozemku.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-6">
+          <a
+            href="#poptavka"
+            className="bg-[#c59b6d] px-7 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] hover:bg-[#d8a876]"
+          >
+            Nezávazná poptávka
+          </a>
+          <a
+            href="#produkty"
+            className="border-b border-[#d8a876] pb-1 text-xs font-bold uppercase tracking-[0.18em] text-[#f5f2ed] hover:text-[#d8a876]"
+          >
+            Prohlédnout produkty
+          </a>
+        </div>
+      </div>
+
+      <p className="absolute bottom-6 right-6 z-10 hidden text-[10px] uppercase tracking-[0.22em] text-[#d6cec3] md:block">
+        Brno · Dřevostavby na zakázku
+      </p>
     </section>
   );
 };
 
-const Features = () => {
-  const features = [
+const CategoryStrip = () => {
+  const items = [
     {
-      icon: <Hammer size={30} />,
-      title: "Precizní zpracování",
-      desc: "Každý detail je pro nás zásadní. Používáme moderní technologie CNC i tradiční truhlářské postupy.",
+      title: "Stavby / Chaty",
+      text: "Jakákoliv chata na zakázku. Rozměr a dispozice podle pozemku.",
+      href: "/chaty",
+      image: images.chata25,
+      alt: "Dřevěná chata s obkladem",
     },
     {
-      icon: <TreeDeciduous size={30} />,
-      title: "Přírodní materiály",
-      desc: "Pracujeme výhradně s certifikovaným severským dřevem z udržitelných a obnovitelných zdrojů.",
+      title: "Exteriér",
+      text: "Terasy, pergoly, altány a zahradní architektura na míru.",
+      href: "#zahrada",
+      image: images.timberHouse,
+      alt: "Dřevěná stavba s terasou",
     },
     {
-      icon: <Ruler size={30} />,
-      title: "Návrhy na míru",
-      desc: "Vytvoříme individuální 3D architektonický projekt přesně podle vašich představ a pozemku.",
-    },
-    {
-      icon: <Clock size={30} />,
-      title: "Rychlá realizace",
-      desc: "Díky efektivní prefabrikaci a sehranému týmu dodáváme stavby vždy v přesně dohodnutých termínech.",
+      title: "Interiér",
+      text: "Dřevěný strop, podlaha a akustické panely.",
+      href: "#interier",
+      image: images.acoustic,
+      alt: "Dřevěné akustické panely",
     },
   ];
 
   return (
-    <section className="py-20 bg-black text-[#f5f2ed] border-y border-[#1f1914]">
+    <section className="border-y border-[#221c16] bg-black" aria-label="Kategorie produktů">
+      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3">
+        {items.map((item, index) => (
+          <a
+            key={item.title}
+            href={item.href}
+            className={`flex items-center gap-4 px-6 py-6 hover:bg-[#0c0c0c] ${
+              index > 0 ? "border-t border-[#221c16] md:border-l md:border-t-0" : ""
+            }`}
+          >
+            <span className="block h-16 w-16 shrink-0 overflow-hidden border border-[#221c16]">
+              <ResponsiveImage image={item.image} alt={item.alt} sizes="64px" className="h-full w-full object-cover" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-headline text-sm font-bold uppercase tracking-[0.16em] text-[#fbf8f5]">
+                {item.title}
+              </span>
+              <span className="mt-1 block text-sm font-light leading-snug text-[#b8aea2]">{item.text}</span>
+              <span className="mt-2 inline-block border-b border-[#d8a876] text-[10px] font-bold uppercase tracking-[0.18em] text-[#d8a876]">
+                Zobrazit →
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+const CabinSplit = () => (
+  <section className="border-b border-[#221c16] bg-black">
+    <div className="grid grid-cols-1 lg:grid-cols-2">
+      <div className="flex flex-col justify-center px-6 py-16 md:px-12 lg:px-16 lg:py-24">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d8a876]">Stavby</p>
+        <h2 className="mt-4 max-w-lg font-headline text-4xl font-bold uppercase leading-[0.95] tracking-tight text-[#fbf8f5] md:text-6xl">
+          Chaty na zakázku
+        </h2>
+        <p className="mt-6 max-w-md text-base font-light leading-relaxed text-[#b8aea2]">
+          Stavíme jakoukoliv chatu na zakázku. Rámová konstrukce v systému two-by-four a obklad, například z
+          thermowoodových palubek. Rozměr, půdorys i dispozici určí pozemek a vaše přání.
+        </p>
+        <a
+          href="/chaty"
+          className="mt-8 inline-flex w-fit bg-[#c59b6d] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] hover:bg-[#d8a876]"
+        >
+          Prohlédnout chaty
+        </a>
+      </div>
+      <div className="min-h-[320px] border-t border-[#221c16] lg:min-h-[560px] lg:border-l lg:border-t-0">
+        <ResponsiveImage
+          image={images.chata40}
+          alt="Dřevěná chata s obkladem a krytou terasou"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="h-full min-h-[320px] w-full object-cover lg:min-h-[560px]"
+        />
+      </div>
+    </div>
+  </section>
+);
+
+const Features = () => {
+  const features = [
+    {
+      icon: <Hammer size={22} />,
+      title: "Two-by-four systém",
+      desc: "Rámová konstrukce na zakázku",
+    },
+    {
+      icon: <TreeDeciduous size={22} />,
+      title: "Thermowood a masiv",
+      desc: "Poctivé přírodní materiály",
+    },
+    {
+      icon: <Ruler size={22} />,
+      title: "Na míru pozemku",
+      desc: "Rozměr i dispozice podle vás",
+    },
+    {
+      icon: <MapPin size={22} />,
+      title: "Brno a okolí",
+      desc: "Realizace v Jihomoravském kraji",
+    },
+  ];
+
+  return (
+    <section className="border-b border-[#221c16] bg-black text-[#f5f2ed]">
       <div className="container mx-auto px-6">
         <h2 className="sr-only">Naše přednosti</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="flex flex-col space-y-3 p-6 rounded-2xl bg-[#0c0c0c] border border-[#221c16] hover:border-[#c59b6d]/40 transition-colors shadow-sm"
+            <div
+              key={f.title}
+              className={`flex items-start gap-4 py-8 lg:px-6 ${i > 0 ? "border-t border-[#221c16] lg:border-l lg:border-t-0" : ""}`}
             >
-              <div className="text-[#d8a876] mb-1">{f.icon}</div>
-              <h3 className="text-lg font-bold font-headline tracking-tight text-[#fbf8f5]">{f.title}</h3>
-              <p className="text-[#b8aea2] text-sm leading-relaxed font-light">{f.desc}</p>
-            </motion.div>
+              <div className="mt-0.5 text-[#d8a876]">{f.icon}</div>
+              <div>
+                <h3 className="font-headline text-sm font-bold uppercase tracking-[0.14em] text-[#fbf8f5]">{f.title}</h3>
+                <p className="mt-1 text-sm font-light text-[#b8aea2]">{f.desc}</p>
+              </div>
+            </div>
           ))}
         </div>
       </div>
@@ -361,23 +416,15 @@ const FeaturedProducts = () => {
   return (
     <section className="py-24 bg-black text-[#f5f2ed]" id="produkty">
       <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl"
-          >
-            <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">
-              Katalog staveb a prvků
+        <div className="mb-12 flex flex-col gap-6 border-b border-[#221c16] pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d8a876]">
+              Katalog
             </span>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
+            <h2 className="font-headline text-4xl font-bold uppercase tracking-tight text-[#fbf8f5] md:text-6xl">
               Doporučené produkty
             </h2>
-            <p className="text-[#b8aea2] text-lg font-light">
-              Objevte výběr naší nejlepší práce, která spojuje poctivé přírodní materiály s výjimečným současným designem.
-            </p>
-          </motion.div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -403,15 +450,15 @@ const FeaturedProducts = () => {
               Stavby
             </button>
             <button
-              onClick={() => setSelectedCategory("Zahrada")}
-              aria-pressed={selectedCategory === "Zahrada"}
+              onClick={() => setSelectedCategory("Exteriér")}
+              aria-pressed={selectedCategory === "Exteriér"}
               className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                selectedCategory === "Zahrada"
+                selectedCategory === "Exteriér"
                   ? "bg-[#c59b6d] text-[#120e0b]"
                   : "bg-[#121212] text-[#b8aea2] hover:text-[#f5f2ed] border border-[#261d14]"
               }`}
             >
-              Zahrada
+              Exteriér
             </button>
             <button
               onClick={() => setSelectedCategory("Interiér")}
@@ -424,12 +471,18 @@ const FeaturedProducts = () => {
             >
               Interiér
             </button>
+            <a
+              href="/chaty"
+              className="border-b border-[#d8a876] pb-0.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#d8a876]"
+            >
+              Všechny chaty
+            </a>
           </div>
         </div>
 
         {(selectedCategory === "all" || selectedCategory === "Stavby") && <CabinOffers placement="home" />}
-        {selectedCategory !== "Zahrada" && filtered.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {selectedCategory !== "Exteriér" && filtered.length > 0 && (
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {filtered.map((product, index) => (
             <motion.div
               key={product.id}
@@ -480,28 +533,28 @@ const FeaturedProducts = () => {
           ))}
         </div>
         )}
-        {(selectedCategory === "all" || selectedCategory === "Zahrada") && (
+        {(selectedCategory === "all" || selectedCategory === "Exteriér") && (
           <div className={`${selectedCategory === "all" ? "mt-16 border-t border-[#1f1914] pt-12" : ""}`} id="zahrada">
             <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">
-              Venkovní stavby a prvky
+              Venkovní realizace na míru
             </span>
             <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
-              Zahrada
+              Exteriér
             </h3>
             <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed max-w-3xl mb-8">
-              Terasy, pergoly, zahradní práce, altány a zahradní architekturu vedeme jako položky kategorie Zahrada.
-              Cena je podle zakázky. Stavíme v Brně a okolí a v Jihomoravském kraji.
+              Zahradní architektura, terasy, pergoly, altány a venkovní realizace na míru. Cena je podle zakázky.
+              Stavíme v Brně a okolí a v Jihomoravském kraji.
             </p>
             <GardenCards />
             <p className="mt-8">
               <a href="/zahrada" className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
-                Celá kategorie Zahrada
+                Celá kategorie Exteriér
               </a>
             </p>
           </div>
         )}
         {(selectedCategory === "all" || selectedCategory === "Interiér") && (
-          <div className="mt-16 border-t border-[#1f1914] pt-12">
+          <div id="interier" className="mt-16 border-t border-[#1f1914] pt-12">
             <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">
               Interiér
             </span>
@@ -540,7 +593,7 @@ const FeaturedProducts = () => {
             </div>
           </div>
         )}
-        {selectedCategory !== "Zahrada" && selectedCategory !== "Interiér" && (
+        {selectedCategory !== "Exteriér" && selectedCategory !== "Interiér" && (
         <p className="mt-10 text-sm text-[#b8aea2] font-light">
           Nabízíme také{" "}
           <a href="/chaty" className="text-[#d8a876] underline underline-offset-4">
@@ -713,22 +766,22 @@ const GallerySection = () => {
     {
       image: images.pergola,
       title: "Pergoly – bioklimatická pergola a stínění",
-      category: "Zahrada",
+      category: "Exteriér",
     },
     {
       image: images.timberHouse,
       title: "Terasy – dřevěná terasa u dřevostavby",
-      category: "Zahrada",
+      category: "Exteriér",
     },
     {
       image: images.brushed,
       title: "Zahradní práce – dřevěné prvky na míru",
-      category: "Zahrada",
+      category: "Exteriér",
     },
     {
       image: images.wood,
       title: "Altány – tesařská dřevěná konstrukce",
-      category: "Zahrada",
+      category: "Exteriér",
     },
     {
       image: images.roof,
@@ -1443,7 +1496,7 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
             </li>
             <li>
               <a href="/zahrada" className="hover:text-[#d8a876] transition-colors">
-                Zahrada
+                Exteriér
               </a>
             </li>
             <li>
@@ -1517,7 +1570,7 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
             </li>
             <li>
               <a href="/zahrada" className="hover:text-[#d8a876] transition-colors">
-                Zahrada
+                Exteriér
               </a>
             </li>
             <li>
@@ -1689,6 +1742,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
         {page.kind === "home" && (
           <>
             <Hero />
+            <CategoryStrip />
+            <CabinSplit />
             <Features />
             <FeaturedProducts />
             <ProcessSection />

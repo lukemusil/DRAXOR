@@ -70,7 +70,7 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
   },
   "/zahradni-prace": {
     buildingType: "Zahradní práce",
-    eyebrow: "Zahrada",
+    eyebrow: "Exteriér",
     gallery: [
       { image: "brushed", alt: "Kartáčovaný dřevěný povrch pro zahradní prvky na míru" },
       { image: "wood", alt: "Příprava dřevěné konstrukce" },

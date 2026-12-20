@@ -26,7 +26,10 @@ export const gardenItems: GardenItem[] = [
     href: "/terasy",
     image: images.timberHouse,
     imageAlt: "Dřevěná terasa u dřevostavby se schody do zahrady",
+    priceLabel: "Cena na zakázku",
     linkLabel: "Více o terasách",
+    ctaHref: "/#poptavka",
+    ctaLabel: "Nezávazná poptávka",
   },
   {
     id: "pergoly",
@@ -36,7 +39,10 @@ export const gardenItems: GardenItem[] = [
     href: "/bioklimaticke-pergoly",
     image: images.pergola,
     imageAlt: "Hliníková bioklimatická pergola s natáčecími lamelami",
+    priceLabel: "Cena na zakázku",
     linkLabel: "Více o pergolách",
+    ctaHref: "/#poptavka",
+    ctaLabel: "Nezávazná poptávka",
   },
   {
     id: "zahradni-prace",
@@ -48,6 +54,8 @@ export const gardenItems: GardenItem[] = [
     imageAlt: "Kartáčovaný dřevěný povrch pro zahradní prvky na míru",
     priceLabel: "Cena na zakázku",
     linkLabel: "Více o zahradních pracích",
+    ctaHref: "/#poptavka",
+    ctaLabel: "Nezávazná poptávka",
   },
   {
     id: "altany",
@@ -57,7 +65,10 @@ export const gardenItems: GardenItem[] = [
     href: "/altany",
     image: images.wood,
     imageAlt: "Tesařská dřevěná konstrukce při stavbě",
+    priceLabel: "Cena na zakázku",
     linkLabel: "Více o altánech",
+    ctaHref: "/#poptavka",
+    ctaLabel: "Nezávazná poptávka",
   },
   {
     id: "zahradni-architektura",
@@ -75,8 +86,8 @@ export const gardenItems: GardenItem[] = [
 ];
 
 export const gardenSeo = {
-  title: "Zahrada – terasy, pergoly, altány a zahradní práce | DRAXOR",
+  title: "Exteriér a zahradní architektura | DRAXOR",
   description:
-    "Zahradní stavby DRAXOR z Brna: terasy, pergoly, altány, zahradní práce a zahradní architektura na míru v Brně a okolí a v Jihomoravském kraji.",
-  h1: "Zahrada",
+    "Exteriér DRAXOR z Brna: zahradní architektura, terasy, pergoly, altány a venkovní realizace na míru v Brně a okolí a v Jihomoravském kraji.",
+  h1: "Exteriér a zahradní architektura",
 } as const;
