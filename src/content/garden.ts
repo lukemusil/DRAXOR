@@ -7,6 +7,7 @@ export const gardenWorkPath = "/zahradni-prace";
 export type GardenItem = {
   id: string;
   title: string;
+  highlight?: string;
   description: string;
   href: string;
   image: ResponsiveAsset;
@@ -21,8 +22,9 @@ export const gardenItems: GardenItem[] = [
   {
     id: "terasy",
     title: "Terasy",
+    highlight: "Terasy kolem bazénu",
     description:
-      "Dřevěné terasy na míru k domu, chatě i dřevostavbě. Spodní konstrukce, spád a čisté napojení na zahradu v Brně a okolí.",
+      "Dřevěné i WPC terasy kolem bazénu na míru, k domu, chatě i dřevostavbě. Spodní konstrukce, spád a čisté napojení na zahradu v Brně a okolí.",
     href: "/terasy",
     image: images.timberHouse,
     imageAlt: "Dřevěná terasa u dřevostavby se schody do zahrady",
@@ -47,8 +49,9 @@ export const gardenItems: GardenItem[] = [
   {
     id: "zahradni-prace",
     title: "Zahradní práce",
+    highlight: "Kompletace zahradních prací",
     description:
-      "Dřevěné prvky do zahrady na míru: ploty, vyvýšené záhony, schody, zábradlí, přístřešky a úpravy okolí chaty či terasy.",
+      "Kompletace zahradních prací a dřevěné prvky na míru: ploty, vyvýšené záhony, schody, zábradlí, přístřešky a úpravy okolí chaty či terasy.",
     href: gardenWorkPath,
     image: images.brushed,
     imageAlt: "Kartáčovaný dřevěný povrch pro zahradní prvky na míru",
@@ -88,6 +91,6 @@ export const gardenItems: GardenItem[] = [
 export const gardenSeo = {
   title: "Exteriér a zahradní architektura | DRAXOR",
   description:
-    "Exteriér DRAXOR z Brna: zahradní architektura, terasy, pergoly, altány a venkovní realizace na míru v Brně a okolí a v Jihomoravském kraji.",
+    "Exteriér DRAXOR z Brna: zahradní architektura, terasy kolem bazénu, pergoly, altány a kompletace zahradních prací na míru v Brně a okolí a v Jihomoravském kraji.",
   h1: "Exteriér a zahradní architektura",
 } as const;

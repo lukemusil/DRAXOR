@@ -8,6 +8,7 @@ export type ResolvedPage =
   | { kind: "home" }
   | { kind: "privacy" }
   | { kind: "garden" }
+  | { kind: "galerie" }
   | { kind: "product"; product: ProductPageData }
   | { kind: "blog" }
   | { kind: "article"; article: Article }
@@ -18,6 +19,7 @@ export function resolvePage(pathname: string): ResolvedPage {
   if (path === "/" || path === "") return { kind: "home" };
   if (path === "/ochrana-osobnich-udaju") return { kind: "privacy" };
   if (path === gardenPath) return { kind: "garden" };
+  if (path === "/galerie") return { kind: "galerie" };
   if (path === "/blog") return { kind: "blog" };
   if (path.startsWith("/blog/")) {
     const slug = path.slice("/blog/".length);
@@ -66,6 +68,12 @@ export function htmlRoutes(): { url: string; file: string; title: string; h1: st
       file: "dist/zahrada/index.html",
       title: gardenSeo.title,
       h1: gardenSeo.h1,
+    },
+    {
+      url: "/galerie",
+      file: "dist/galerie/index.html",
+      title: "Galerie realizací | DRAXOR",
+      h1: "Galerie realizací",
     },
     ...productPages.map((product) => ({
       url: product.path,
