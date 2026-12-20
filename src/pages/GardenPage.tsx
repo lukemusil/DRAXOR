@@ -22,6 +22,9 @@ export function GardenCards() {
             <h3 className="mb-2 text-xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] group-hover:text-[#d8a876] transition-colors">
               <a href={item.href}>{item.title}</a>
             </h3>
+            {item.highlight && (
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#d8a876]">{item.highlight}</p>
+            )}
             {item.priceLabel && <p className="mb-2 text-sm font-semibold text-[#d8a876]">{item.priceLabel}</p>}
             <p className="mb-4 flex-grow text-sm leading-relaxed font-light text-[#b8aea2]">{item.description}</p>
             <a
@@ -53,8 +56,8 @@ export function GardenPage() {
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Brno a okolí</p>
         <h1 className="mb-6 text-4xl font-bold tracking-tight font-headline text-[#fbf8f5] md:text-5xl">{gardenSeo.h1}</h1>
         <p className="mb-10 max-w-3xl text-base leading-relaxed font-light text-[#d6cec3]">
-          Zahradní architektura, terasy, pergoly, altány a venkovní realizace na míru. Zadání i cenu domluvíme podle
-          konkrétního pozemku. Stavíme v Brně a okolí a v Jihomoravském kraji.
+          Zahradní architektura, terasy kolem bazénu, pergoly, altány a kompletace zahradních prací na míru. Zadání i
+          cenu domluvíme podle konkrétního pozemku. Stavíme v Brně a okolí a v Jihomoravském kraji.
         </p>
         <GardenCards />
         <div className="mt-12 flex flex-col items-start gap-4 border border-[#221c16] bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:justify-between">

@@ -77,6 +77,11 @@ export function documentMeta(url: string) {
         ? seo.home
         : page.kind === "garden"
           ? { title: gardenSeo.title, description: gardenSeo.description }
+          : page.kind === "galerie"
+            ? {
+                title: "Galerie realizací | DRAXOR",
+                description: "Aktuální stavby DRAXOR z terénu na Instagramu @draxor.cz.",
+              }
           : product
             ? { title: product.title, description: product.description }
             : page.kind === "blog"

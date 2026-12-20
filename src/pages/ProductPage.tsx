@@ -148,12 +148,12 @@ export function ProductPage({ product }: { product: ProductPageData }) {
         </div>
         <div className="mt-14">
           <Blocks blocks={product.closing} inquiryHref={inquiryHref} />
-          {product.path === "/zahradni-prace" && (
+          {(product.path === "/zahradni-prace" || product.path === "/terasy") && (
             <p className="mt-8 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
           )}
           <a
-            href={product.path === "/zahradni-prace" ? "/#poptavka" : inquiryHref}
-            className={`${product.path === "/zahradni-prace" ? "mt-4" : "mt-8"} inline-flex items-center gap-2 rounded-full bg-[#c59b6d] px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]`}
+            href={product.path === "/zahradni-prace" || product.path === "/terasy" ? "/#poptavka" : inquiryHref}
+            className={`${product.path === "/zahradni-prace" || product.path === "/terasy" ? "mt-4" : "mt-8"} inline-flex items-center gap-2 rounded-full bg-[#c59b6d] px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]`}
           >
             Poptat {product.buildingType.toLowerCase()}
             <ArrowRight size={16} />

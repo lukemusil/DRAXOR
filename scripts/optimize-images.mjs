@@ -25,15 +25,30 @@ const jobs = [
   { key: "chata60", file: "chata-60m2-v2.png" },
 ];
 
+const igJobs = [
+  { key: "ig1", file: "ig/ig-1.jpg" },
+  { key: "ig2", file: "ig/ig-2.jpg" },
+  { key: "ig3", file: "ig/ig-3.jpg" },
+  { key: "ig4", file: "ig/ig-4.jpg" },
+  { key: "ig5", file: "ig/ig-5.jpg" },
+];
+
 const candidateWidths = [480, 768, 960, 1200, 1440];
+const igOnly = process.argv.includes("--ig-only");
 
 function fmt(bytes) {
   if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
   return `${Math.round(bytes / 1024)} kB`;
 }
 
-fs.rmSync(outDir, { recursive: true, force: true });
-fs.mkdirSync(outDir, { recursive: true });
+if (!igOnly) {
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+}
+
+const igOutDir = path.join(outDir, "ig");
+fs.rmSync(igOutDir, { recursive: true, force: true });
+fs.mkdirSync(igOutDir, { recursive: true });
 
 const manifest = {};
 const report = [];
@@ -41,7 +56,7 @@ let originalTotal = 0;
 let generatedTotal = 0;
 const generatedByFormat = { avif: 0, webp: 0, jpg: 0 };
 
-for (const job of jobs) {
+async function processJob(job, destinationDir, publicPrefix) {
   const input = path.join(sourceDir, job.file);
   const originalBytes = fs.statSync(input).size;
   originalTotal += originalBytes;
@@ -56,26 +71,26 @@ for (const job of jobs) {
     const pipeline = sharp(input).rotate().resize({ width: target, withoutEnlargement: true });
     const base = `${job.key}-${target}`;
 
-    const avifPath = path.join(outDir, `${base}.avif`);
-    const webpPath = path.join(outDir, `${base}.webp`);
-    const jpgPath = path.join(outDir, `${base}.jpg`);
+    const avifPath = path.join(destinationDir, `${base}.avif`);
+    const webpPath = path.join(destinationDir, `${base}.webp`);
+    const jpgPath = path.join(destinationDir, `${base}.jpg`);
 
     await pipeline.clone().avif({ quality: 50, effort: 4 }).toFile(avifPath);
     await pipeline.clone().webp({ quality: 72 }).toFile(webpPath);
     await pipeline.clone().jpeg({ quality: 72, mozjpeg: true, progressive: true }).toFile(jpgPath);
 
     for (const format of ["avif", "webp", "jpg"]) {
-      const filePath = path.join(outDir, `${base}.${format}`);
+      const filePath = path.join(destinationDir, `${base}.${format}`);
       const bytes = fs.statSync(filePath).size;
       generatedTotal += bytes;
       generatedByFormat[format] += bytes;
-      asset[format].push({ src: `/images/${base}.${format}`, width: target });
+      asset[format].push({ src: `${publicPrefix}/${base}.${format}`, width: target });
     }
   }
 
   manifest[job.key] = asset;
   const largestAvif = asset.avif[asset.avif.length - 1];
-  const largestAvifBytes = fs.statSync(path.join(outDir, path.basename(largestAvif.src))).size;
+  const largestAvifBytes = fs.statSync(path.join(destinationDir, path.basename(largestAvif.src))).size;
   report.push({
     key: job.key,
     file: job.file,
@@ -86,25 +101,49 @@ for (const job of jobs) {
   });
 }
 
-const heroInput = path.join(sourceDir, "aframe_cabin_hero_1792270806419.jpg");
-await sharp(heroInput)
-  .rotate()
-  .resize(1200, 630, { fit: "cover", position: "centre" })
-  .jpeg({ quality: 76, mozjpeg: true })
-  .toFile(path.join(root, "public/og-image.jpg"));
+if (!igOnly) {
+  for (const job of jobs) {
+    await processJob(job, outDir, "/images");
+  }
+}
 
-const iconSvg = fs.readFileSync(path.join(root, "public/favicon.svg"));
-await sharp(iconSvg).resize(1024, 1024).png().toFile(path.join(root, "public/apple-touch-icon.png"));
+for (const job of igJobs) {
+  await processJob(job, igOutDir, "/images/ig");
+}
+
+if (!igOnly) {
+  const heroInput = path.join(sourceDir, "aframe_cabin_hero_1792270806419.jpg");
+  await sharp(heroInput)
+    .rotate()
+    .resize(1200, 630, { fit: "cover", position: "centre" })
+    .jpeg({ quality: 76, mozjpeg: true })
+    .toFile(path.join(root, "public/og-image.jpg"));
+
+  const iconSvg = fs.readFileSync(path.join(root, "public/favicon.svg"));
+  await sharp(iconSvg).resize(1024, 1024).png().toFile(path.join(root, "public/apple-touch-icon.png"));
+}
+
+const manifestPath = path.join(root, "src/image-manifest.ts");
+let nextManifest = manifest;
+if (igOnly) {
+  const current = fs.readFileSync(manifestPath, "utf8");
+  const json = current.replace(/^[\s\S]*export const images = /, "").replace(/ as const;\s*$/, "");
+  nextManifest = { ...JSON.parse(json), ...manifest };
+}
 
 const lines = [
   "/** Vygenerováno skriptem scripts/optimize-images.mjs. Neupravujte ručně. */",
-  `export const images = ${JSON.stringify(manifest, null, 2)} as const;`,
+  `export const images = ${JSON.stringify(nextManifest, null, 2)} as const;`,
   "",
 ];
-fs.writeFileSync(path.join(root, "src/image-manifest.ts"), lines.join("\n"));
+fs.writeFileSync(manifestPath, lines.join("\n"));
 
-const ogBytes = fs.statSync(path.join(root, "public/og-image.jpg")).size;
-const iconBytes = fs.statSync(path.join(root, "public/apple-touch-icon.png")).size;
+const ogBytes = fs.existsSync(path.join(root, "public/og-image.jpg"))
+  ? fs.statSync(path.join(root, "public/og-image.jpg")).size
+  : 0;
+const iconBytes = fs.existsSync(path.join(root, "public/apple-touch-icon.png"))
+  ? fs.statSync(path.join(root, "public/apple-touch-icon.png")).size
+  : 0;
 
 console.log("\nPůvodní JPEG použité na stránce");
 for (const row of report) {

@@ -673,12 +673,12 @@ export const productCopy: ProductCopy[] = [
   {
     "path": "/terasy",
     "title": "Dřevěné terasy na míru | Brno a jižní Morava | DRAXOR",
-    "description": "Dřevěné terasy na míru z Brna. Pečlivá spodní konstrukce, kvalitní dřevo a čisté detaily. K domu, chatě i pergole. Stavíme na jižní Moravě.",
+    "description": "Dřevěné i WPC terasy kolem bazénu na míru z Brna. Pečlivá spodní konstrukce, kvalitní dřevo a čisté detaily. K domu, chatě i pergole. Stavíme na jižní Moravě.",
     "h1": "Dřevěné terasy na míru – Brno a jižní Morava",
     "lead": [
       {
         "t": "p",
-        "text": "Dřevěná terasa propojí dům se zahradou a z obyčejného kousku trávníku udělá místo, kde budete trávit většinu léta. Navrhujeme a stavíme dřevěné terasy na míru k rodinným domům, chatám i dřevostavbám v Brně a po celém Jihomoravském kraji."
+        "text": "Dřevěná terasa propojí dům se zahradou a z obyčejného kousku trávníku udělá místo, kde budete trávit většinu léta. Navrhujeme a stavíme dřevěné i WPC terasy kolem bazénu na míru, k rodinným domům, chatám i dřevostavbám v Brně a po celém Jihomoravském kraji."
       },
       {
         "t": "h2",
@@ -722,11 +722,19 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "h2",
+        "text": "Terasy kolem bazénu"
+      },
+      {
+        "t": "p",
+        "text": "Stavíme dřevěné i WPC terasy kolem bazénu na míru. U bazénu musí být plocha příjemná na boso, dobře odvodněná a navržená tak, aby dřevo nebo kompozit mohly vysychat. Tvar, šířku ochozu i napojení na dům nebo zahradu určíme podle bazénu a pozemku."
+      },
+      {
+        "t": "h2",
         "text": "Pro koho stavíme terasy"
       },
       {
         "t": "p",
-        "text": "Dřevěnou terasu stavíme k novým i starším rodinným domům, k chatám na jižní Moravě, kolem bazénů i jako samostatné posezení v zahradě. Ať potřebujete malou terasu před vchodem, nebo velkou plochu pro venkovní jídelnu a lehátka, navrhneme ji tak, aby odpovídala tomu, jak ji budete opravdu používat."
+        "text": "Dřevěnou i WPC terasu stavíme k novým i starším rodinným domům, k chatám na jižní Moravě, kolem bazénů i jako samostatné posezení v zahradě. Ať potřebujete malou terasu před vchodem, nebo velkou plochu pro venkovní jídelnu a lehátka, navrhneme ji tak, aby odpovídala tomu, jak ji budete opravdu používat."
       },
       {
         "t": "h2",
@@ -795,7 +803,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Pošlete nám fotku místa, kde chcete terasu, a připravíme vám vizualizaci dřevěné terasy na míru. Zavolejte na **+420 732 527 871** nebo vyplňte poptávkový formulář."
+        "text": "Pošlete nám fotku místa, kde chcete terasu, a připravíme vám vizualizaci dřevěné nebo WPC terasy kolem bazénu na míru. Cena na zakázku. Zavolejte na **+420 732 527 871** nebo vyplňte poptávkový formulář."
       }
     ]
   },
@@ -912,16 +920,24 @@ export const productCopy: ProductCopy[] = [
   {
     "path": "/zahradni-prace",
     "title": "Zahradní práce a dřevěné prvky na míru | Brno | DRAXOR",
-    "description": "Zahradní práce z Brna: dřevěné prvky do zahrady na míru, ploty, vyvýšené záhony, schody, zábradlí, přístřešky a úpravy okolí chaty či terasy. Cena na zakázku.",
-    "h1": "Zahradní práce – dřevěné prvky na míru v Brně a okolí",
+    "description": "Kompletace zahradních prací z Brna: dřevěné prvky do zahrady na míru, ploty, vyvýšené záhony, schody, zábradlí, přístřešky a úpravy okolí chaty či terasy. Cena na zakázku.",
+    "h1": "Zahradní práce – kompletace zahradních prací v Brně a okolí",
     "lead": [
       {
         "t": "p",
-        "text": "Zahrada často potřebuje víc než terasu, pergolu nebo altán. Děláme dřevěné prvky do zahrady na míru, drobné tesařské a zahradní stavby a úpravy okolí chaty či terasy. Působíme v Brně a okolí a v celém Jihomoravském kraji."
+        "text": "Zahrada často potřebuje víc než terasu, pergolu nebo altán. Děláme kompletaci zahradních prací: dřevěné prvky do zahrady na míru, drobné tesařské a zahradní stavby a úpravy okolí chaty či terasy. Působíme v Brně a okolí a v celém Jihomoravském kraji."
       },
       {
         "t": "p",
         "text": "Cena na zakázku. Rozsah, materiál i provedení domluvíme podle místa a podle toho, k čemu mají prvky sloužit."
+      },
+      {
+        "t": "h2",
+        "text": "Kompletace zahradních prací"
+      },
+      {
+        "t": "p",
+        "text": "Kompletaci zahradních prací vedeme jako jednu zakázku: od jednotlivých dřevěných prvků po úpravy okolí chaty, terasy nebo bazénu. Rozsah složíme podle pozemku, ať potřebujete jeden kus, nebo víc navazujících prací najednou."
       },
       {
         "t": "h2",
@@ -930,6 +946,7 @@ export const productCopy: ProductCopy[] = [
       {
         "t": "ul",
         "items": [
+          "**Kompletace zahradních prací:** navazující dřevěné prvky a úpravy zahrady v jednom zadání.",
           "**Dřevěné prvky do zahrady na míru:** lavice, zástěny, květinové konstrukce a další kusy podle pozemku.",
           "**Drobné tesařské a zahradní stavby:** menší konstrukce, které doplní dům, chatu nebo stávající terasu.",
           "**Ploty:** dřevěné oplocení, které vymezí pozemek a ladí se stavbou i zahradou.",

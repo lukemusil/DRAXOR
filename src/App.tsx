@@ -34,6 +34,8 @@ import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { BlogArticle, BlogIndex } from "./pages/BlogPages";
 import { ProductPage } from "./pages/ProductPage";
 import { GardenCards, GardenPage } from "./pages/GardenPage";
+import { GalerieRedirect } from "./pages/GalerieRedirect";
+import { InstagramGrid } from "./components/InstagramGrid";
 import {
   budgetRanges,
   buildingTypes,
@@ -64,12 +66,6 @@ interface Material {
   title: string;
   desc: string;
   img: ResponsiveAsset;
-}
-
-interface GalleryItem {
-  image: ResponsiveAsset;
-  title: string;
-  category: string;
 }
 
 const interiorCeilings: { image: ResponsiveAsset; title: string }[] = [
@@ -115,7 +111,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
     { name: "Chaty", id: "chaty", href: "/chaty" },
     { name: "Spolupráce", id: "spoluprace" },
     { name: "Materiály", id: "materialy" },
-    { name: "Galerie", id: "galerie" },
+    { name: "Galerie", id: "instagram" },
     ...(siteConfig.showBlog && articles.length > 0 ? [{ name: "Blog", id: "blog", href: "/blog" }] : []),
     { name: "Poptávka", id: "poptavka" },
   ];
@@ -191,7 +187,21 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
               <a
                 key={item.id}
                 href={item.href ?? sectionHref(onHome, item.id)}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(event) => {
+                  setMobileMenuOpen(false);
+                  const href = item.href ?? sectionHref(onHome, item.id);
+                  const hashIndex = href.indexOf("#");
+                  if (hashIndex === -1) return;
+                  if (!onHome && !href.startsWith("/#")) return;
+                  event.preventDefault();
+                  const id = href.slice(hashIndex + 1);
+                  window.setTimeout(() => {
+                    const target = document.getElementById(id);
+                    if (!target) return;
+                    window.history.replaceState(null, "", `#${id}`);
+                    target.scrollIntoView();
+                  }, 80);
+                }}
                 className="text-lg font-bold text-[#d6cec3] hover:text-[#d8a876] uppercase tracking-wider font-headline transition-colors"
               >
                 {item.name}
@@ -201,7 +211,17 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
             <div className="pt-2">
               <a
                 href={sectionHref(onHome, "poptavka")}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(event) => {
+                  setMobileMenuOpen(false);
+                  if (!onHome) return;
+                  event.preventDefault();
+                  window.setTimeout(() => {
+                    const target = document.getElementById("poptavka");
+                    if (!target) return;
+                    window.history.replaceState(null, "", "#poptavka");
+                    target.scrollIntoView();
+                  }, 80);
+                }}
                 className="block text-center bg-[#c59b6d] text-[#120e0b] py-3 rounded-xl font-bold uppercase tracking-wider text-xs"
               >
                 Poptat nabídku
@@ -273,7 +293,7 @@ const CategoryStrip = () => {
     },
     {
       title: "Exteriér",
-      text: "Terasy, pergoly, altány a zahradní architektura na míru.",
+      text: "Terasy kolem bazénu, kompletace zahradních prací a zahradní architektura.",
       href: "#zahrada",
       image: images.timberHouse,
       alt: "Dřevěná stavba s terasou",
@@ -542,8 +562,8 @@ const FeaturedProducts = () => {
               Exteriér
             </h3>
             <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed max-w-3xl mb-8">
-              Zahradní architektura, terasy, pergoly, altány a venkovní realizace na míru. Cena je podle zakázky.
-              Stavíme v Brně a okolí a v Jihomoravském kraji.
+              Zahradní architektura, terasy kolem bazénu, pergoly, altány a kompletace zahradních prací na míru.
+              Cena je podle zakázky. Stavíme v Brně a okolí a v Jihomoravském kraji.
             </p>
             <GardenCards />
             <p className="mt-8">
@@ -739,187 +759,6 @@ const MaterialsSection = () => {
             </motion.div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-};
-
-const GallerySection = () => {
-  const [activeImage, setActiveImage] = useState<GalleryItem | null>(null);
-
-  const gallery: GalleryItem[] = [
-    {
-      image: images.aframe,
-      title: "Designová A-frame chata Alpin (50 m²)",
-      category: "A-Frame & Chaty",
-    },
-    {
-      image: images.srub,
-      title: "Moderní srubový dům Harmonie (50 m²)",
-      category: "Sruby",
-    },
-    {
-      image: images.timberHouse,
-      title: "Moderní dřevostavba s falcovanou střechou",
-      category: "Dřevostavby",
-    },
-    {
-      image: images.pergola,
-      title: "Pergoly – bioklimatická pergola a stínění",
-      category: "Exteriér",
-    },
-    {
-      image: images.timberHouse,
-      title: "Terasy – dřevěná terasa u dřevostavby",
-      category: "Exteriér",
-    },
-    {
-      image: images.brushed,
-      title: "Zahradní práce – dřevěné prvky na míru",
-      category: "Exteriér",
-    },
-    {
-      image: images.wood,
-      title: "Altány – tesařská dřevěná konstrukce",
-      category: "Exteriér",
-    },
-    {
-      image: images.roof,
-      title: "Stavba dřevostavby a tesařský krov",
-      category: "Krovy & Střechy",
-    },
-    {
-      image: images.acoustic,
-      title: "Dubové akustické lamelové panely",
-      category: "Interiéry",
-    },
-    ...interiorCeilings.map((item) => ({
-      image: item.image,
-      title: item.title,
-      category: "Interiéry",
-    })),
-  ];
-
-  return (
-    <section className="py-24 bg-black text-[#f5f2ed] border-t border-[#1f1914]" id="galerie">
-      <div className="container mx-auto px-6 text-center mb-16 max-w-3xl">
-        <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">
-          Portfolio realizací
-        </span>
-        <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
-          Naše řemeslo
-        </h2>
-        <p className="text-[#b8aea2] text-lg font-light">
-          Nahlédnutí do kvality, detailů a vášně, kterou vkládáme do každého jednotlivého projektu.
-        </p>
-      </div>
-
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {gallery.map((img, i) => (
-            <motion.button
-              type="button"
-              key={i}
-              whileHover={{ y: -4 }}
-              onClick={() => setActiveImage(img)}
-              className="relative aspect-[4/3] overflow-hidden rounded-2xl group cursor-pointer border border-[#221c16] hover:border-[#c59b6d]/50 bg-[#0c0c0c] transition-colors text-left w-full"
-            >
-              <ResponsiveImage
-                image={img.image}
-                alt={img.title}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="gallery-caption absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent transition-opacity flex flex-col justify-end p-6">
-                <span className="text-[10px] uppercase tracking-widest text-[#d8a876] mb-1 font-semibold">
-                  {img.category}
-                </span>
-                <span className="font-bold text-base text-[#f5f2ed]">{img.title}</span>
-              </div>
-            </motion.button>
-          ))}
-        </div>
-      </div>
-
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {activeImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/96 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-            onClick={() => setActiveImage(null)}
-          >
-            <div
-              className="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => setActiveImage(null)}
-                className="absolute -top-12 right-0 text-[#b8aea2] hover:text-[#f5f2ed] p-2"
-                aria-label="Zavřít"
-              >
-                <X size={28} />
-              </button>
-              <ResponsiveImage
-                image={activeImage.image}
-                alt={activeImage.title}
-                sizes="90vw"
-                pictureClassName="block max-w-full"
-                className="max-h-[75vh] w-auto object-contain rounded-2xl border border-[#261d14]"
-              />
-              <div className="mt-4 text-center">
-                <span className="text-xs uppercase tracking-widest text-[#d8a876] font-semibold">
-                  {activeImage.category}
-                </span>
-                <h3 className="text-xl font-bold text-[#f5f2ed] mt-1">{activeImage.title}</h3>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
-  );
-};
-
-const InstagramFeed = () => {
-  return (
-    <section className="py-20 bg-black text-[#f5f2ed] border-t border-[#1f1914]" id="instagram">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#120f0c] via-[#090909] to-[#16120e] border border-[#261f18] p-8 md:p-14 shadow-2xl flex flex-col md:flex-row justify-between items-center gap-8"
-        >
-          <div className="absolute -right-16 -top-16 w-72 h-72 bg-[#c59b6d]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 max-w-2xl text-center md:text-left">
-            <div className="inline-flex items-center space-x-2 bg-[#c59b6d]/15 border border-[#c59b6d]/30 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 text-[#ecd7be]">
-              <Instagram size={14} className="text-[#d8a876]" />
-              <span>@draxor.cz</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
-              Sledujte nás na Instagramu
-            </h2>
-            <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed">
-              Zákulisí našich staveb, videa z výroby, čerstvé realizace z terénu a inspirace ze světa poctivého dřeva a kovu.
-            </p>
-          </div>
-
-          <div className="relative z-10 flex flex-col sm:flex-row items-center gap-4 shrink-0">
-            <a
-              href={siteConfig.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gradient-to-r from-[#d8a876] to-[#c59b6d] hover:from-[#e0b483] hover:to-[#d0a475] text-[#120e0b] px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider flex items-center space-x-2.5 transition-all shadow-xl shadow-[#c59b6d]/20 hover:scale-105"
-            >
-              <Instagram size={18} />
-              <span>Sledovat @draxor.cz</span>
-              <ExternalLink size={16} />
-            </a>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
@@ -1500,7 +1339,7 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
-              <a href={sectionHref(onHome, "galerie")} className="hover:text-[#d8a876] transition-colors">
+              <a href={sectionHref(onHome, "instagram")} className="hover:text-[#d8a876] transition-colors">
                 Galerie
               </a>
             </li>
@@ -1731,7 +1570,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
     const typ = new URLSearchParams(window.location.search).get("typ");
     if (typ) setInquiryType(typ);
     if (!window.location.hash) return;
-    const target = document.querySelector(window.location.hash);
+    const hash = window.location.hash === "#galerie" ? "#instagram" : window.location.hash;
+    const target = document.querySelector(hash);
     if (target) target.scrollIntoView();
   }, [onHome]);
 
@@ -1748,8 +1588,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <FeaturedProducts />
             <ProcessSection />
             <MaterialsSection />
-            <GallerySection />
-            <InstagramFeed />
+            <InstagramGrid />
             {siteConfig.showBlog && articles.length > 0 && <BlogSection />}
             <QuoteSection preferredType={inquiryType} />
             <MapSection />
@@ -1757,6 +1596,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         )}
         {page.kind === "privacy" && <PrivacyPolicy />}
         {page.kind === "garden" && <GardenPage />}
+        {page.kind === "galerie" && <GalerieRedirect />}
         {page.kind === "product" && <ProductPage product={page.product} />}
         {page.kind === "blog" && <BlogIndex />}
         {page.kind === "article" && <BlogArticle article={page.article} />}
