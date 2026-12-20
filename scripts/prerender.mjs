@@ -371,7 +371,7 @@ if (home.includes("Designová A-frame chata Alpin</a>") || home.includes("Modern
   process.exit(1);
 }
 if (!home.includes("Zahradní architektura") || !home.includes("Cena na zakázku") || !home.includes('href="/#poptavka"')) {
-  console.error("Úvodní kategorie Zahrada nemá zahradní architekturu s cenou na zakázku a poptávkou.");
+  console.error("Úvodní kategorie Exteriér nemá zahradní architekturu s cenou na zakázku a poptávkou.");
   process.exit(1);
 }
 
@@ -404,11 +404,19 @@ if (!fs.existsSync(path.join(root, "dist/CNAME"))) {
 
 const gardenHtml = fs.readFileSync(path.join(root, "dist/zahrada/index.html"), "utf8");
 const gardenWorkHtml = fs.readFileSync(path.join(root, "dist/zahradni-prace/index.html"), "utf8");
-for (const needle of ["Zahrada", "Terasy", "Pergoly", "Zahradní práce", "Zahradní architektura", "Altány", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahradni-prace"', 'href="/altany"']) {
+for (const needle of ["Exteriér", "Terasy", "Pergoly", "Zahradní práce", "Zahradní architektura", "Altány", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahradni-prace"', 'href="/altany"']) {
   if (!home.includes(needle) || !gardenHtml.includes(needle)) {
     console.error(`Úvod nebo /zahrada neobsahuje: ${needle}`);
     process.exit(1);
   }
+}
+if (!home.includes('href="/zahrada"')) {
+  console.error("Úvod nemá odkaz na /zahrada.");
+  process.exit(1);
+}
+if (!home.includes(">Stavby<") || home.includes(">Chaty</button>")) {
+  console.error("Filtr Produkty má mít záložku Stavby, ne Chaty.");
+  process.exit(1);
 }
 if (!sitemap.includes("<loc>https://draxor.cz/zahrada</loc>") || !sitemap.includes("<loc>https://draxor.cz/zahradni-prace</loc>")) {
   console.error("Sitemap neobsahuje /zahrada nebo /zahradni-prace.");

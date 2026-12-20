@@ -70,6 +70,64 @@ export const images = {
       }
     ]
   },
+  "heroJezero": {
+    "width": 1198,
+    "height": 1441,
+    "avif": [
+      {
+        "src": "/images/heroJezero-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/heroJezero-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/heroJezero-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/heroJezero-1198.avif",
+        "width": 1198
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/heroJezero-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/heroJezero-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/heroJezero-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/heroJezero-1198.webp",
+        "width": 1198
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/heroJezero-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/heroJezero-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/heroJezero-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/heroJezero-1198.jpg",
+        "width": 1198
+      }
+    ]
+  },
   "aframe": {
     "width": 896,
     "height": 1200,

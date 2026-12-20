@@ -15,7 +15,7 @@ export function GardenCards() {
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">
-              Zahrada
+              Exteriér
             </span>
           </a>
           <div className="flex flex-1 flex-col p-5">
@@ -53,8 +53,8 @@ export function GardenPage() {
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Brno a okolí</p>
         <h1 className="mb-6 text-4xl font-bold tracking-tight font-headline text-[#fbf8f5] md:text-5xl">{gardenSeo.h1}</h1>
         <p className="mb-10 max-w-3xl text-base leading-relaxed font-light text-[#d6cec3]">
-          Terasy, pergoly, altány, zahradní práce a zahradní architekturu vedeme v kategorii Zahrada. Zadání i cenu
-          domluvíme podle konkrétního pozemku. Stavíme v Brně a okolí a v Jihomoravském kraji.
+          Zahradní architektura, terasy, pergoly, altány a venkovní realizace na míru. Zadání i cenu domluvíme podle
+          konkrétního pozemku. Stavíme v Brně a okolí a v Jihomoravském kraji.
         </p>
         <GardenCards />
         <div className="mt-12 flex flex-col items-start gap-4 border border-[#221c16] bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:justify-between">

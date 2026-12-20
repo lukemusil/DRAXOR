@@ -8,6 +8,7 @@ const outDir = path.join(root, "public/images");
 
 const jobs = [
   { key: "hero", file: "aframe_cabin_hero_1792270806419.jpg" },
+  { key: "heroJezero", file: "aframe_jezero_mlha.jpg" },
   { key: "aframe", file: "aframe_cabin_50m2_1792420411215.jpg" },
   { key: "srub", file: "modern_srub_50m2_1792420411532.jpg" },
   { key: "timberHouse", file: "modern_timber_house_1788274013170.jpg" },
