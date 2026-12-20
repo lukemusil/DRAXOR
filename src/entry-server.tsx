@@ -93,7 +93,7 @@ export function documentMeta(url: string) {
   const canonical =
     page.kind === "home" ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${path === "/404" ? "/" : path}`;
 
-  const hero = images.hero;
+  const hero = images.heroJezero;
   const preload = {
     href: hero.avif[hero.avif.length - 1]?.src ?? "/og-image.jpg",
     imagesrcset: hero.avif.map((variant) => `${variant.src} ${variant.width}w`).join(", "),

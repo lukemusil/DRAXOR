@@ -219,14 +219,14 @@ const Hero = () => {
     <section className="relative min-h-[100svh] overflow-hidden bg-black text-[#f5f2ed]">
       <div className="absolute inset-0">
         <ResponsiveImage
-          image={images.chata60}
-          alt="Dřevěná chata s obkladem z thermowoodových palubek"
+          image={images.heroJezero}
+          alt="A-frame chata u mlžného jezera"
           sizes="100vw"
           priority
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-[42%_center] brightness-[0.68]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/45" />
       </div>
 
       <div className="container relative z-10 mx-auto flex min-h-[100svh] flex-col justify-end px-6 pb-16 pt-36 md:pb-20">
