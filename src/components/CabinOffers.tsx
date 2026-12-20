@@ -4,10 +4,16 @@ import { images } from "../image-manifest";
 
 const inquiryHref = "/#poptavka";
 
+const homeCabinOffers = cabinOffers.slice(0, 2);
+
 function CabinCards({ placement }: { placement: "home" | "page" }) {
+  const offers = placement === "home" ? homeCabinOffers : cabinOffers;
+  const gridClass = placement === "home" ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "grid grid-cols-1 md:grid-cols-3 gap-6";
+  const imageSizes = placement === "home" ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 100vw";
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {cabinOffers.map((cabin, index) => {
+    <div className={gridClass}>
+      {offers.map((cabin, index) => {
         const detailsHref = `${cabinsPath}#${cabin.anchor}`;
         return (
           <article
@@ -20,7 +26,7 @@ function CabinCards({ placement }: { placement: "home" | "page" }) {
                 <ResponsiveImage
                   image={images[cabin.image]}
                   alt={cabin.imageAlt}
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes={imageSizes}
                   className="aspect-[4/3] w-full object-cover"
                 />
               </a>
@@ -29,7 +35,7 @@ function CabinCards({ placement }: { placement: "home" | "page" }) {
                 <ResponsiveImage
                   image={images[cabin.image]}
                   alt={cabin.imageAlt}
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes={imageSizes}
                   priority={index === 0}
                   className="aspect-[4/3] w-full object-cover"
                 />
@@ -94,7 +100,7 @@ export function CabinOffers({ placement }: { placement: "home" | "page" }) {
         <CabinCards placement="home" />
         <p className="mt-8 text-sm font-light text-[#b8aea2]">
           <a href={cabinsPath} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
-            Více o dřevěných chatách
+            Všechny chaty →
           </a>
         </p>
       </div>

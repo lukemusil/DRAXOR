@@ -1,17 +1,25 @@
 import { ArrowRight } from "lucide-react";
 import { ResponsiveImage } from "../components/ResponsiveImage";
-import { gardenItems, gardenSeo } from "../content/garden";
+import { gardenItems, gardenSeo, type GardenItem } from "../content/garden";
 
-export function GardenCards() {
+export function GardenCards({ items = gardenItems }: { items?: readonly GardenItem[] }) {
+  const twoColumn = items.length <= 2;
+  const gridClass = twoColumn
+    ? "grid grid-cols-1 md:grid-cols-2 gap-8"
+    : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8";
+  const imageSizes = twoColumn
+    ? "(min-width: 768px) 50vw, 100vw"
+    : "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw";
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {gardenItems.map((item) => (
+    <div className={gridClass}>
+      {items.map((item) => (
         <article key={item.id} className="group flex flex-col border border-[#221c16] bg-[#0c0c0c]">
           <a href={item.href} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
             <ResponsiveImage
               image={item.image}
               alt={item.imageAlt}
-              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+              sizes={imageSizes}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">
