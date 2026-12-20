@@ -154,8 +154,6 @@ const required = [
   ["úvod", home, "Stáhnout celý balíček (ZIP)"],
   ["úvod", home, "draxor-text-gold.svg"],
   ["úvod", home, "draxor-text-gold.png"],
-  ["úvod", home, "Jak spolupráce probíhá"],
-  ["úvod", home, "Termíny upřesníme v nabídce"],
   ["úvod", home, "Typ stavby"],
   ["úvod", home, "Lokalita stavby"],
   ["úvod", home, "Orientační rozpočet"],
@@ -184,12 +182,13 @@ if (
 }
 
 const homeMeta = documentMeta("/");
+const blogIndex = fs.readFileSync(path.join(root, "dist/blog/index.html"), "utf8");
 if (homeMeta.showBlog) {
-  if (!home.includes("Z našeho blogu")) {
-    console.error("showBlog je zapnuté, ale blog v HTML chybí.");
+  if (!blogIndex.includes("Blog")) {
+    console.error("showBlog je zapnuté, ale stránka /blog v HTML chybí.");
     process.exit(1);
   }
-} else if (home.includes("Z našeho blogu")) {
+} else if (home.includes("Z našeho blogu") || blogIndex.includes("Číst článek")) {
   console.error("Blog má být skrytý, dokud není showBlog zapnuté.");
   process.exit(1);
 }
@@ -283,6 +282,8 @@ if (!areas.includes("Brno") || !areas.includes("Jihomoravský kraj")) {
 
 const cabinPriceLabels = ["od 625 000 Kč", "od 1 000 000 Kč", "od 1 500 000 Kč"];
 const cabinTitles = ["Chata 25 m²", "Chata 40 m²", "Chata 60 m²"];
+const homeCabinPriceLabels = ["od 625 000 Kč", "od 1 000 000 Kč"];
+const homeCabinTitles = ["Chata 25 m²", "Chata 40 m²"];
 const cabinNote = "Přesnou cenu spočítáme podle materiálů, provedení a vašeho pozemku.";
 const chaty = fs.readFileSync(path.join(root, "dist/chaty/index.html"), "utf8");
 for (const needle of [
@@ -341,11 +342,15 @@ if (!chatyLd.some((item) => item["@type"] === "FAQPage")) {
   console.error("Stránka /chaty nemá FAQ JSON-LD.");
   process.exit(1);
 }
-for (const needle of [...cabinTitles, ...cabinPriceLabels, cabinNote, "základní provedení", "bez základové desky", 'href="/chaty"']) {
+for (const needle of [...homeCabinTitles, ...homeCabinPriceLabels, cabinNote, "základní provedení", "bez základové desky", 'href="/chaty"', "Všechny chaty"]) {
   if (!home.includes(needle)) {
     console.error(`Úvodní sekce chat neobsahuje: ${needle}`);
     process.exit(1);
   }
+}
+if (home.includes("Chata 60 m²") || home.includes("od 1 500 000 Kč")) {
+  console.error("Úvod má ukazovat jen chaty 25 m² a 40 m²; 60 m² zůstává na /chaty.");
+  process.exit(1);
 }
 if (home.includes("s DPH") || home.includes("bez DPH") || home.includes("highPrice")) {
   console.error("Úvod nesmí uvádět DPH ani horní cenu chat.");
@@ -370,8 +375,16 @@ if (home.includes("Designová A-frame chata Alpin</a>") || home.includes("Modern
   console.error("Úvodní kategorie Stavby má ukazovat chaty, ne staré karty A-frame, srubu a dřevostavby.");
   process.exit(1);
 }
-if (!home.includes("Zahradní architektura") || !home.includes("Cena na zakázku") || !home.includes('href="/#poptavka"')) {
-  console.error("Úvodní kategorie Exteriér nemá zahradní architekturu s cenou na zakázku a poptávkou.");
+if (!home.includes("Terasy") || !home.includes("Pergoly") || !home.includes("Cena na zakázku") || !home.includes('href="/#poptavka"')) {
+  console.error("Úvodní kategorie Exteriér nemá terasy a pergoly s cenou na zakázku a poptávkou.");
+  process.exit(1);
+}
+if (!home.includes("Dřevěný strop a podlaha") || !home.includes("Akustické panely") || !home.includes('href="/akusticke-panely"')) {
+  console.error("Úvodní kategorie Interiér nemá strop, podlahu a akustické panely.");
+  process.exit(1);
+}
+if (!home.includes("Celý Exteriér (altány, zahradní architektura a práce)")) {
+  console.error("Úvod nemá odkaz na celý Exteriér.");
   process.exit(1);
 }
 
@@ -405,8 +418,14 @@ if (!fs.existsSync(path.join(root, "dist/CNAME"))) {
 const gardenHtml = fs.readFileSync(path.join(root, "dist/zahrada/index.html"), "utf8");
 const gardenWorkHtml = fs.readFileSync(path.join(root, "dist/zahradni-prace/index.html"), "utf8");
 for (const needle of ["Exteriér", "Terasy", "Pergoly", "Zahradní práce", "Zahradní architektura", "Altány", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahradni-prace"', 'href="/altany"']) {
-  if (!home.includes(needle) || !gardenHtml.includes(needle)) {
-    console.error(`Úvod nebo /zahrada neobsahuje: ${needle}`);
+  if (!gardenHtml.includes(needle)) {
+    console.error(`Stránka /zahrada neobsahuje: ${needle}`);
+    process.exit(1);
+  }
+}
+for (const needle of ["Exteriér", "Terasy", "Pergoly", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahrada"']) {
+  if (!home.includes(needle)) {
+    console.error(`Úvod neobsahuje: ${needle}`);
     process.exit(1);
   }
 }
@@ -420,6 +439,24 @@ if (!home.includes(">Stavby<") || home.includes(">Chaty</button>")) {
 }
 if (!sitemap.includes("<loc>https://draxor.cz/zahrada</loc>") || !sitemap.includes("<loc>https://draxor.cz/zahradni-prace</loc>")) {
   console.error("Sitemap neobsahuje /zahrada nebo /zahradni-prace.");
+  process.exit(1);
+}
+if (!sitemap.includes("<loc>https://draxor.cz/materialy</loc>") || !sitemap.includes("<loc>https://draxor.cz/spoluprace</loc>")) {
+  console.error("Sitemap neobsahuje /materialy nebo /spoluprace.");
+  process.exit(1);
+}
+const materialsHtml = fs.readFileSync(path.join(root, "dist/materialy/index.html"), "utf8");
+const processHtml = fs.readFileSync(path.join(root, "dist/spoluprace/index.html"), "utf8");
+if (!materialsHtml.includes("Prémiové materiály") || !home.includes('href="/materialy"')) {
+  console.error("Chybí stránka /materialy nebo odkaz z úvodu.");
+  process.exit(1);
+}
+if (!processHtml.includes("Jak spolupráce probíhá") || !home.includes('href="/spoluprace"')) {
+  console.error("Chybí stránka /spoluprace nebo odkaz z úvodu.");
+  process.exit(1);
+}
+if (home.includes("Prémiové materiály") || home.includes("Termíny upřesníme v nabídce") || home.includes("Severské dřevo a krovy")) {
+  console.error("Úvod nemá obsahovat dlouhé sekce Materiály ani Spolupráce.");
   process.exit(1);
 }
 for (const needle of ["Zahradní práce", "Cena na zakázku", 'href="/#poptavka"', "Brně a okolí", "Jihomoravském kraji"]) {

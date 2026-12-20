@@ -5,6 +5,8 @@ import { images } from "./image-manifest";
 import { articles } from "./content/articles";
 import { buildCabinProductsJsonLd, cabinsPath } from "./content/cabins";
 import { gardenSeo } from "./content/garden";
+import { materialsSeo } from "./pages/MaterialsPage";
+import { processSeo } from "./pages/ProcessPage";
 import { htmlRoutes, resolvePage, sitemapPaths } from "./content/routes";
 import {
   analyticsHeadHtml,
@@ -82,6 +84,10 @@ export function documentMeta(url: string) {
                 title: "Galerie realizací | DRAXOR",
                 description: "Aktuální stavby DRAXOR z terénu na Instagramu @draxor.cz.",
               }
+          : page.kind === "materials"
+            ? { title: materialsSeo.title, description: materialsSeo.description }
+          : page.kind === "process"
+            ? { title: processSeo.title, description: processSeo.description }
           : product
             ? { title: product.title, description: product.description }
             : page.kind === "blog"

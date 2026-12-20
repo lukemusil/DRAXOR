@@ -17,7 +17,7 @@ export function InstagramGrid() {
   const showCta = posts.length < INSTAGRAM_GRID_SLOTS;
 
   return (
-    <section className="border-t border-[#1f1914] bg-black py-24 text-[#f5f2ed]" id="instagram">
+    <section className="border-t border-[#1f1914] bg-black py-16 text-[#f5f2ed]" id="instagram">
       <span id="galerie" className="sr-only">
         Galerie
       </span>
