@@ -70,17 +70,19 @@ export function InstagramGrid() {
               href={instagramProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${tileClass} flex flex-col justify-between bg-[#0c0c0c] p-5 md:p-7`}
+              className={`${tileClass} flex flex-col justify-between bg-[#0c0c0c] p-3 sm:p-5 md:p-7`}
             >
               <div className="flex items-center gap-2 text-[#d8a876]">
-                <Instagram size={18} />
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em]">@draxor.cz</span>
+                <Instagram size={16} />
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] sm:text-[11px] sm:tracking-[0.2em]">
+                  @draxor.cz
+                </span>
               </div>
               <div>
-                <p className="font-headline text-2xl font-bold uppercase leading-tight tracking-tight text-[#fbf8f5] md:text-3xl">
+                <p className="font-headline text-base font-bold uppercase leading-tight tracking-tight text-[#fbf8f5] sm:text-2xl md:text-3xl">
                   Sledujte aktuální stavby z terénu
                 </p>
-                <p className="mt-6 border-b border-[#d8a876] pb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#d8a876]">
+                <p className="mt-3 border-b border-[#d8a876] pb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#d8a876] sm:mt-6 sm:text-[11px] sm:tracking-[0.18em]">
                   Otevřít Instagram →
                 </p>
               </div>

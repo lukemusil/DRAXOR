@@ -187,7 +187,21 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
               <a
                 key={item.id}
                 href={item.href ?? sectionHref(onHome, item.id)}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(event) => {
+                  setMobileMenuOpen(false);
+                  const href = item.href ?? sectionHref(onHome, item.id);
+                  const hashIndex = href.indexOf("#");
+                  if (hashIndex === -1) return;
+                  if (!onHome && !href.startsWith("/#")) return;
+                  event.preventDefault();
+                  const id = href.slice(hashIndex + 1);
+                  window.setTimeout(() => {
+                    const target = document.getElementById(id);
+                    if (!target) return;
+                    window.history.replaceState(null, "", `#${id}`);
+                    target.scrollIntoView();
+                  }, 80);
+                }}
                 className="text-lg font-bold text-[#d6cec3] hover:text-[#d8a876] uppercase tracking-wider font-headline transition-colors"
               >
                 {item.name}
@@ -197,7 +211,17 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
             <div className="pt-2">
               <a
                 href={sectionHref(onHome, "poptavka")}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(event) => {
+                  setMobileMenuOpen(false);
+                  if (!onHome) return;
+                  event.preventDefault();
+                  window.setTimeout(() => {
+                    const target = document.getElementById("poptavka");
+                    if (!target) return;
+                    window.history.replaceState(null, "", "#poptavka");
+                    target.scrollIntoView();
+                  }, 80);
+                }}
                 className="block text-center bg-[#c59b6d] text-[#120e0b] py-3 rounded-xl font-bold uppercase tracking-wider text-xs"
               >
                 Poptat nabídku
