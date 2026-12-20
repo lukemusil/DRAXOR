@@ -31,6 +31,8 @@ import { BlogArticle, BlogIndex } from "./pages/BlogPages";
 import { ProductPage } from "./pages/ProductPage";
 import { GardenCards, GardenPage } from "./pages/GardenPage";
 import { GalerieRedirect } from "./pages/GalerieRedirect";
+import { MaterialsPage } from "./pages/MaterialsPage";
+import { ProcessPage } from "./pages/ProcessPage";
 import { InstagramGrid } from "./components/InstagramGrid";
 import {
   budgetRanges,
@@ -76,7 +78,8 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
   const navItems = [
     { name: "Produkty", id: "produkty" },
     { name: "Chaty", id: "chaty", href: "/chaty" },
-    { name: "Galerie", id: "instagram" },
+    { name: "Materiály", id: "materialy", href: "/materialy" },
+    { name: "Galerie", id: "galerie", href: "/galerie" },
     ...(siteConfig.showBlog && articles.length > 0 ? [{ name: "Blog", id: "blog", href: "/blog" }] : []),
     { name: "Poptávka", id: "poptavka" },
   ];
@@ -262,7 +265,7 @@ const FeaturedProducts = () => {
         <div className="mb-12 flex flex-col gap-6 border-b border-[#221c16] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d8a876]">
-              Katalog
+              Ukázka
             </span>
             <h2 className="font-headline text-4xl font-bold uppercase tracking-tight text-[#fbf8f5] md:text-5xl">
               Produkty
@@ -851,12 +854,12 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
-              <a href={sectionHref(onHome, "instagram")} className="hover:text-[#d8a876] transition-colors">
+              <a href="/galerie" className="hover:text-[#d8a876] transition-colors">
                 Galerie
               </a>
             </li>
             <li>
-              <a href={sectionHref(onHome, "materialy")} className="hover:text-[#d8a876] transition-colors">
+              <a href="/materialy" className="hover:text-[#d8a876] transition-colors">
                 Materiály
               </a>
             </li>
@@ -872,7 +875,7 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
-              <a href={sectionHref(onHome, "spoluprace")} className="hover:text-[#d8a876] transition-colors">
+              <a href="/spoluprace" className="hover:text-[#d8a876] transition-colors">
                 Jak spolupráce probíhá
               </a>
             </li>
@@ -1102,6 +1105,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
         {page.kind === "privacy" && <PrivacyPolicy />}
         {page.kind === "garden" && <GardenPage />}
         {page.kind === "galerie" && <GalerieRedirect />}
+        {page.kind === "materials" && <MaterialsPage />}
+        {page.kind === "process" && <ProcessPage />}
         {page.kind === "product" && <ProductPage product={page.product} />}
         {page.kind === "blog" && <BlogIndex />}
         {page.kind === "article" && <BlogArticle article={page.article} />}

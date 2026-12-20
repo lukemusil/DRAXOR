@@ -90,10 +90,7 @@ export function CabinOffers({ placement }: { placement: "home" | "page" }) {
             Dřevěné chaty na zakázku
           </h3>
           <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed">
-            Stavíme jakoukoliv chatu na zakázku. Rozměr, půdorys, dispozici i obklad navrhneme podle pozemku a vašeho
-            přání. Konstrukce je rámová, v systému two-by-four, fasáda z dřevěného obkladu, například z thermowoodových
-            palubek. Karty níže jsou orientační příklady rozměrů s cenou od. Stavíme v Brně a okolí a v Jihomoravském
-            kraji.
+            Stavíme jakoukoliv chatu na zakázku. Karty níže jsou orientační příklady rozměrů s cenou od.
           </p>
         </div>
         {note}

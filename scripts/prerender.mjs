@@ -441,6 +441,24 @@ if (!sitemap.includes("<loc>https://draxor.cz/zahrada</loc>") || !sitemap.includ
   console.error("Sitemap neobsahuje /zahrada nebo /zahradni-prace.");
   process.exit(1);
 }
+if (!sitemap.includes("<loc>https://draxor.cz/materialy</loc>") || !sitemap.includes("<loc>https://draxor.cz/spoluprace</loc>")) {
+  console.error("Sitemap neobsahuje /materialy nebo /spoluprace.");
+  process.exit(1);
+}
+const materialsHtml = fs.readFileSync(path.join(root, "dist/materialy/index.html"), "utf8");
+const processHtml = fs.readFileSync(path.join(root, "dist/spoluprace/index.html"), "utf8");
+if (!materialsHtml.includes("Prémiové materiály") || !home.includes('href="/materialy"')) {
+  console.error("Chybí stránka /materialy nebo odkaz z úvodu.");
+  process.exit(1);
+}
+if (!processHtml.includes("Jak spolupráce probíhá") || !home.includes('href="/spoluprace"')) {
+  console.error("Chybí stránka /spoluprace nebo odkaz z úvodu.");
+  process.exit(1);
+}
+if (home.includes("Prémiové materiály") || home.includes("Termíny upřesníme v nabídce") || home.includes("Severské dřevo a krovy")) {
+  console.error("Úvod nemá obsahovat dlouhé sekce Materiály ani Spolupráce.");
+  process.exit(1);
+}
 for (const needle of ["Zahradní práce", "Cena na zakázku", 'href="/#poptavka"', "Brně a okolí", "Jihomoravském kraji"]) {
   if (!gardenWorkHtml.includes(needle)) {
     console.error(`Stránka /zahradni-prace neobsahuje: ${needle}`);

@@ -1,5 +1,7 @@
 import { articles } from "./articles";
 import { gardenPath, gardenSeo } from "./garden";
+import { materialsSeo } from "../pages/MaterialsPage";
+import { processSeo } from "../pages/ProcessPage";
 import { productByPath, productPages, type ProductPageData } from "./products";
 import type { Article } from "./articles";
 import { normalizePath, seo, siteConfig } from "../site.config";
@@ -9,6 +11,8 @@ export type ResolvedPage =
   | { kind: "privacy" }
   | { kind: "garden" }
   | { kind: "galerie" }
+  | { kind: "materials" }
+  | { kind: "process" }
   | { kind: "product"; product: ProductPageData }
   | { kind: "blog" }
   | { kind: "article"; article: Article }
@@ -20,6 +24,8 @@ export function resolvePage(pathname: string): ResolvedPage {
   if (path === "/ochrana-osobnich-udaju") return { kind: "privacy" };
   if (path === gardenPath) return { kind: "garden" };
   if (path === "/galerie") return { kind: "galerie" };
+  if (path === "/materialy") return { kind: "materials" };
+  if (path === "/spoluprace") return { kind: "process" };
   if (path === "/blog") return { kind: "blog" };
   if (path.startsWith("/blog/")) {
     const slug = path.slice("/blog/".length);
@@ -33,7 +39,14 @@ export function resolvePage(pathname: string): ResolvedPage {
 }
 
 export function sitemapPaths(): { loc: string; lastmod?: string }[] {
-  const paths = ["/", "/ochrana-osobnich-udaju", gardenPath, ...productPages.map((product) => product.path)];
+  const paths = [
+    "/",
+    "/ochrana-osobnich-udaju",
+    gardenPath,
+    "/materialy",
+    "/spoluprace",
+    ...productPages.map((product) => product.path),
+  ];
   const entries: { loc: string; lastmod?: string }[] = paths.map((path) => ({
     loc: path === "/" ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${path}`,
   }));
@@ -74,6 +87,18 @@ export function htmlRoutes(): { url: string; file: string; title: string; h1: st
       file: "dist/galerie/index.html",
       title: "Galerie realizací | DRAXOR",
       h1: "Galerie realizací",
+    },
+    {
+      url: "/materialy",
+      file: "dist/materialy/index.html",
+      title: materialsSeo.title,
+      h1: materialsSeo.h1,
+    },
+    {
+      url: "/spoluprace",
+      file: "dist/spoluprace/index.html",
+      title: processSeo.title,
+      h1: processSeo.h1,
     },
     ...productPages.map((product) => ({
       url: product.path,
