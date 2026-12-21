@@ -99,19 +99,12 @@
 
 .product-loop-scroller {
   container-type: inline-size;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   width: calc(100% + var(--loop-peek));
   margin-right: calc(-1 * var(--loop-peek));
-  scrollbar-width: none;
-  -ms-overflow-style: none;
   cursor: grab;
-  touch-action: pan-x pan-y;
+  touch-action: pan-y;
   overscroll-behavior-x: contain;
-}
-
-.product-loop-scroller::-webkit-scrollbar {
-  display: none;
 }
 
 .product-loop-scroller.is-dragging {
@@ -123,6 +116,22 @@
   display: flex;
   width: max-content;
   align-items: stretch;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+.product-loop-slide,
+.product-loop-slide article,
+.product-loop-slide picture,
+.product-loop-slide img {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.product-loop-slide img {
+  content-visibility: visible;
 }
 
 .product-loop-slide {

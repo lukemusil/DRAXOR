@@ -29,6 +29,8 @@ function CabinCard({
             image={images[cabin.image]}
             alt={cabin.imageAlt}
             sizes={imageSizes}
+            priority
+            decoding="sync"
             className="aspect-[4/3] w-full object-cover"
           />
         </a>

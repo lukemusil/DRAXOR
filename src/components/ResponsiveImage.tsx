@@ -26,6 +26,7 @@ type ResponsiveImageProps = {
   className?: string;
   pictureClassName?: string;
   priority?: boolean;
+  decoding?: "async" | "auto" | "sync";
 };
 
 export function ResponsiveImage({
@@ -35,6 +36,7 @@ export function ResponsiveImage({
   className,
   pictureClassName = "block h-full w-full",
   priority = false,
+  decoding = "async",
 }: ResponsiveImageProps) {
   return (
     <picture className={pictureClassName}>
@@ -49,7 +51,8 @@ export function ResponsiveImage({
         height={image.height}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
-        decoding="async"
+        decoding={decoding}
+        draggable={false}
         className={className}
       />
     </picture>
