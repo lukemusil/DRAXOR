@@ -24,7 +24,13 @@ const interiorItems = [
   },
 ] as const;
 
-export function InteriorCard({ item }: { item: (typeof interiorItems)[number] }) {
+export function InteriorCard({
+  item,
+  eager = false,
+}: {
+  item: (typeof interiorItems)[number];
+  eager?: boolean;
+}) {
   return (
     <article className="group flex h-full flex-col border border-[#221c16] bg-[#0c0c0c]">
       <a href={item.href} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
@@ -32,6 +38,8 @@ export function InteriorCard({ item }: { item: (typeof interiorItems)[number] })
           image={item.image}
           alt={item.imageAlt}
           sizes="(min-width: 768px) 42vw, 86vw"
+          priority={eager}
+          decoding={eager ? "sync" : "async"}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">

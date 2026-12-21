@@ -313,7 +313,7 @@ const FeaturedProducts = () => {
             <InfiniteCarousel ref={gardenCarouselRef} label="Exteriér" gapClassName="gap-8" gap="2rem">
               {gardenItems.map((item) => (
                 <div key={item.id} className="h-full">
-                  <GardenCard item={item} imageSizes="(min-width: 768px) 42vw, 86vw" />
+                  <GardenCard item={item} imageSizes="(min-width: 768px) 42vw, 86vw" eager />
                 </div>
               ))}
             </InfiniteCarousel>
@@ -345,7 +345,7 @@ const FeaturedProducts = () => {
             <InfiniteCarousel ref={interiorCarouselRef} label="Interiér" gapClassName="gap-8" gap="2rem">
               {interiorItems.map((item) => (
                 <div key={item.id} className="h-full">
-                  <InteriorCard item={item} />
+                  <InteriorCard item={item} eager />
                 </div>
               ))}
             </InfiniteCarousel>

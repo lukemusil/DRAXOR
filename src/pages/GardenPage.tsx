@@ -5,9 +5,11 @@ import { gardenItems, gardenSeo, type GardenItem } from "../content/garden";
 export function GardenCard({
   item,
   imageSizes,
+  eager = false,
 }: {
   item: GardenItem;
   imageSizes: string;
+  eager?: boolean;
 }) {
   return (
     <article className="group flex h-full flex-col border border-[#221c16] bg-[#0c0c0c]">
@@ -16,6 +18,8 @@ export function GardenCard({
           image={item.image}
           alt={item.imageAlt}
           sizes={imageSizes}
+          priority={eager}
+          decoding={eager ? "sync" : "async"}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">
