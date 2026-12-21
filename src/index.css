@@ -94,7 +94,7 @@
 .product-loop {
   --loop-gap: 1.5rem;
   --loop-peek: 2.75rem;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .product-loop-scroller {
@@ -127,7 +127,7 @@
 
 .product-loop-slide {
   flex: 0 0 auto;
-  width: calc(100cqi - var(--loop-peek) - 0.85rem);
+  width: calc(100cqi - var(--loop-peek) - 1.15rem);
 }
 
 @media (min-width: 768px) {
