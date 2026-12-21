@@ -88,10 +88,6 @@ export const gardenItems: GardenItem[] = [
   },
 ];
 
-export const homeGardenItems: GardenItem[] = gardenItems.filter(
-  (item) => item.id === "terasy" || item.id === "pergoly",
-);
-
 export const gardenSeo = {
   title: "Exteriér a zahradní architektura | DRAXOR",
   description:

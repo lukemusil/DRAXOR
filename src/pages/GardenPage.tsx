@@ -2,6 +2,55 @@ import { ArrowRight } from "lucide-react";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { gardenItems, gardenSeo, type GardenItem } from "../content/garden";
 
+export function GardenCard({
+  item,
+  imageSizes,
+}: {
+  item: GardenItem;
+  imageSizes: string;
+}) {
+  return (
+    <article className="group flex h-full flex-col border border-[#221c16] bg-[#0c0c0c]">
+      <a href={item.href} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
+        <ResponsiveImage
+          image={item.image}
+          alt={item.imageAlt}
+          sizes={imageSizes}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">
+          Exteriér
+        </span>
+      </a>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="mb-2 text-xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] group-hover:text-[#d8a876] transition-colors">
+          <a href={item.href}>{item.title}</a>
+        </h3>
+        {item.highlight && (
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#d8a876]">{item.highlight}</p>
+        )}
+        {item.priceLabel && <p className="mb-2 text-sm font-semibold text-[#d8a876]">{item.priceLabel}</p>}
+        <p className="mb-4 flex-grow text-sm leading-relaxed font-light text-[#b8aea2]">{item.description}</p>
+        <a
+          href={item.href}
+          className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-[#d8a876] hover:text-[#f5eee6] transition-colors"
+        >
+          <span>{item.linkLabel}</span>
+          <ArrowRight size={14} />
+        </a>
+        {item.ctaHref && item.ctaLabel && (
+          <a
+            href={item.ctaHref}
+            className="mt-4 inline-flex items-center justify-center bg-[#c59b6d] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
+          >
+            {item.ctaLabel}
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export function GardenCards({ items = gardenItems }: { items?: readonly GardenItem[] }) {
   const twoColumn = items.length <= 2;
   const gridClass = twoColumn
@@ -14,44 +63,9 @@ export function GardenCards({ items = gardenItems }: { items?: readonly GardenIt
   return (
     <div className={gridClass}>
       {items.map((item) => (
-        <article key={item.id} className="group flex flex-col border border-[#221c16] bg-[#0c0c0c]">
-          <a href={item.href} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
-            <ResponsiveImage
-              image={item.image}
-              alt={item.imageAlt}
-              sizes={imageSizes}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">
-              Exteriér
-            </span>
-          </a>
-          <div className="flex flex-1 flex-col p-5">
-            <h3 className="mb-2 text-xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] group-hover:text-[#d8a876] transition-colors">
-              <a href={item.href}>{item.title}</a>
-            </h3>
-            {item.highlight && (
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#d8a876]">{item.highlight}</p>
-            )}
-            {item.priceLabel && <p className="mb-2 text-sm font-semibold text-[#d8a876]">{item.priceLabel}</p>}
-            <p className="mb-4 flex-grow text-sm leading-relaxed font-light text-[#b8aea2]">{item.description}</p>
-            <a
-              href={item.href}
-              className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-[#d8a876] hover:text-[#f5eee6] transition-colors"
-            >
-              <span>{item.linkLabel}</span>
-              <ArrowRight size={14} />
-            </a>
-            {item.ctaHref && item.ctaLabel && (
-              <a
-                href={item.ctaHref}
-                className="mt-4 inline-flex items-center justify-center bg-[#c59b6d] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
-              >
-                {item.ctaLabel}
-              </a>
-            )}
-          </div>
-        </article>
+        <div key={item.id} className="h-full">
+          <GardenCard item={item} imageSizes={imageSizes} />
+        </div>
       ))}
     </div>
   );

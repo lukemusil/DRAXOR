@@ -282,8 +282,8 @@ if (!areas.includes("Brno") || !areas.includes("Jihomoravský kraj")) {
 
 const cabinPriceLabels = ["od 625 000 Kč", "od 1 000 000 Kč", "od 1 500 000 Kč"];
 const cabinTitles = ["Chata 25 m²", "Chata 40 m²", "Chata 60 m²"];
-const homeCabinPriceLabels = ["od 625 000 Kč", "od 1 000 000 Kč"];
-const homeCabinTitles = ["Chata 25 m²", "Chata 40 m²"];
+const homeCabinPriceLabels = ["od 625 000 Kč", "od 1 000 000 Kč", "od 1 500 000 Kč"];
+const homeCabinTitles = ["Chata 25 m²", "Chata 40 m²", "Chata 60 m²"];
 const cabinNote = "Přesnou cenu spočítáme podle materiálů, provedení a vašeho pozemku.";
 const chaty = fs.readFileSync(path.join(root, "dist/chaty/index.html"), "utf8");
 for (const needle of [
@@ -348,8 +348,8 @@ for (const needle of [...homeCabinTitles, ...homeCabinPriceLabels, cabinNote, "z
     process.exit(1);
   }
 }
-if (home.includes("Chata 60 m²") || home.includes("od 1 500 000 Kč")) {
-  console.error("Úvod má ukazovat jen chaty 25 m² a 40 m²; 60 m² zůstává na /chaty.");
+if (!home.includes("Chata 60 m²") || !home.includes("od 1 500 000 Kč")) {
+  console.error("Úvod má ukazovat všechny tři orientační příklady chat včetně 60 m².");
   process.exit(1);
 }
 if (home.includes("s DPH") || home.includes("bez DPH") || home.includes("highPrice")) {
@@ -375,8 +375,16 @@ if (home.includes("Designová A-frame chata Alpin</a>") || home.includes("Modern
   console.error("Úvodní kategorie Stavby má ukazovat chaty, ne staré karty A-frame, srubu a dřevostavby.");
   process.exit(1);
 }
-if (!home.includes("Terasy") || !home.includes("Pergoly") || !home.includes("Cena na zakázku") || !home.includes('href="/#poptavka"')) {
-  console.error("Úvodní kategorie Exteriér nemá terasy a pergoly s cenou na zakázku a poptávkou.");
+if (
+  !home.includes("Terasy") ||
+  !home.includes("Pergoly") ||
+  !home.includes("Zahradní práce") ||
+  !home.includes("Altány") ||
+  !home.includes("Zahradní architektura") ||
+  !home.includes("Cena na zakázku") ||
+  !home.includes('href="/#poptavka"')
+) {
+  console.error("Úvodní kategorie Exteriér nemá všech pět karet s cenou na zakázku a poptávkou.");
   process.exit(1);
 }
 if (!home.includes("Dřevěný strop a podlaha") || !home.includes("Akustické panely") || !home.includes('href="/akusticke-panely"')) {
@@ -385,6 +393,10 @@ if (!home.includes("Dřevěný strop a podlaha") || !home.includes("Akustické p
 }
 if (!home.includes("Celý Exteriér (altány, zahradní architektura a práce)")) {
   console.error("Úvod nemá odkaz na celý Exteriér.");
+  process.exit(1);
+}
+if (!home.includes("Předchozí položka") || !home.includes("Další položka") || !home.includes("product-loop-scroller")) {
+  console.error("Úvodní produkty nemají šipky a nekonečný vodorovný posuv.");
   process.exit(1);
 }
 
