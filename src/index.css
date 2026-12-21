@@ -90,6 +90,56 @@
   box-shadow: none !important;
 }
 
+/* Nekonečný vodorovný posuv produktů na úvodu. Karty drží šířku původní dvoukolony. */
+.product-loop {
+  --loop-gap: 1.5rem;
+  --loop-peek: 2.75rem;
+  overflow: hidden;
+}
+
+.product-loop-scroller {
+  container-type: inline-size;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: calc(100% + var(--loop-peek));
+  margin-right: calc(-1 * var(--loop-peek));
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+}
+
+.product-loop-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.product-loop-scroller.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.product-loop-track {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+}
+
+.product-loop-slide {
+  flex: 0 0 auto;
+  width: calc(100cqi - var(--loop-peek) - 0.85rem);
+}
+
+@media (min-width: 768px) {
+  .product-loop {
+    --loop-peek: 4.75rem;
+  }
+
+  .product-loop-slide {
+    width: calc((100cqi - var(--loop-peek) - var(--loop-gap)) / 2);
+  }
+}
+
 /*
   Plné plochy dřív visely na těžkém stínu. Místo něj je 1px hrana barvou
   textu na zlaté (#120e0b). Border-box drží původní rozměry.

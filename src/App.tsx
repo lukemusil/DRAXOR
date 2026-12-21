@@ -18,22 +18,24 @@ import {
   Download,
   ExternalLink,
 } from "lucide-react";
-import React, { useState, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { CabinOffers } from "./components/CabinOffers";
 import { ConfigValue } from "./components/ConfigValue";
 import { ResponsiveImage } from "./components/ResponsiveImage";
 import { images } from "./image-manifest";
 import { articles } from "./content/articles";
-import { homeGardenItems } from "./content/garden";
+import { gardenItems } from "./content/garden";
 import { resolvePage } from "./content/routes";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { BlogArticle, BlogIndex } from "./pages/BlogPages";
 import { ProductPage } from "./pages/ProductPage";
-import { GardenCards, GardenPage } from "./pages/GardenPage";
+import { GardenCard, GardenPage } from "./pages/GardenPage";
 import { GalerieRedirect } from "./pages/GalerieRedirect";
 import { MaterialsPage } from "./pages/MaterialsPage";
 import { ProcessPage } from "./pages/ProcessPage";
 import { InstagramGrid } from "./components/InstagramGrid";
+import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./components/InfiniteCarousel";
+import { InteriorCard, interiorItems } from "./components/InteriorCards";
 import {
   budgetRanges,
   buildingTypes,
@@ -252,6 +254,8 @@ const Hero = () => {
 
 const FeaturedProducts = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const gardenCarouselRef = useRef<InfiniteCarouselHandle>(null);
+  const interiorCarouselRef = useRef<InfiniteCarouselHandle>(null);
   const categories = [
     { id: "all", label: "Vše" },
     { id: "Stavby", label: "Stavby" },
@@ -260,7 +264,7 @@ const FeaturedProducts = () => {
   ] as const;
 
   return (
-    <section className="bg-black py-20 text-[#f5f2ed]" id="produkty">
+    <section className="overflow-x-hidden bg-black py-20 text-[#f5f2ed]" id="produkty">
       <div className="container mx-auto px-6">
         <div className="mb-12 flex flex-col gap-6 border-b border-[#221c16] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -291,14 +295,28 @@ const FeaturedProducts = () => {
 
         {(selectedCategory === "all" || selectedCategory === "Exteriér") && (
           <div className={selectedCategory === "all" ? "mt-16 border-t border-[#1f1914] pt-12" : ""} id="zahrada">
-            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Exteriér</span>
-            <h3 className="mb-4 font-headline text-3xl font-bold uppercase tracking-tighter text-[#fbf8f5] md:text-4xl">
-              Terasy a pergoly
-            </h3>
-            <p className="mb-8 max-w-3xl text-base font-light leading-relaxed text-[#b8aea2] md:text-lg">
-              Terasy kolem bazénu a bioklimatické pergoly na míru. Cena je podle zakázky.
-            </p>
-            <GardenCards items={homeGardenItems} />
+            <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Exteriér</span>
+                <h3 className="mb-4 font-headline text-3xl font-bold uppercase tracking-tighter text-[#fbf8f5] md:text-4xl">
+                  Terasy a pergoly
+                </h3>
+                <p className="max-w-3xl text-base font-light leading-relaxed text-[#b8aea2] md:text-lg">
+                  Terasy kolem bazénu a bioklimatické pergoly na míru. Cena je podle zakázky.
+                </p>
+              </div>
+              <CarouselNav
+                onPrev={() => gardenCarouselRef.current?.prev()}
+                onNext={() => gardenCarouselRef.current?.next()}
+              />
+            </div>
+            <InfiniteCarousel ref={gardenCarouselRef} label="Exteriér" gapClassName="gap-8" gap="2rem">
+              {gardenItems.map((item) => (
+                <div key={item.id} className="h-full">
+                  <GardenCard item={item} imageSizes="(min-width: 768px) 42vw, 86vw" />
+                </div>
+              ))}
+            </InfiniteCarousel>
             <p className="mt-8">
               <a href="/zahrada" className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
                 Celý Exteriér (altány, zahradní architektura a práce) →
@@ -309,74 +327,28 @@ const FeaturedProducts = () => {
 
         {(selectedCategory === "all" || selectedCategory === "Interiér") && (
           <div id="interier" className={selectedCategory === "all" ? "mt-16 border-t border-[#1f1914] pt-12" : ""}>
-            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Interiér</span>
-            <h3 className="mb-4 font-headline text-3xl font-bold uppercase tracking-tighter text-[#fbf8f5] md:text-4xl">
-              Strop, podlaha a akustika
-            </h3>
-            <p className="mb-8 max-w-3xl text-base font-light leading-relaxed text-[#b8aea2] md:text-lg">
-              Dřevěný strop a podlaha z masivu a akustické panely na míru. Cena je podle zakázky.
-            </p>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <article className="group flex flex-col border border-[#221c16] bg-[#0c0c0c]">
-                <a href="/#poptavka" className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
-                  <ResponsiveImage
-                    image={images.stropCelkovy}
-                    alt="Dřevěný strop a podlaha z masivu"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">
-                    Interiér
-                  </span>
-                </a>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="mb-2 font-headline text-xl font-bold uppercase tracking-tight text-[#fbf8f5] transition-colors group-hover:text-[#d8a876]">
-                    <a href="/#poptavka">Dřevěný strop a podlaha</a>
-                  </h3>
-                  <p className="mb-2 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
-                  <p className="mb-4 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">
-                    Pohledový strop z prken s přiznanými krokvemi a podlaha z masivu, vyrobené na míru z kvalitního dřeva.
-                  </p>
-                  <a
-                    href="/#poptavka"
-                    className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-[#d8a876] transition-colors hover:text-[#f5eee6]"
-                  >
-                    <span>Poptat strop a podlahu</span>
-                    <ArrowRight size={14} />
-                  </a>
-                </div>
-              </article>
-
-              <article className="group flex flex-col border border-[#221c16] bg-[#0c0c0c]">
-                <a href="/akusticke-panely" className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
-                  <ResponsiveImage
-                    image={images.acoustic}
-                    alt="Dřevěné akustické lamelové panely na akustickém filcu"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">
-                    Interiér
-                  </span>
-                </a>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="mb-2 font-headline text-xl font-bold uppercase tracking-tight text-[#fbf8f5] transition-colors group-hover:text-[#d8a876]">
-                    <a href="/akusticke-panely">Akustické panely</a>
-                  </h3>
-                  <p className="mb-2 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
-                  <p className="mb-4 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">
-                    Dubové lamelové panely na akustickém filcu zlepší akustiku a vzhled interiéru.
-                  </p>
-                  <a
-                    href="/akusticke-panely"
-                    className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-[#d8a876] transition-colors hover:text-[#f5eee6]"
-                  >
-                    <span>Více o akustických panelech</span>
-                    <ArrowRight size={14} />
-                  </a>
-                </div>
-              </article>
+            <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Interiér</span>
+                <h3 className="mb-4 font-headline text-3xl font-bold uppercase tracking-tighter text-[#fbf8f5] md:text-4xl">
+                  Strop, podlaha a akustika
+                </h3>
+                <p className="max-w-3xl text-base font-light leading-relaxed text-[#b8aea2] md:text-lg">
+                  Dřevěný strop a podlaha z masivu a akustické panely na míru. Cena je podle zakázky.
+                </p>
+              </div>
+              <CarouselNav
+                onPrev={() => interiorCarouselRef.current?.prev()}
+                onNext={() => interiorCarouselRef.current?.next()}
+              />
             </div>
+            <InfiniteCarousel ref={interiorCarouselRef} label="Interiér" gapClassName="gap-8" gap="2rem">
+              {interiorItems.map((item) => (
+                <div key={item.id} className="h-full">
+                  <InteriorCard item={item} />
+                </div>
+              ))}
+            </InfiniteCarousel>
           </div>
         )}
       </div>

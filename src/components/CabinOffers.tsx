@@ -1,75 +1,134 @@
+import { useRef, type ReactNode, type RefObject } from "react";
 import { ResponsiveImage } from "./ResponsiveImage";
-import { cabinOffers, cabinPriceNote, cabinsPath } from "../content/cabins";
+import { cabinOffers, cabinPriceNote, cabinsPath, type CabinOffer } from "../content/cabins";
 import { images } from "../image-manifest";
+import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./InfiniteCarousel";
 
 const inquiryHref = "/#poptavka";
 
-const homeCabinOffers = cabinOffers.slice(0, 2);
-
-function CabinCards({ placement }: { placement: "home" | "page" }) {
-  const offers = placement === "home" ? homeCabinOffers : cabinOffers;
-  const gridClass = placement === "home" ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "grid grid-cols-1 md:grid-cols-3 gap-6";
-  const imageSizes = placement === "home" ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 100vw";
+function CabinCard({
+  cabin,
+  placement,
+  index,
+}: {
+  cabin: CabinOffer;
+  placement: "home" | "page";
+  index: number;
+}) {
+  const detailsHref = `${cabinsPath}#${cabin.anchor}`;
+  const imageSizes = placement === "home" ? "(min-width: 768px) 42vw, 86vw" : "(min-width: 768px) 33vw, 100vw";
 
   return (
-    <div className={gridClass}>
-      {offers.map((cabin, index) => {
-        const detailsHref = `${cabinsPath}#${cabin.anchor}`;
-        return (
-          <article
-            key={cabin.anchor}
-            id={placement === "page" ? cabin.anchor : undefined}
-            className="flex flex-col border border-[#221c16] bg-[#0c0c0c] scroll-mt-28"
-          >
-            {placement === "home" ? (
-              <a href={detailsHref} className="block border-b border-[#221c16]">
-                <ResponsiveImage
-                  image={images[cabin.image]}
-                  alt={cabin.imageAlt}
-                  sizes={imageSizes}
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </a>
-            ) : (
-              <div className="border-b border-[#221c16]">
-                <ResponsiveImage
-                  image={images[cabin.image]}
-                  alt={cabin.imageAlt}
-                  sizes={imageSizes}
-                  priority={index === 0}
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </div>
-            )}
-            <div className="flex flex-1 flex-col p-6">
-              <p className="text-[10px] uppercase tracking-widest font-semibold text-[#d8a876]">
-                {cabin.area}
-                <span className="px-2 text-[#8f8274]">/</span>
-                {cabin.use}
-              </p>
-              <h3 className="mt-3 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
-                {placement === "home" ? (
-                  <a href={detailsHref} className="hover:text-[#d8a876] transition-colors">
-                    {cabin.title}
-                  </a>
-                ) : (
-                  cabin.title
-                )}
-              </h3>
-              <p className="mt-3 flex-grow text-sm leading-relaxed font-light text-[#b8aea2]">{cabin.description}</p>
-              <p className="mt-6 border-t border-[#221c16] pt-4 text-3xl font-bold tracking-tight text-[#d8a876]">
-                {cabin.priceLabel}
-              </p>
-              <a
-                href={inquiryHref}
-                className="mt-5 inline-flex items-center justify-center bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5eee6]"
-              >
-                Nezávazná poptávka
-              </a>
-            </div>
-          </article>
-        );
-      })}
+    <article
+      id={placement === "page" ? cabin.anchor : undefined}
+      className="flex h-full flex-col border border-[#221c16] bg-[#0c0c0c] scroll-mt-28"
+    >
+      {placement === "home" ? (
+        <a href={detailsHref} className="block border-b border-[#221c16]">
+          <ResponsiveImage
+            image={images[cabin.image]}
+            alt={cabin.imageAlt}
+            sizes={imageSizes}
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </a>
+      ) : (
+        <div className="border-b border-[#221c16]">
+          <ResponsiveImage
+            image={images[cabin.image]}
+            alt={cabin.imageAlt}
+            sizes={imageSizes}
+            priority={index === 0}
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-[10px] uppercase tracking-widest font-semibold text-[#d8a876]">
+          {cabin.area}
+          <span className="px-2 text-[#8f8274]">/</span>
+          {cabin.use}
+        </p>
+        <h3 className="mt-3 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
+          {placement === "home" ? (
+            <a href={detailsHref} className="hover:text-[#d8a876] transition-colors">
+              {cabin.title}
+            </a>
+          ) : (
+            cabin.title
+          )}
+        </h3>
+        <p className="mt-3 flex-grow text-sm leading-relaxed font-light text-[#b8aea2]">{cabin.description}</p>
+        <p className="mt-6 border-t border-[#221c16] pt-4 text-3xl font-bold tracking-tight text-[#d8a876]">
+          {cabin.priceLabel}
+        </p>
+        <a
+          href={inquiryHref}
+          className="mt-5 inline-flex items-center justify-center bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5eee6]"
+        >
+          Nezávazná poptávka
+        </a>
+      </div>
+    </article>
+  );
+}
+
+function HomeCabinCarousel({ carouselRef }: { carouselRef: RefObject<InfiniteCarouselHandle | null> }) {
+  return (
+    <InfiniteCarousel ref={carouselRef} label="Dřevěné chaty" gapClassName="gap-6" gap="1.5rem">
+      {cabinOffers.map((cabin, index) => (
+        <div key={cabin.anchor} className="h-full">
+          <CabinCard cabin={cabin} placement="home" index={index} />
+        </div>
+      ))}
+    </InfiniteCarousel>
+  );
+}
+
+function CabinCards({
+  placement,
+  carouselRef,
+}: {
+  placement: "home" | "page";
+  carouselRef?: RefObject<InfiniteCarouselHandle | null>;
+}) {
+  if (placement === "home" && carouselRef) return <HomeCabinCarousel carouselRef={carouselRef} />;
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {cabinOffers.map((cabin, index) => (
+        <div key={cabin.anchor} className="h-full">
+          <CabinCard cabin={cabin} placement="page" index={index} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function HomeCabinOffers({ note }: { note: ReactNode }) {
+  const carouselRef = useRef<InfiniteCarouselHandle>(null);
+
+  return (
+    <div id="drevene-chaty" data-cabin-offers="home" className="mb-12">
+      <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-3xl">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">Stavby</span>
+          <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
+            Dřevěné chaty na zakázku
+          </h3>
+          <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed">
+            Stavíme jakoukoliv chatu na zakázku. Karty níže jsou orientační příklady rozměrů s cenou od.
+          </p>
+        </div>
+        <CarouselNav onPrev={() => carouselRef.current?.prev()} onNext={() => carouselRef.current?.next()} />
+      </div>
+      {note}
+      <CabinCards placement="home" carouselRef={carouselRef} />
+      <p className="mt-8 text-sm font-light text-[#b8aea2]">
+        <a href={cabinsPath} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+          Všechny chaty →
+        </a>
+      </p>
     </div>
   );
 }
@@ -82,26 +141,7 @@ export function CabinOffers({ placement }: { placement: "home" | "page" }) {
   );
 
   if (placement === "home") {
-    return (
-      <div id="drevene-chaty" data-cabin-offers="home" className="mb-12">
-        <div className="max-w-3xl mb-8">
-          <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">Stavby</span>
-          <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
-            Dřevěné chaty na zakázku
-          </h3>
-          <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed">
-            Stavíme jakoukoliv chatu na zakázku. Karty níže jsou orientační příklady rozměrů s cenou od.
-          </p>
-        </div>
-        {note}
-        <CabinCards placement="home" />
-        <p className="mt-8 text-sm font-light text-[#b8aea2]">
-          <a href={cabinsPath} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
-            Všechny chaty →
-          </a>
-        </p>
-      </div>
-    );
+    return <HomeCabinOffers note={note} />;
   }
 
   return (
