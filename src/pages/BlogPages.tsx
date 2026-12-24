@@ -59,7 +59,7 @@ export function BlogIndex() {
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight font-headline text-[#fbf8f5] mb-6">Blog</h1>
         {articles.length === 0 ? (
           <p className="text-[#d6cec3] text-base leading-relaxed font-light">
-            Články připravujeme. Brzy sem přibudou texty o chatách, srubech a dřevostavbách na jižní Moravě.
+            Články připravujeme. Brzy sem přibudou texty o dřevěných chatách s obkladem a dřevostavbách na jižní Moravě.
           </p>
         ) : (
           <ul className="space-y-8">

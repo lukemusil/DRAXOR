@@ -20,7 +20,7 @@ export type ProductPageData = {
 
 const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | "gallery">> = {
   "/chaty": {
-    buildingType: "Dřevěná chata",
+    buildingType: "Dřevěná chata s obkladem",
     eyebrow: "Dřevěné chaty",
     gallery: [
       { image: "chata25", alt: "Chata 25 m² s obkladem z thermowoodových palubek" },

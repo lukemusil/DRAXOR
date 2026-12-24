@@ -49,6 +49,12 @@ function sectionHref(onHome: boolean, id: string) {
   return onHome ? `#${id}` : `/#${id}`;
 }
 
+function inquiryTypeFromQuery(value: string): string {
+  if (value === "Dřevěná chata") return "Dřevěná chata s obkladem";
+  if (value === "Srub") return "Jiné";
+  return value;
+}
+
 const filterTabClass = (active: boolean) =>
   `border-b pb-1 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors ${
     active ? "border-[#d8a876] text-[#d8a876]" : "border-transparent text-[#b8aea2] hover:text-[#f5f2ed]"
@@ -876,7 +882,7 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
           <ul className="space-y-3 text-sm text-[#b8aea2] font-light">
             <li>
               <a href="/chaty" className="hover:text-[#d8a876] transition-colors">
-                Dřevěné chaty
+                Dřevěné chaty s obkladem
               </a>
             </li>
             <li>
@@ -887,11 +893,6 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
             <li>
               <a href="/a-frame-chata" className="hover:text-[#d8a876] transition-colors">
                 A-frame chaty
-              </a>
-            </li>
-            <li>
-              <a href="/srub" className="hover:text-[#d8a876] transition-colors">
-                Sruby
               </a>
             </li>
             <li>
@@ -1055,7 +1056,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   useEffect(() => {
     if (!onHome || typeof window === "undefined") return;
     const typ = new URLSearchParams(window.location.search).get("typ");
-    if (typ) setInquiryType(typ);
+    if (typ) setInquiryType(inquiryTypeFromQuery(typ));
     if (!window.location.hash) return;
     const hash = window.location.hash === "#galerie" ? "#instagram" : window.location.hash;
     const target = document.querySelector(hash);

@@ -12,7 +12,11 @@ import {
   analyticsHeadHtml,
   buildLocalBusinessJsonLd,
   enabledAnalytics,
+  enabledGoogleTagId,
+  enabledMetaPixelId,
+  googleTagHeadHtml,
   googleVerificationToken,
+  metaPixelHeadHtml,
   normalizePath,
   priceFromLabel,
   productPrices,
@@ -95,7 +99,7 @@ export function documentMeta(url: string) {
                 title: "Blog | DRAXOR",
                 description:
                   articles.length === 0
-                    ? "Články DRAXOR o chatách, srubech a dřevostavbách. Zatím je připravujeme."
+                    ? "Články DRAXOR o dřevěných chatách s obkladem a dřevostavbách. Zatím je připravujeme."
                     : "Články DRAXOR o dřevinách a materiálech, se kterými stavíme v Brně a na jižní Moravě.",
               }
             : article
@@ -139,10 +143,14 @@ export function documentMeta(url: string) {
         ? `<meta name="seznam-wmt" content="${seznamVerificationToken()}" />`
         : "",
       analyticsHeadHtml(),
+      metaPixelHeadHtml(),
+      googleTagHeadHtml(),
     ]
       .filter(Boolean)
       .join("\n"),
     analyticsEnabled: Boolean(enabledAnalytics()),
+    metaPixelEnabled: Boolean(enabledMetaPixelId()),
+    googleTagEnabled: Boolean(enabledGoogleTagId()),
     googleVerification: googleVerificationToken(),
     showBlog: siteConfig.showBlog,
     hasPrices: Object.keys(productPrices).some((id) => priceFromLabel(id) !== null),
