@@ -58,6 +58,18 @@ export const siteConfig = {
 
   /** Hodnota ze Seznam Webmasteru pro meta seznam-wmt. Prázdné = tag se nevloží. */
   seznamSiteVerification: "",
+
+  /**
+   * Číselné ID Meta Pixelu, například "123456789012345".
+   * Prázdný řetězec = vypnuto, do HTML se nic nevloží.
+   */
+  metaPixelId: "",
+
+  /**
+   * ID Google Tagu, například "G-XXXXXXXXXX", "AW-XXXXXXXXXX" nebo "GT-XXXXXXXXXX".
+   * Prázdný řetězec = vypnuto, do HTML se nic nevloží.
+   */
+  googleTagId: "",
 } as const;
 
 /**
@@ -72,10 +84,9 @@ export const productPrices: Record<string, string> = {
 };
 
 export const buildingTypes = [
-  "Dřevěná chata",
+  "Dřevěná chata s obkladem",
   "Dřevostavba",
   "A-frame chata",
-  "Srub",
   "Hliníková pergola",
   "Akustické panely",
   "Altán",
@@ -103,9 +114,9 @@ export const routes = {
 
 export const seo = {
   home: {
-    title: "DRAXOR – Dřevostavby, A-frame chaty, sruby a pergoly",
+    title: "DRAXOR – Dřevěné chaty s obkladem, dřevostavby, pergoly a terasy",
     description:
-      "DRAXOR z Brna navrhuje a staví dřevěné chaty s obkladem, dřevostavby, A-frame chaty, sruby, hliníkové pergoly a akustické dřevěné panely. Nezávazná kalkulace na míru.",
+      "DRAXOR z Brna navrhuje a staví dřevěné chaty s obkladem, dřevostavby, A-frame chaty, hliníkové pergoly, terasy a akustické dřevěné panely. Nezávazná kalkulace na míru.",
   },
   privacy: {
     title: "Zásady ochrany osobních údajů | DRAXOR",
@@ -197,6 +208,54 @@ export function seznamVerificationToken(): string | null {
   const value = String(siteConfig.seznamSiteVerification).trim();
   if (!value || isPlaceholder(value) || /[<>"']/.test(value)) return null;
   return value;
+}
+
+/** Platné číselné ID Meta Pixelu, jinak null a nic se nevkládá. */
+export function enabledMetaPixelId(): string | null {
+  const value = String(siteConfig.metaPixelId).trim();
+  if (!value || isPlaceholder(value)) return null;
+  if (!/^\d{5,20}$/.test(value)) return null;
+  return value;
+}
+
+/** Platné ID Google Tagu (G-, AW- nebo GT-), jinak null a nic se nevkládá. */
+export function enabledGoogleTagId(): string | null {
+  const value = String(siteConfig.googleTagId).trim();
+  if (!value || isPlaceholder(value)) return null;
+  if (!/^(G|AW|GT)-[A-Z0-9]{4,20}$/i.test(value)) return null;
+  return value;
+}
+
+/** Standardní Meta Pixel do hlavičky. Prázdné nebo neplatné ID = prázdný řetězec. */
+export function metaPixelHeadHtml(): string {
+  const id = enabledMetaPixelId();
+  if (!id) return "";
+  return `<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${id}');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${id}&ev=PageView&noscript=1" alt="" /></noscript>`;
+}
+
+/** Standardní Google Tag (gtag.js) do hlavičky. Prázdné nebo neplatné ID = prázdný řetězec. */
+export function googleTagHeadHtml(): string {
+  const id = enabledGoogleTagId();
+  if (!id) return "";
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${id}');
+</script>`;
 }
 
 /** HomeAndConstructionBusiness bez ulice. Jméno značky je DRAXOR, ne sídlo. */

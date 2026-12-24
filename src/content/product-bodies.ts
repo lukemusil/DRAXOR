@@ -750,7 +750,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Dřevěná terasa se skvěle doplňuje s bioklimatickou pergolou nebo dřevěným altánem. A k našim A-frame chatám i srubům terasa patří samozřejmě. Protože stavíme všechno z jedné ruky, celé venkovní zázemí může být navržené jako jeden celek."
+        "text": "Dřevěná terasa se skvěle doplňuje s bioklimatickou pergolou nebo dřevěným altánem. A k našim A-frame chatám i dřevěným chatám s obkladem terasa patří samozřejmě. Protože stavíme všechno z jedné ruky, celé venkovní zázemí může být navržené jako jeden celek."
       },
       {
         "t": "h2",

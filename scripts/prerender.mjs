@@ -226,6 +226,33 @@ if (homeMeta.analyticsEnabled) {
   console.error("Vypnutá analytika se nesmí objevit na webu ani v zásadách.");
   process.exit(1);
 }
+if (homeMeta.metaPixelEnabled) {
+  if (!home.includes("fbevents.js") || !home.includes("fbq('init'") || !privacy.includes("Meta Pixel")) {
+    console.error("Zapnutý Meta Pixel musí být v HTML i v zásadách.");
+    process.exit(1);
+  }
+} else if (
+  home.includes("fbevents.js") ||
+  home.includes("connect.facebook.net") ||
+  home.includes("fbq(") ||
+  privacy.includes("Meta Pixel")
+) {
+  console.error("Vypnutý Meta Pixel se nesmí objevit na webu ani v zásadách.");
+  process.exit(1);
+}
+if (homeMeta.googleTagEnabled) {
+  if (!home.includes("googletagmanager.com/gtag/js") || !home.includes("gtag('config'") || !privacy.includes("Google Tag")) {
+    console.error("Zapnutý Google Tag musí být v HTML i v zásadách.");
+    process.exit(1);
+  }
+} else if (home.includes("googletagmanager.com/gtag/js") || home.includes("gtag(") || privacy.includes("Google Tag")) {
+  console.error("Vypnutý Google Tag se nesmí objevit na webu ani v zásadách.");
+  process.exit(1);
+}
+if (!homeMeta.metaPixelEnabled && !homeMeta.googleTagEnabled && privacy.includes("Měření kampaní")) {
+  console.error("Vypnuté měření kampaní se nesmí objevit v zásadách.");
+  process.exit(1);
+}
 
 if (home.includes("Poptávka byla úspěšně odeslána")) {
   console.error("Úvodní HTML nesmí před odesláním hlásit úspěch formuláře.");
@@ -397,6 +424,19 @@ if (!home.includes("Celý Exteriér (altány, zahradní architektura a práce)")
 }
 if (!home.includes("Předchozí položka") || !home.includes("Další položka") || !home.includes("product-loop-scroller")) {
   console.error("Úvodní produkty nemají šipky a nekonečný vodorovný posuv.");
+  process.exit(1);
+}
+if (
+  !home.includes("DRAXOR – Dřevěné chaty s obkladem, dřevostavby, pergoly a terasy") ||
+  home.includes("A-frame chaty, sruby") ||
+  home.includes(">Sruby<") ||
+  home.includes(">Srub<")
+) {
+  console.error("Úvod má nabízet dřevěné chaty s obkladem a nesmí inzerovat sruby.");
+  process.exit(1);
+}
+if (!home.includes("Dřevěná chata s obkladem") || home.includes(">Srub</option>") || home.includes(">Dřevěná chata</option>")) {
+  console.error("Poptávkový formulář má mít první volbu Dřevěná chata s obkladem a nemá nabízet Srub.");
   process.exit(1);
 }
 

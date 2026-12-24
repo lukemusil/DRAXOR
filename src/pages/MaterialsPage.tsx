@@ -4,7 +4,7 @@ import { images } from "../image-manifest";
 const materials = [
   {
     title: "Severské dřevo a krovy",
-    desc: "Borovice, modřín a severský smrk z certifikovaných udržitelných zdrojů. Hodí se pro sruby, roubenky i nosné tesařské konstrukce.",
+    desc: "Borovice, modřín a severský smrk z certifikovaných udržitelných zdrojů. Hodí se pro dřevěné chaty s obkladem, roubenky i nosné tesařské konstrukce.",
     img: images.wood,
   },
   {

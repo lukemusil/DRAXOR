@@ -1,5 +1,13 @@
 import { ConfigValue } from "../components/ConfigValue";
-import { enabledAnalytics, isPlaceholder, retentionWording, routes, siteConfig } from "../site.config";
+import {
+  enabledAnalytics,
+  enabledGoogleTagId,
+  enabledMetaPixelId,
+  isPlaceholder,
+  retentionWording,
+  routes,
+  siteConfig,
+} from "../site.config";
 
 export function PrivacyPolicy() {
   return (
@@ -193,11 +201,34 @@ export function PrivacyPolicy() {
             </section>
           )}
 
+          {(enabledMetaPixelId() || enabledGoogleTagId()) && (
+            <section className="space-y-3">
+              <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
+                Měření kampaní
+              </h2>
+              {enabledMetaPixelId() && (
+                <p>
+                  Pro měření návštěvnosti a reklamních kampaní používáme Meta Pixel společnosti Meta Platforms Ireland
+                  Limited. Pixel může ukládat cookies a předávat technické údaje o zobrazení stránky, například adresu
+                  a obecný typ prohlížeče.
+                </p>
+              )}
+              {enabledGoogleTagId() && (
+                <p>
+                  Pro měření návštěvnosti a kampaní používáme Google Tag společnosti Google Ireland Limited. Služba může
+                  ukládat cookies a předávat technické údaje o zobrazení stránky, například adresu a obecný typ
+                  prohlížeče.
+                </p>
+              )}
+            </section>
+          )}
+
           <section className="space-y-3">
             <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">Cookies</h2>
             <p>
-              Samotný web DRAXOR neukládá analytické ani reklamní cookies. Cookies mohou vzniknout až po načtení
-              mapy Google. Při odeslání formuláře je může uložit také Formspree, zpracovatel údajů z poptávky.
+              {enabledMetaPixelId() || enabledGoogleTagId()
+                ? "Web DRAXOR ukládá cookies jen tehdy, když je zapnuté měření kampaní. Cookies mohou vzniknout také po načtení mapy Google. Při odeslání formuláře je může uložit Formspree, zpracovatel údajů z poptávky."
+                : "Samotný web DRAXOR neukládá analytické ani reklamní cookies. Cookies mohou vzniknout až po načtení mapy Google. Při odeslání formuláře je může uložit také Formspree, zpracovatel údajů z poptávky."}
             </p>
           </section>
 
