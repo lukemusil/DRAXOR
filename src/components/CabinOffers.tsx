@@ -4,7 +4,7 @@ import { cabinOffers, cabinPriceNote, cabinsPath, type CabinOffer } from "../con
 import { images } from "../image-manifest";
 import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./InfiniteCarousel";
 
-const inquiryHref = "/#poptavka";
+const inquiryHref = "/?typ=Dřevěná chata s obkladem#poptavka";
 
 function CabinCard({
   cabin,
@@ -68,7 +68,7 @@ function CabinCard({
           href={inquiryHref}
           className="mt-5 inline-flex items-center justify-center bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5eee6]"
         >
-          Nezávazná poptávka
+          Spočítat moji chatu
         </a>
       </div>
     </article>
@@ -116,10 +116,10 @@ function HomeCabinOffers({ note }: { note: ReactNode }) {
         <div className="max-w-3xl">
           <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">Stavby</span>
           <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
-            Dřevěné chaty na zakázku
+            Dřevěné chaty s obkladem
           </h3>
           <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed">
-            Stavíme jakoukoliv chatu na zakázku. Karty níže jsou orientační příklady rozměrů s cenou od.
+            Stavíme jakoukoliv chatu na zakázku v rámové konstrukci two-by-four s dřevěným obkladem Thermowood. Rozměry 25 m², 40 m² a 60 m² jsou orientační příklady s cenou od.
           </p>
         </div>
         <CarouselNav onPrev={() => carouselRef.current?.prev()} onNext={() => carouselRef.current?.next()} />

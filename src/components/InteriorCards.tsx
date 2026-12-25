@@ -6,12 +6,14 @@ const interiorItems = [
   {
     id: "strop-podlaha",
     title: "Dřevěný strop a podlaha",
-    href: "/#poptavka",
+    href: "/?typ=Dřevěný strop a podlaha#poptavka",
     image: images.stropCelkovy,
     imageAlt: "Dřevěný strop a podlaha z masivu",
     description:
-      "Pohledový strop z prken s přiznanými krokvemi a podlaha z masivu, vyrobené na míru z kvalitního dřeva.",
+      "Pohledový strop z prken s přiznanými krokvemi a podlaha z masivu, vyrobené z kvalitního dřeva podle místnosti.",
     linkLabel: "Poptat strop a podlahu",
+    ctaHref: "/?typ=Dřevěný strop a podlaha#poptavka",
+    ctaLabel: "Poptat strop a podlahu",
   },
   {
     id: "akusticke-panely",
@@ -21,6 +23,8 @@ const interiorItems = [
     imageAlt: "Dřevěné akustické lamelové panely na akustickém filcu",
     description: "Dubové lamelové panely na akustickém filcu zlepší akustiku a vzhled interiéru.",
     linkLabel: "Více o akustických panelech",
+    ctaHref: "/?typ=Akustické panely#poptavka",
+    ctaLabel: "Poptat akustické panely",
   },
 ] as const;
 
@@ -58,6 +62,12 @@ export function InteriorCard({
         >
           <span>{item.linkLabel}</span>
           <ArrowRight size={14} />
+        </a>
+        <a
+          href={item.ctaHref}
+          className="mt-4 inline-flex items-center justify-center bg-[#c59b6d] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
+        >
+          {item.ctaLabel}
         </a>
       </div>
     </article>

@@ -47,7 +47,7 @@ export const cabinOffers: CabinOffer[] = [
     area: "25 m²",
     use: "Orientační příklad",
     description:
-      "Příklad menšího rozměru kolem 25 m². Chatu stavíme na zakázku: rozměr, půdorys, dispozici i obklad podle pozemku a vašeho přání.",
+      "Příklad menšího rozměru kolem 25 m². Rámová konstrukce two-by-four a dřevěný obklad Thermowood. Půdorys i dispozici upravíme podle pozemku.",
     priceCzk: 625000,
     priceLabel: cabinPriceLabel(625000),
     image: "chata25",
@@ -59,7 +59,7 @@ export const cabinOffers: CabinOffer[] = [
     area: "40 m²",
     use: "Orientační příklad",
     description:
-      "Příklad rozměru kolem 40 m². Není to pevný model. Jakoukoliv chatu navrhneme na zakázku podle pozemku a vašeho přání.",
+      "Příklad rozměru kolem 40 m². Stejná rámová konstrukce two-by-four a dřevěný obklad Thermowood, s půdorysem podle pozemku.",
     priceCzk: 1000000,
     priceLabel: cabinPriceLabel(1000000),
     image: "chata40",
@@ -71,7 +71,7 @@ export const cabinOffers: CabinOffer[] = [
     area: "60 m²",
     use: "Orientační příklad",
     description:
-      "Příklad rozměru kolem 60 m². Větší i menší chatu postavíme na zakázku, s půdorysem a dispozicí podle pozemku.",
+      "Příklad rozměru kolem 60 m². Větší i menší chatu postavíme v rámové konstrukci two-by-four s dřevěným obkladem Thermowood, podle pozemku.",
     priceCzk: 1500000,
     priceLabel: cabinPriceLabel(1500000),
     image: "chata60",
