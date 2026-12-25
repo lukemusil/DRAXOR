@@ -72,15 +72,15 @@ export const productPrices: Record<string, string> = {
 };
 
 export const buildingTypes = [
-  "Dřevěná chata",
+  "Dřevěná chata s obkladem",
   "Dřevostavba",
   "A-frame chata",
-  "Srub",
   "Hliníková pergola",
-  "Akustické panely",
-  "Altán",
   "Terasa",
+  "Altán",
   "Zahradní práce",
+  "Dřevěný strop a podlaha",
+  "Akustické panely",
   "Jiné",
 ] as const;
 
@@ -89,8 +89,7 @@ export const budgetRanges = [
   "Do 500 000 Kč",
   "500 000 – 1 000 000 Kč",
   "1 000 000 – 2 000 000 Kč",
-  "2 000 000 – 5 000 000 Kč",
-  "Nad 5 000 000 Kč",
+  "Nad 2 000 000 Kč",
 ] as const;
 
 /** Text doby uchování, když v konfiguraci ještě není konkrétní lhůta. */
