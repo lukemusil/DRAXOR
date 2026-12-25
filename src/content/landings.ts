@@ -39,7 +39,7 @@ export const chatyLanding: ProductLanding = {
   h1: "Dřevěná chata na míru od 625 000 Kč",
   subtitle: "25 m² od 625 000 Kč bez základů. Rozměr i dispozici upravíme. Brno a jižní Morava.",
   primaryCta: "Poptat moji chatu",
-  inquiryType: "Dřevěná chata",
+  inquiryType: "Dřevěná chata s obkladem",
   hero: {
     image: "chata40",
     alt: "Chata 40 m² s obkladem z thermowoodových palubek a krytou terasou",

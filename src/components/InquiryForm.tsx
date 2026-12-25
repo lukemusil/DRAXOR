@@ -59,6 +59,7 @@ export function InquiryForm({
           message: formData.message,
           typ_stavby: preferredType,
           lokalita_stavby: "",
+          obec: "",
           orientacni_rozpocet: "",
           _subject: subject,
         }),

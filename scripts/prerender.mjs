@@ -150,13 +150,24 @@ const required = [
   ["zásady", privacy, "Lukáš Musil"],
   ["zásady", privacy, "po dobu nezbytnou k vyřízení poptávky a následné komunikace"],
   ["zásady", privacy, "Formspree je zpracovatelem"],
-  ["úvod", home, "Loga ke stažení"],
-  ["úvod", home, "Stáhnout celý balíček (ZIP)"],
-  ["úvod", home, "draxor-text-gold.svg"],
-  ["úvod", home, "draxor-text-gold.png"],
   ["úvod", home, "Typ stavby"],
-  ["úvod", home, "Lokalita stavby"],
+  ["úvod", home, "Obec stavby"],
   ["úvod", home, "Orientační rozpočet"],
+  ["úvod", home, "Zjistěte, kolik bude stát váš projekt"],
+  ["úvod", home, "Odeslat nezávaznou poptávku"],
+  ["úvod", home, "Dřevěná chata s obkladem"],
+  ["úvod", home, "Dřevěný strop a podlaha"],
+  ["úvod", home, "Nechci uvádět / orientačně"],
+  ["úvod", home, "Spočítat moji chatu"],
+  ["úvod", home, "Poptat terasu"],
+  ["úvod", home, "Poptat pergolu"],
+  ["úvod", home, "Poptat altán"],
+  ["úvod", home, "Poptat zahradní práce"],
+  ["úvod", home, "Poptat návrh zahrady"],
+  ["úvod", home, "Poptat strop a podlahu"],
+  ["úvod", home, "Poptat akustické panely"],
+  ["úvod", home, "two-by-four"],
+  ["úvod", home, "Thermowood"],
   ["úvod", home, "Zavolat"],
 ];
 
@@ -168,6 +179,11 @@ for (const [label, html, needle] of required) {
 }
 
 if (
+  home.includes("Loga ke stažení") ||
+  home.includes("Stáhnout celý balíček") ||
+  home.includes("draxor-text-gold") ||
+  home.includes("draxor-logo-balicek") ||
+  home.includes("#loga") ||
   home.includes("draxor-text-white") ||
   home.includes("draxor-text-black") ||
   home.includes("draxor-strecha") ||
@@ -177,7 +193,15 @@ if (
   home.includes("logo-tmave") ||
   home.includes("logo-ikona")
 ) {
-  console.error("Patička má nabízet jen zlatý nápis DRAXOR.");
+  console.error("Veřejný web nemá nabízet stažení log ani barevný vzorník.");
+  process.exit(1);
+}
+if (home.includes("Nad 5 000 000 Kč") || home.includes(">Srub</option>") || home.includes("Lokalita stavby")) {
+  console.error("Formulář má mít nové volby typu stavby, obce a rozpočtu.");
+  process.exit(1);
+}
+if (!home.includes('href="/"') || home.includes('href="#loga"') || home.includes('href="/#loga"')) {
+  console.error("Logo v hlavičce má vést na úvodní stránku.");
   process.exit(1);
 }
 
@@ -384,7 +408,7 @@ if (
   !home.includes("Altány") ||
   !home.includes("Zahradní architektura") ||
   !home.includes("Cena na zakázku") ||
-  !home.includes('href="/#poptavka"')
+  !home.includes("#poptavka")
 ) {
   console.error("Úvodní kategorie Exteriér nemá všech pět karet s cenou na zakázku a poptávkou.");
   process.exit(1);
@@ -401,6 +425,10 @@ if (!home.includes("Předchozí položka") || !home.includes("Další položka")
   console.error("Úvodní produkty nemají šipky a nekonečný vodorovný posuv.");
   process.exit(1);
 }
+if (home.includes("Nezávazná poptávka") && !home.includes("Spočítat moji chatu")) {
+  console.error("Karty produktů mají mít konkrétní výzvy k poptávce.");
+  process.exit(1);
+}
 
 const clientJs = fs
   .readdirSync(path.join(root, "dist/assets"))
@@ -415,8 +443,13 @@ if (!clientJs.includes('Accept:"application/json"')) {
   console.error("Klient neposílá hlavičku Accept: application/json.");
   process.exit(1);
 }
-if (!clientJs.includes("typ_stavby") || !clientJs.includes("lokalita_stavby") || !clientJs.includes("orientacni_rozpocet")) {
-  console.error("Formulář neposílá typ stavby, lokalitu nebo rozpočet.");
+if (
+  !clientJs.includes("typ_stavby") ||
+  !clientJs.includes("lokalita_stavby") ||
+  !clientJs.includes("obec") ||
+  !clientJs.includes("orientacni_rozpocet")
+) {
+  console.error("Formulář neposílá typ stavby, obec nebo rozpočet.");
   process.exit(1);
 }
 if (!clientJs.includes(".ok")) {

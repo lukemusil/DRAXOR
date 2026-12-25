@@ -15,7 +15,6 @@ import {
   CheckCircle2,
   CircleAlert,
   ShieldCheck,
-  Download,
   ExternalLink,
 } from "lucide-react";
 import React, { useRef, useState, useEffect } from "react";
@@ -103,9 +102,16 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
       <div className="container mx-auto flex items-center justify-between px-6 py-4">
         <div className="flex items-center space-x-3.5">
           <a
-            href={sectionHref(onHome, "loga")}
-            title="Loga ke stažení"
+            href="/"
+            title="DRAXOR – úvodní stránka"
+            aria-label="DRAXOR, zpět na úvod"
             className="flex items-center space-x-3.5 group text-left"
+            onClick={(event) => {
+              if (!onHome) return;
+              event.preventDefault();
+              window.history.replaceState(null, "", "/");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
           >
             <DraxorLogo className="h-8 w-auto" />
             <span className="font-headline text-2xl font-black uppercase tracking-[0.18em] text-[#f5f2ed] transition-colors group-hover:text-[#d8a876] md:text-3xl">
@@ -228,7 +234,7 @@ const Hero = () => {
           Tvoříme vaši vizi ve dřevě a kovu
         </h1>
         <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-[#d6cec3] md:text-lg">
-          Stavíme jakoukoliv chatu na zakázku. Rozměr, půdorys, dispozici i obklad navrhneme podle pozemku.
+          Dřevěné chaty s obkladem v rámové konstrukci two-by-four, terasy a bioklimatické pergoly na míru v Brně a okolí. Chata 25 m² od 625 000 Kč bez základů.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
           <a
@@ -388,7 +394,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
       `E-mail: ${formData.email}`,
       `Telefon: ${formData.phone || "Neuvedeno"}`,
       `Typ stavby: ${formData.buildingType || "Neuvedeno"}`,
-      `Lokalita stavby: ${formData.location || "Neuvedeno"}`,
+      `Obec stavby: ${formData.location || "Neuvedeno"}`,
       `Orientační rozpočet: ${formData.budget || "Neuvedeno"}`,
       "",
       "Zpráva k projektu:",
@@ -416,6 +422,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
           message: formData.message,
           typ_stavby: formData.buildingType,
           lokalita_stavby: formData.location,
+          obec: formData.location,
           orientacni_rozpocet: formData.budget,
           _subject: subject,
         }),
@@ -454,10 +461,10 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
                 <span>Nezávazná kalkulace na míru</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-6 font-headline uppercase leading-none text-[#fbf8f5]">
-                Poptat nabídku
+                Zjistěte, kolik bude stát váš projekt
               </h2>
               <p className="text-[#b8aea2] text-base md:text-lg mb-8 font-light leading-relaxed">
-                Máte vizi? My máme špičkové nástroje a letité zkušenosti. Napište nám o svém projektu a my se vám obratem ozveme s kalkulací a možnostmi řešení.
+                Napište, co plánujete a kde má stavba stát. Ozveme se s nezávaznou kalkulací a možnostmi řešení.
               </p>
 
               <div className="space-y-3">
@@ -519,7 +526,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
                   <CheckCircle2 size={48} className="mx-auto text-[#d8a876]" />
                   <h3 className="text-xl font-bold font-headline text-[#fbf8f5]">Poptávka byla úspěšně odeslána</h3>
                   <p className="text-[#b8aea2] text-sm leading-relaxed">
-                    Děkujeme za váš zájem. Náš tým se vám ozve do 24 hodin s kalkulací a možnostmi realizace.
+                    Děkujeme za váš zájem. Ozveme se s kalkulací a možnostmi realizace.
                   </p>
                   <button
                     type="button"
@@ -638,14 +645,14 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
                   </div>
                   <div>
                     <label htmlFor="quote-location" className="block text-[10px] uppercase tracking-widest text-[#d6cec3] font-semibold mb-1.5">
-                      Lokalita stavby
+                      Obec stavby
                     </label>
                     <input
                       id="quote-location"
-                      name="lokalita_stavby"
+                      name="obec"
                       type="text"
                       autoComplete="address-level2"
-                      placeholder="Obec nebo katastr"
+                      placeholder="Např. Brno, Tišnov, Kuřim…"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                       className={fieldClass}
@@ -662,7 +669,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className={fieldClass}
                     >
-                      <option value="">Nechci uvádět</option>
+                      <option value="">Nechci uvádět / orientačně</option>
                       {budgetRanges.map((range) => (
                         <option key={range} value={range}>
                           {range}
@@ -677,7 +684,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
                     <textarea
                       id="quote-message"
                       name="message"
-                      placeholder="Popište stručně váš projekt nebo představu..."
+                      placeholder="Např. chata asi 40 m², máme pozemek u Tišnova, rádi bychom začali na jaře."
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -690,11 +697,11 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
                     aria-busy={status === "submitting"}
                     className="w-full bg-[#c59b6d] text-[#120e0b] hover:bg-[#d8a876] disabled:opacity-50 py-4 rounded-xl font-bold text-sm uppercase tracking-widest transition-all flex items-center justify-center space-x-3 shadow-lg shadow-black/60 cursor-pointer"
                   >
-                    <span>{status === "submitting" ? "Odesílám…" : "Odeslat poptávku"}</span>
+                    <span>{status === "submitting" ? "Odesílám…" : "Odeslat nezávaznou poptávku"}</span>
                     <ArrowRight size={18} />
                   </button>
                   <p className="text-[11px] leading-relaxed text-[#8f8274]">
-                    Odesláním berete na vědomí zpracování jména, e-mailu, telefonu, typu stavby, lokality, případného
+                    Odesláním berete na vědomí zpracování jména, e-mailu, telefonu, typu stavby, obce stavby, případného
                     rozpočtu a textu zprávy za účelem vyřízení poptávky. Více v{" "}
                     <a href={routes.privacy} className="text-[#d8a876] underline underline-offset-4">
                       Zásadách ochrany osobních údajů
@@ -710,81 +717,6 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
     </section>
   );
 };
-
-const logoLinkClass =
-  "inline-flex items-center gap-1 rounded-lg border border-[#c59b6d]/30 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#d8a876] hover:border-[#c59b6d] hover:text-[#f5eee6]";
-
-const LogoFileLinks = ({ hrefBase, downloadBase }: { hrefBase: string; downloadBase: string }) => (
-  <div className="mt-2 flex gap-2">
-    <a className={logoLinkClass} href={`${hrefBase}.svg`} download={`${downloadBase}.svg`}>
-      <Download size={12} />
-      SVG
-    </a>
-    <a className={logoLinkClass} href={`${hrefBase}.png`} download={`${downloadBase}.png`}>
-      <Download size={12} />
-      PNG
-    </a>
-  </div>
-);
-
-const LogoVariant = ({
-  label,
-  color,
-  src,
-  frame,
-  hrefBase,
-  downloadBase,
-  previewClass,
-}: {
-  label: string;
-  color: string;
-  src: string;
-  frame: string;
-  hrefBase: string;
-  downloadBase: string;
-  previewClass: string;
-}) => (
-  <div className="rounded-xl border border-[#221c16] bg-[#0c0c0c] p-3">
-    <div className={`flex h-16 items-center justify-center rounded-lg px-3 ${frame}`}>
-      <img src={src} alt="" className={previewClass} />
-    </div>
-    <p className="mt-2 text-sm font-bold text-[#f5f2ed]">{label}</p>
-    <p className="text-[11px] text-[#b8aea2]">{color}</p>
-    <LogoFileLinks hrefBase={hrefBase} downloadBase={downloadBase} />
-  </div>
-);
-
-const LogoDownloads = () => (
-  <section id="loga" className="mt-16 border-t border-[#1a140f] pt-10">
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h2 className={footerHeading}>Loga ke stažení</h2>
-        <p className="max-w-xl text-xs leading-relaxed text-[#b8aea2]">Nápis DRAXOR. zlatá #d8a876</p>
-      </div>
-      <a
-        href="/downloads/draxor-logo-balicek.zip"
-        download="draxor-logo-balicek.zip"
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
-      >
-        <Download size={14} />
-        Stáhnout celý balíček (ZIP)
-      </a>
-    </div>
-
-    <div className="max-w-sm">
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-[#d8a876]">Nápis DRAXOR</h3>
-      <LogoVariant
-        label="Zlatá"
-        color="zlatá #d8a876"
-        src="/draxor-text-gold.svg"
-        frame="bg-[#121212]"
-        hrefBase="/draxor-text-gold"
-        downloadBase="draxor-text-gold"
-        previewClass="h-8 w-full object-contain"
-      />
-    </div>
-  </section>
-);
 
 const footerHeading = "text-sm font-bold mb-6 font-headline uppercase tracking-widest text-[#d8a876]";
 
@@ -969,8 +901,6 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
         </div>
       </div>
 
-      <LogoDownloads />
-
       <div className="mt-16 pt-8 border-t border-[#1a140f] space-y-6">
         <div className="space-y-2 text-sm text-[#b8aea2] font-light">
           <h2 className={footerHeading}>Identifikace podnikatele</h2>
@@ -1056,7 +986,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   useEffect(() => {
     if (!onHome || typeof window === "undefined") return;
     const typ = new URLSearchParams(window.location.search).get("typ");
-    if (typ) setInquiryType(typ);
+    if (typ && (buildingTypes as readonly string[]).includes(typ)) setInquiryType(typ);
     if (!window.location.hash) return;
     const hash = window.location.hash === "#galerie" ? "#instagram" : window.location.hash;
     const target = document.querySelector(hash);

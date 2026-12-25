@@ -64,7 +64,7 @@ export function PrivacyPolicy() {
               <li>e-mail,</li>
               <li>telefon, pokud ho uvedete,</li>
               <li>typ stavby,</li>
-              <li>lokalita stavby,</li>
+              <li>obec stavby,</li>
               <li>orientační rozpočet, pokud ho uvedete,</li>
               <li>text zprávy o projektu.</li>
             </ul>
@@ -115,7 +115,7 @@ export function PrivacyPolicy() {
             <div className="space-y-2">
               <h3 className="text-lg font-bold text-[#fbf8f5]">Formulář (Formspree)</h3>
               <p>
-                Jméno, e-mail, telefon, typ stavby, lokalitu, orientační rozpočet a text zprávy z poptávkového
+                Jméno, e-mail, telefon, typ stavby, obec stavby, orientační rozpočet a text zprávy z poptávkového
                 formuláře odesílá prohlížeč službě Formspree (formspree.io). Formspree je zpracovatelem těchto údajů a
                 zprávu doručí správci na{" "}
                 <a className="text-[#d8a876] underline underline-offset-4" href={`mailto:${siteConfig.email}`}>

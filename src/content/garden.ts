@@ -30,8 +30,8 @@ export const gardenItems: GardenItem[] = [
     imageAlt: "Dřevěná terasa u dřevostavby se schody do zahrady",
     priceLabel: "Cena na zakázku",
     linkLabel: "Více o terasách",
-    ctaHref: "/#poptavka",
-    ctaLabel: "Nezávazná poptávka",
+    ctaHref: "/?typ=Terasa#poptavka",
+    ctaLabel: "Poptat terasu",
   },
   {
     id: "pergoly",
@@ -43,8 +43,8 @@ export const gardenItems: GardenItem[] = [
     imageAlt: "Hliníková bioklimatická pergola s natáčecími lamelami",
     priceLabel: "Cena na zakázku",
     linkLabel: "Více o pergolách",
-    ctaHref: "/#poptavka",
-    ctaLabel: "Nezávazná poptávka",
+    ctaHref: "/?typ=Hliníková pergola#poptavka",
+    ctaLabel: "Poptat pergolu",
   },
   {
     id: "zahradni-prace",
@@ -57,8 +57,8 @@ export const gardenItems: GardenItem[] = [
     imageAlt: "Kartáčovaný dřevěný povrch pro zahradní prvky na míru",
     priceLabel: "Cena na zakázku",
     linkLabel: "Více o zahradních pracích",
-    ctaHref: "/#poptavka",
-    ctaLabel: "Nezávazná poptávka",
+    ctaHref: "/?typ=Zahradní práce#poptavka",
+    ctaLabel: "Poptat zahradní práce",
   },
   {
     id: "altany",
@@ -70,8 +70,8 @@ export const gardenItems: GardenItem[] = [
     imageAlt: "Tesařská dřevěná konstrukce při stavbě",
     priceLabel: "Cena na zakázku",
     linkLabel: "Více o altánech",
-    ctaHref: "/#poptavka",
-    ctaLabel: "Nezávazná poptávka",
+    ctaHref: "/?typ=Altán#poptavka",
+    ctaLabel: "Poptat altán",
   },
   {
     id: "zahradni-architektura",
@@ -83,8 +83,8 @@ export const gardenItems: GardenItem[] = [
     imageAlt: "Dřevěná stavba s obkladem při realizaci zahradní architektury",
     priceLabel: "Cena na zakázku",
     linkLabel: "Více o zahradních pracích",
-    ctaHref: "/#poptavka",
-    ctaLabel: "Nezávazná poptávka",
+    ctaHref: "/?typ=Zahradní práce#poptavka",
+    ctaLabel: "Poptat návrh zahrady",
   },
 ];
 
