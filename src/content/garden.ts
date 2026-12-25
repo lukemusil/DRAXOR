@@ -92,5 +92,5 @@ export const gardenSeo = {
   title: "Exteriér a zahradní architektura | DRAXOR",
   description:
     "Exteriér DRAXOR z Brna: zahradní architektura, terasy kolem bazénu, pergoly, altány a kompletace zahradních prací na míru v Brně a okolí a v Jihomoravském kraji.",
-  h1: "Exteriér a zahradní architektura",
+  h1: "Terasa, pergola a zahrada od jedné firmy",
 } as const;

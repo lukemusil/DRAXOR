@@ -25,6 +25,7 @@ import { ResponsiveImage } from "./components/ResponsiveImage";
 import { images } from "./image-manifest";
 import { articles } from "./content/articles";
 import { gardenItems } from "./content/garden";
+import { isConversionPath } from "./content/landings";
 import { resolvePage } from "./content/routes";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { BlogArticle, BlogIndex } from "./pages/BlogPages";
@@ -1085,7 +1086,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         {page.kind === "notFound" && <NotFound />}
       </main>
       <Footer onHome={onHome} />
-      <MobileCallButton />
+      {!isConversionPath(path) && <MobileCallButton />}
     </div>
   );
 }

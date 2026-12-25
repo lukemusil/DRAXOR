@@ -20,7 +20,7 @@ export const productCopy: ProductCopy[] = [
     "path": "/chaty",
     "title": "Dřevěné chaty s obkladem | Brno a okolí | DRAXOR",
     "description": "Stavíme jakoukoliv dřevěnou chatu na zakázku v Brně a okolí. Orientační příklady rozměrů: 25 m² od 625 000 Kč, 40 m² od 1 000 000 Kč a 60 m² od 1 500 000 Kč.",
-    "h1": "Dřevěné chaty s obkladem v Brně a okolí",
+    "h1": "Dřevěná chata na míru od 625 000 Kč",
     "lead": [
       {
         "t": "p",
@@ -78,24 +78,20 @@ export const productCopy: ProductCopy[] = [
     ],
     "faqs": [
       {
-        "q": "Je dřevěná chata s obkladem srub?",
-        "a": "Ne. Chata má rámovou konstrukci v systému two-by-four ze smrkových hranolů a fasádu z dřevěných palubek, například z thermowoodu. Srub z kulatiny je jiný typ stavby, s jiným vzhledem i postupem."
+        "q": "Co znamená cena „od“?",
+        "a": "Orientační cenu základního provedení bez základové desky a základů. Přesnou spočítáme podle materiálů, provedení a pozemku."
       },
       {
-        "q": "Co znamená uvedená cena?",
-        "a": "Je to orientační cena od pro základní provedení, bez základové desky a základů. Přesnou cenu spočítáme podle materiálů, provedení a vašeho pozemku."
+        "q": "Můžu změnit velikost nebo dispozici?",
+        "a": "Ano. Uvedené rozměry jsou jen příklady."
       },
       {
-        "q": "Dá se velikost nebo dispozice změnit?",
-        "a": "Ano. Stavíme jakoukoliv chatu na zakázku. Rozměry 25, 40 a 60 m² jsou jen orientační příklady k ceně od. Dispozici, obklad i míru izolace navrhneme podle způsobu užívání a podle pozemku."
+        "q": "Dá se v chatě pobývat i v zimě?",
+        "a": "Skladbu stěny a izolaci volíme podle způsobu užívání. Napište nám, zda chcete chatu na víkendy v sezoně, nebo na celý rok."
       },
       {
-        "q": "Na čem chata stojí?",
-        "a": "Na patkách, zemních vrutech, nebo na základové desce. Záleží na terénu a podloží. Základy v orientační ceně nejsou a jejich řešení domluvíme podle pozemku."
-      },
-      {
-        "q": "Kde DRAXOR chaty staví?",
-        "a": "V Brně a okolí a v Jihomoravském kraji. Mimo kraj stavíme po domluvě, stačí napsat, kde pozemek leží."
+        "q": "Potřebuji povolení?",
+        "a": "Záleží na velikosti, účelu stavby a pozemku. Než začnete plánovat termín, ověřte podmínky na stavebním úřadu."
       }
     ],
     "closing": [
@@ -459,7 +455,7 @@ export const productCopy: ProductCopy[] = [
     "path": "/bioklimaticke-pergoly",
     "title": "Bioklimatické pergoly na míru | Brno a jižní Morava | DRAXOR",
     "description": "Hliníkové bioklimatické pergoly s natáčecími lamelami a stíněním na míru. Odolné, nenáročné na údržbu. Montáž v Brně a na jižní Moravě.",
-    "h1": "Bioklimatické pergoly na míru – Brno a jižní Morava",
+    "h1": "Bioklimatická pergola na míru",
     "lead": [
       {
         "t": "p",
@@ -530,28 +526,16 @@ export const productCopy: ProductCopy[] = [
     ],
     "faqs": [
       {
-        "q": "Potřebuji na pergolu stavební povolení?",
-        "a": "U menších pergol u rodinného domu často stačí jednodušší postup nebo povolení není potřeba vůbec. Záleží ale na rozměrech, umístění (například vzdálenosti od hranice pozemku), na tom, zda je pergola připevněná k domu, a na místních pravidlech, jako je památková zóna. Doporučujeme to ověřit předem. Rádi vám s tím poradíme."
+        "q": "Čím se liší od běžné pergoly?",
+        "a": "Střechu tvoří natáčecí lamely, takže si regulujete stín a proudění vzduchu."
       },
       {
-        "q": "Kam odtéká voda ze zavřených lamel?",
-        "a": "Odvod vody řešíme u každé pergoly podle projektu a místa, kde bude stát. Při zaměření s vámi probereme, kam má voda odtékat."
+        "q": "Musí být u domu?",
+        "a": "Ne. Jde o samostatnou konstrukci, která může stát u domu, chaty nebo terasy."
       },
       {
-        "q": "Musí být pergola připevněná k domu?",
-        "a": "Nemusí. Jestli bude pergola stát samostatně, nebo navazovat na dům, navrhneme individuálně podle místa a vašich představ."
-      },
-      {
-        "q": "Na čem pergola stojí?",
-        "a": "Sloupy pergoly se kotví do pevného podkladu, například do betonových patek nebo stávající terasy, pokud je dost únosná. Vhodné řešení posoudíme při zaměření."
-      },
-      {
-        "q": "Jakou údržbu pergola potřebuje?",
-        "a": "Hliníková konstrukce nepotřebuje nátěry. Stačí občas lamely a rám opláchnout vodou a zkontrolovat, že odtok vody není ucpaný listím."
-      },
-      {
-        "q": "Vydrží pergola sníh a vítr?",
-        "a": "Konstrukci navrhujeme individuálně podle místa, rozměrů a projektu, aby odpovídala podmínkám, kde bude pergola stát. Podrobnosti s vámi rádi probereme při konzultaci."
+        "q": "Kolik bude stát?",
+        "a": "Cenu počítáme podle zakázky. Pomůže nám rozměr, umístění a fotka místa."
       }
     ],
     "closing": [
@@ -674,7 +658,7 @@ export const productCopy: ProductCopy[] = [
     "path": "/terasy",
     "title": "Dřevěné terasy na míru | Brno a jižní Morava | DRAXOR",
     "description": "Dřevěné i WPC terasy kolem bazénu na míru z Brna. Pečlivá spodní konstrukce, kvalitní dřevo a čisté detaily. K domu, chatě i pergole. Stavíme na jižní Moravě.",
-    "h1": "Dřevěné terasy na míru – Brno a jižní Morava",
+    "h1": "Terasa k domu i bazénu na míru",
     "lead": [
       {
         "t": "p",
@@ -776,24 +760,20 @@ export const productCopy: ProductCopy[] = [
     ],
     "faqs": [
       {
-        "q": "Jaké dřevo je na terasu nejlepší?",
-        "a": "Modřín patří k nejoblíbenějším domácím volbám, protože je přirozeně odolný a hezky stárne. Konkrétní materiál doporučíme podle toho, jak bude terasa vystavená slunci a vlhkosti."
+        "q": "Dřevo, nebo WPC?",
+        "a": "Dřevo má přirozenou kresbu a potřebuje péči o povrch. WPC se neolejuje, ale vypadá jinak a tmavé odstíny se na slunci mohou víc zahřívat."
       },
       {
-        "q": "Proč dřevo na terase šedne?",
-        "a": "Neošetřené dřevo vlivem slunce přirozeně šedne a získá stříbřitou patinu. Pokud chcete zachovat původní barvu, je potřeba povrch pravidelně olejovat."
+        "q": "Jak se o terasu starat?",
+        "a": "Modřín se pro udržení barvy olejuje. WPC stačí pravidelně zametat a mýt."
       },
       {
-        "q": "Jak se o dřevěnou terasu starat?",
-        "a": "Terasu stačí pravidelně zametat a jednou za čas umýt. Olej doporučujeme obnovovat podle toho, jak moc je terasa vystavená slunci a dešti, obvykle na jaře. Při předání vám ukážeme, jak na to."
+        "q": "Hodí se terasa k bazénu?",
+        "a": "Ano, dřevěná i WPC. Navrhneme ji tak, aby voda odtékala a materiál mohl vysychat."
       },
       {
-        "q": "Na čem terasa stojí?",
-        "a": "Spodní konstrukce se ukládá na stabilní podklad, například na betonové patky, zemní vruty nebo zpevněný a odvodněný terén. Důležité je, aby pod terasou mohl proudit vzduch a voda měla kam odtéct. Řešení doporučíme po prohlídce místa."
-      },
-      {
-        "q": "Potřebuji na terasu povolení?",
-        "a": "Terasa položená na terénu u rodinného domu obvykle povolení nepotřebuje. U vyvýšených teras, teras na střeše nebo v památkové zóně to ale může být jinak. Doporučujeme si to ověřit předem. Rádi vám poradíme."
+        "q": "Kolik bude stát?",
+        "a": "Záleží na velikosti, materiálu a terénu. Pošlete přibližné rozměry a fotku místa."
       }
     ],
     "closing": [

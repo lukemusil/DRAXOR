@@ -292,9 +292,11 @@ for (const needle of [
   cabinNote,
   "základní provedení",
   "bez základové desky",
-  "Nezávazná poptávka",
-  'href="/#poptavka"',
+  "Poptat moji chatu",
+  'href="#poptavka"',
   "Dřevěné chaty s obkladem",
+  "Dřevěná chata na míru od 625 000 Kč",
+  "Zavolat",
 ]) {
   if (!chaty.includes(needle)) {
     console.error(`Stránka /chaty neobsahuje: ${needle}`);
@@ -363,7 +365,7 @@ for (const phrase of cabinCatalogPhrases) {
     process.exit(1);
   }
 }
-if (!home.includes("jakoukoliv chatu na zakázku") || !chaty.includes("jakoukoliv dřevěnou chatu na zakázku")) {
+if (!home.includes("jakoukoliv chatu na zakázku") || !chaty.includes("jakoukoliv chatu na zakázku")) {
   console.error("Chybí věta, že stavíme jakoukoliv chatu na zakázku.");
   process.exit(1);
 }
@@ -429,11 +431,33 @@ if (!fs.existsSync(path.join(root, "dist/CNAME"))) {
 
 const gardenHtml = fs.readFileSync(path.join(root, "dist/zahrada/index.html"), "utf8");
 const gardenWorkHtml = fs.readFileSync(path.join(root, "dist/zahradni-prace/index.html"), "utf8");
-for (const needle of ["Exteriér", "Terasy", "Pergoly", "Zahradní práce", "Zahradní architektura", "Altány", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahradni-prace"', 'href="/altany"']) {
+for (const needle of ["Exteriér", "Terasy", "Pergoly", "Zahradní práce", "Zahradní architektura", "Altány", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahradni-prace"', 'href="/altany"', "Terasa, pergola a zahrada od jedné firmy", "Popsat svůj záměr", 'href="#poptavka"', "Zavolat"]) {
   if (!gardenHtml.includes(needle)) {
     console.error(`Stránka /zahrada neobsahuje: ${needle}`);
     process.exit(1);
   }
+}
+const terasyHtml = fs.readFileSync(path.join(root, "dist/terasy/index.html"), "utf8");
+const pergolyHtml = fs.readFileSync(path.join(root, "dist/bioklimaticke-pergoly/index.html"), "utf8");
+for (const needle of ["Terasa k domu i bazénu na míru", "Poptat terasu", "Dřevo × WPC", 'href="#poptavka"', "Zavolat", "Cena na zakázku"]) {
+  if (!terasyHtml.includes(needle)) {
+    console.error(`Stránka /terasy neobsahuje: ${needle}`);
+    process.exit(1);
+  }
+}
+if (terasyHtml.includes("Kč") && /od \d/.test(terasyHtml)) {
+  console.error("Stránka /terasy nesmí uvádět číselnou cenu od.");
+  process.exit(1);
+}
+for (const needle of ["Bioklimatická pergola na míru", "Poptat pergolu", "K domu", "K chatě", "K terase", 'href="#poptavka"', "Zavolat"]) {
+  if (!pergolyHtml.includes(needle)) {
+    console.error(`Stránka /bioklimaticke-pergoly neobsahuje: ${needle}`);
+    process.exit(1);
+  }
+}
+if (pergolyHtml.includes("Vydrží pergola sníh a vítr?") || pergolyHtml.includes("ochrání i před deštěm")) {
+  console.error("Stránka /bioklimaticke-pergoly nesmí slibovat neověřené vlastnosti vůči dešti, větru nebo sněhu.");
+  process.exit(1);
 }
 for (const needle of ["Exteriér", "Terasy", "Pergoly", 'href="/terasy"', 'href="/bioklimaticke-pergoly"', 'href="/zahrada"']) {
   if (!home.includes(needle)) {

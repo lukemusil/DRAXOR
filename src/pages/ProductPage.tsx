@@ -6,6 +6,7 @@ import { cabinsPath } from "../content/cabins";
 import type { Block, ProductPageData } from "../content/products";
 import { images } from "../image-manifest";
 import { siteConfig } from "../site.config";
+import { ConversionLanding, conversionLandingFor } from "./ConversionLanding";
 
 function Rich({ text, inquiryHref }: { text: string; inquiryHref: string }) {
   const phone = siteConfig.phoneDisplay;
@@ -93,6 +94,9 @@ function Blocks({ blocks, inquiryHref }: { blocks: Block[]; inquiryHref: string 
 }
 
 export function ProductPage({ product }: { product: ProductPageData }) {
+  const landing = conversionLandingFor(product.path);
+  if (landing) return <ConversionLanding landing={landing} />;
+
   const inquiryHref = `/?typ=${encodeURIComponent(product.buildingType)}#poptavka`;
   const related = articlesForProduct(product.path);
   const isCabins = product.path === cabinsPath;

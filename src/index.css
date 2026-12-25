@@ -39,6 +39,10 @@
     --frame-ink: #120e0b;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: #000000;
     color: #f5f2ed;
