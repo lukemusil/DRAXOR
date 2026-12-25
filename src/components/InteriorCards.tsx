@@ -56,13 +56,15 @@ export function InteriorCard({
         </h3>
         <p className="mb-2 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
         <p className="mb-4 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">{item.description}</p>
-        <a
-          href={item.href}
-          className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-[#d8a876] transition-colors hover:text-[#f5eee6]"
-        >
-          <span>{item.linkLabel}</span>
-          <ArrowRight size={14} />
-        </a>
+        {item.href !== item.ctaHref && (
+          <a
+            href={item.href}
+            className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-[#d8a876] transition-colors hover:text-[#f5eee6]"
+          >
+            <span>{item.linkLabel}</span>
+            <ArrowRight size={14} />
+          </a>
+        )}
         <a
           href={item.ctaHref}
           className="mt-4 inline-flex items-center justify-center bg-[#c59b6d] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
