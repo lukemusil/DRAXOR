@@ -132,7 +132,7 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
 
   return (
     <>
-      <article className="pb-28 pt-28 md:pb-20 md:pt-32">
+      <article className="pb-8 pt-28 md:pt-32">
         <section className="container mx-auto px-6">
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-2">
             <div>
@@ -189,6 +189,7 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
                   image={images[item.image]}
                   alt={item.alt}
                   sizes="(min-width: 640px) 50vw, 100vw"
+                  pictureClassName="block w-full"
                   className="aspect-[4/3] w-full object-cover"
                 />
                 <figcaption className="border-t border-[#221c16] px-4 py-3 text-xs font-light text-[#b8aea2]">
@@ -255,7 +256,7 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
       <InquiryForm preferredType={landing.inquiryType} heading={landing.formTitle} lead={landing.formLead} />
 
       {related.length > 0 && (
-        <section className="container mx-auto max-w-3xl px-6 pb-28 pt-4 md:pb-20">
+        <section className="container mx-auto max-w-3xl px-6 pb-8 pt-4">
           <h2 className="mb-4 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">
             Mohlo by vás zajímat
           </h2>

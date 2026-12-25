@@ -1064,7 +1064,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
   }, [onHome]);
 
   return (
-    <div className="bg-black min-h-screen selection:bg-[#c59b6d] selection:text-[#120e0b] font-sans antialiased text-[#f5f2ed]">
+    <div
+      className={`bg-black min-h-screen selection:bg-[#c59b6d] selection:text-[#120e0b] font-sans antialiased text-[#f5f2ed] ${
+        isConversionPath(path) ? "pb-28 md:pb-0" : ""
+      }`}
+    >
       <Navbar onHome={onHome} />
       <main>
         {page.kind === "home" && (

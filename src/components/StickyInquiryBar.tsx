@@ -3,7 +3,7 @@ import { siteConfig } from "../site.config";
 
 export function StickyInquiryBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#221c16] bg-black/95 p-3 md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#221c16] bg-black/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       <div className="grid grid-cols-2 gap-3">
         <a
           href={`tel:${siteConfig.phoneTel}`}

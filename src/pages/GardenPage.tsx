@@ -140,6 +140,7 @@ export function GardenPage() {
                   image={images[item.image]}
                   alt={item.alt}
                   sizes="(min-width: 640px) 50vw, 100vw"
+                  pictureClassName="block w-full"
                   className="aspect-[4/3] w-full object-cover"
                 />
                 <figcaption className="border-t border-[#221c16] px-4 py-3 text-xs font-light text-[#b8aea2]">
@@ -152,7 +153,7 @@ export function GardenPage() {
         </section>
       </article>
 
-      <div className="pb-24 md:pb-0">
+      <div>
         <InquiryForm
           preferredType={gardenLanding.inquiryType}
           heading={gardenLanding.formTitle}

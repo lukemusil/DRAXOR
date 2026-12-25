@@ -77,16 +77,16 @@ export function InquiryForm({
   };
 
   return (
-    <section className="border-t border-[#1f1914] bg-black py-16 text-[#f5f2ed]" id="poptavka">
+    <section className="scroll-mt-28 border-t border-[#1f1914] bg-black py-12 pb-28 text-[#f5f2ed] md:py-16" id="poptavka">
       <div className="container mx-auto max-w-3xl px-6">
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Poptávka</p>
         <h2 className="mb-4 font-headline text-3xl font-bold uppercase tracking-tight text-[#fbf8f5]">{heading}</h2>
-        <p className="mb-8 text-base font-light leading-relaxed text-[#d6cec3]">{lead}</p>
-        <p className="mb-6 text-sm text-[#d8a876]">
+        <p className="mb-5 text-base font-light leading-relaxed text-[#d6cec3]">{lead}</p>
+        <p className="mb-5 text-sm text-[#d8a876]">
           Předvybraný produkt: <span className="font-semibold text-[#f5eee6]">{preferredType}</span>
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4 border border-[#221c16] bg-[#0c0c0c] p-6 md:p-8">
+        <form onSubmit={handleSubmit} className="space-y-3 border border-[#221c16] bg-[#0c0c0c] p-5 md:space-y-4 md:p-8">
           {status === "success" ? (
             <div role="status" className="space-y-3 border border-[#c59b6d]/40 bg-[#121212] p-8 text-center">
               <CheckCircle2 size={48} className="mx-auto text-[#d8a876]" />
@@ -188,7 +188,7 @@ export function InquiryForm({
                   id="landing-message"
                   name="message"
                   placeholder="Popište stručně místo, rozměr a představu..."
-                  rows={4}
+                  rows={3}
                   value={formData.message}
                   onChange={(event) => setFormData({ ...formData, message: event.target.value })}
                   className={`${fieldClass} resize-none`}
