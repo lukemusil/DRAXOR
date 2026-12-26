@@ -1,6 +1,11 @@
 import { ArrowRight } from "lucide-react";
+import { InquiryForm } from "../components/InquiryForm";
 import { ResponsiveImage } from "../components/ResponsiveImage";
-import { gardenItems, gardenSeo, type GardenItem } from "../content/garden";
+import { StickyInquiryBar } from "../components/StickyInquiryBar";
+import { gardenItems, type GardenItem } from "../content/garden";
+import { gardenLanding } from "../content/landings";
+import { images } from "../image-manifest";
+import { siteConfig } from "../site.config";
 
 export function GardenCard({
   item,
@@ -77,26 +82,85 @@ export function GardenCards({ items = gardenItems }: { items?: readonly GardenIt
 
 export function GardenPage() {
   return (
-    <article className="pt-32 pb-20">
-      <div className="container mx-auto px-6">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Brno a okolí</p>
-        <h1 className="mb-6 text-4xl font-bold tracking-tight font-headline text-[#fbf8f5] md:text-5xl">{gardenSeo.h1}</h1>
-        <p className="mb-10 max-w-3xl text-base leading-relaxed font-light text-[#d6cec3]">
-          Zahradní architektura, terasy kolem bazénu, pergoly, altány a kompletace zahradních prací na míru. Zadání i
-          cenu domluvíme podle konkrétního pozemku. Stavíme v Brně a okolí a v Jihomoravském kraji.
-        </p>
-        <GardenCards />
-        <div className="mt-12 flex flex-col items-start gap-4 border border-[#221c16] bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
-          <a
-            href="/#poptavka"
-            className="inline-flex items-center gap-2 bg-[#c59b6d] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
-          >
-            Poptat zahradu
-            <ArrowRight size={16} />
-          </a>
-        </div>
+    <>
+      <article className="pb-8 pt-28 md:pt-32">
+        <section className="container mx-auto px-6">
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-2">
+            <div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">{gardenLanding.eyebrow}</p>
+              <h1 className="font-headline text-4xl font-bold tracking-tight text-[#fbf8f5] md:text-5xl">
+                {gardenLanding.h1}
+              </h1>
+              <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-[#d6cec3]">{gardenLanding.subtitle}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href="#poptavka"
+                  className="inline-flex items-center justify-center bg-[#c59b6d] px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] hover:bg-[#d8a876]"
+                >
+                  {gardenLanding.primaryCta}
+                </a>
+                <a
+                  href={`tel:${siteConfig.phoneTel}`}
+                  className="inline-flex items-center justify-center border border-[#c59b6d] px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#f5eee6] hover:text-[#d8a876]"
+                >
+                  Zavolat
+                </a>
+              </div>
+            </div>
+            <figure className="border border-[#221c16] bg-[#0c0c0c]">
+              <ResponsiveImage
+                image={images[gardenLanding.hero.image]}
+                alt={gardenLanding.hero.alt}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                priority
+                decoding="sync"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <section className="container mx-auto mt-16 px-6">
+          <h2 className="mb-8 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">Služby</h2>
+          <GardenCards
+            items={gardenItems.map((item) => ({
+              ...item,
+              ctaHref: "#poptavka",
+              ctaLabel: gardenLanding.primaryCta,
+            }))}
+          />
+        </section>
+
+        <section className="container mx-auto mt-16 px-6">
+          <h2 className="mb-8 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">Fotky realizací</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {gardenLanding.photos.map((item) => (
+              <figure key={item.alt} className="overflow-hidden border border-[#221c16] bg-[#0c0c0c]">
+                <ResponsiveImage
+                  image={images[item.image]}
+                  alt={item.alt}
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  pictureClassName="block w-full"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <figcaption className="border-t border-[#221c16] px-4 py-3 text-xs font-light text-[#b8aea2]">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-8 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
+        </section>
+      </article>
+
+      <div>
+        <InquiryForm
+          preferredType={gardenLanding.inquiryType}
+          heading={gardenLanding.formTitle}
+          lead={gardenLanding.formLead}
+        />
       </div>
-    </article>
+      <StickyInquiryBar />
+    </>
   );
 }

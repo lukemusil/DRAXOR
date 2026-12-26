@@ -24,6 +24,7 @@ import { ResponsiveImage } from "./components/ResponsiveImage";
 import { images } from "./image-manifest";
 import { articles } from "./content/articles";
 import { gardenItems } from "./content/garden";
+import { isConversionPath } from "./content/landings";
 import { resolvePage } from "./content/routes";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { BlogArticle, BlogIndex } from "./pages/BlogPages";
@@ -993,7 +994,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
   }, [onHome]);
 
   return (
-    <div className="bg-black min-h-screen selection:bg-[#c59b6d] selection:text-[#120e0b] font-sans antialiased text-[#f5f2ed]">
+    <div
+      className={`bg-black min-h-screen selection:bg-[#c59b6d] selection:text-[#120e0b] font-sans antialiased text-[#f5f2ed] ${
+        isConversionPath(path) ? "pb-28 md:pb-0" : ""
+      }`}
+    >
       <Navbar onHome={onHome} />
       <main>
         {page.kind === "home" && (
@@ -1015,7 +1020,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         {page.kind === "notFound" && <NotFound />}
       </main>
       <Footer onHome={onHome} />
-      <MobileCallButton />
+      {!isConversionPath(path) && <MobileCallButton />}
     </div>
   );
 }
