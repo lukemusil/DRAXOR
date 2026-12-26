@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   CircleAlert,
   ShieldCheck,
+  Download,
   ExternalLink,
 } from "lucide-react";
 import React, { useRef, useState, useEffect } from "react";
@@ -718,6 +719,81 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
   );
 };
 
+const logoLinkClass =
+  "inline-flex items-center gap-1 rounded-lg border border-[#c59b6d]/30 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#d8a876] hover:border-[#c59b6d] hover:text-[#f5eee6]";
+
+const LogoFileLinks = ({ hrefBase, downloadBase }: { hrefBase: string; downloadBase: string }) => (
+  <div className="mt-2 flex gap-2">
+    <a className={logoLinkClass} href={`${hrefBase}.svg`} download={`${downloadBase}.svg`}>
+      <Download size={12} />
+      SVG
+    </a>
+    <a className={logoLinkClass} href={`${hrefBase}.png`} download={`${downloadBase}.png`}>
+      <Download size={12} />
+      PNG
+    </a>
+  </div>
+);
+
+const LogoVariant = ({
+  label,
+  color,
+  src,
+  frame,
+  hrefBase,
+  downloadBase,
+  previewClass,
+}: {
+  label: string;
+  color: string;
+  src: string;
+  frame: string;
+  hrefBase: string;
+  downloadBase: string;
+  previewClass: string;
+}) => (
+  <div className="rounded-xl border border-[#221c16] bg-[#0c0c0c] p-3">
+    <div className={`flex h-16 items-center justify-center rounded-lg px-3 ${frame}`}>
+      <img src={src} alt="" className={previewClass} />
+    </div>
+    <p className="mt-2 text-sm font-bold text-[#f5f2ed]">{label}</p>
+    <p className="text-[11px] text-[#b8aea2]">{color}</p>
+    <LogoFileLinks hrefBase={hrefBase} downloadBase={downloadBase} />
+  </div>
+);
+
+const LogoDownloads = () => (
+  <section id="loga" className="mt-16 border-t border-[#1a140f] pt-10">
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 className={footerHeading}>Loga ke stažení</h2>
+        <p className="max-w-xl text-xs leading-relaxed text-[#b8aea2]">Nápis DRAXOR. zlatá #d8a876</p>
+      </div>
+      <a
+        href="/downloads/draxor-logo-balicek.zip"
+        download="draxor-logo-balicek.zip"
+        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
+      >
+        <Download size={14} />
+        Stáhnout celý balíček (ZIP)
+      </a>
+    </div>
+
+    <div className="max-w-sm">
+      <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-[#d8a876]">Nápis DRAXOR</h3>
+      <LogoVariant
+        label="Zlatá"
+        color="zlatá #d8a876"
+        src="/draxor-text-gold.svg"
+        frame="bg-[#121212]"
+        hrefBase="/draxor-text-gold"
+        downloadBase="draxor-text-gold"
+        previewClass="h-8 w-full object-contain"
+      />
+    </div>
+  </section>
+);
+
 const footerHeading = "text-sm font-bold mb-6 font-headline uppercase tracking-widest text-[#d8a876]";
 
 const Footer = ({ onHome }: { onHome: boolean }) => (
@@ -900,6 +976,8 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
           </ul>
         </div>
       </div>
+
+      <LogoDownloads />
 
       <div className="mt-16 pt-8 border-t border-[#1a140f] space-y-6">
         <div className="space-y-2 text-sm text-[#b8aea2] font-light">

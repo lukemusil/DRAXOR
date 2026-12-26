@@ -150,6 +150,10 @@ const required = [
   ["zásady", privacy, "Lukáš Musil"],
   ["zásady", privacy, "po dobu nezbytnou k vyřízení poptávky a následné komunikace"],
   ["zásady", privacy, "Formspree je zpracovatelem"],
+  ["úvod", home, "Loga ke stažení"],
+  ["úvod", home, "Stáhnout celý balíček (ZIP)"],
+  ["úvod", home, "draxor-text-gold.svg"],
+  ["úvod", home, "draxor-text-gold.png"],
   ["úvod", home, "Typ stavby"],
   ["úvod", home, "Obec stavby"],
   ["úvod", home, "Orientační rozpočet"],
@@ -179,11 +183,6 @@ for (const [label, html, needle] of required) {
 }
 
 if (
-  home.includes("Loga ke stažení") ||
-  home.includes("Stáhnout celý balíček") ||
-  home.includes("draxor-text-gold") ||
-  home.includes("draxor-logo-balicek") ||
-  home.includes("#loga") ||
   home.includes("draxor-text-white") ||
   home.includes("draxor-text-black") ||
   home.includes("draxor-strecha") ||
@@ -193,7 +192,7 @@ if (
   home.includes("logo-tmave") ||
   home.includes("logo-ikona")
 ) {
-  console.error("Veřejný web nemá nabízet stažení log ani barevný vzorník.");
+  console.error("Patička má nabízet jen zlatý nápis DRAXOR.");
   process.exit(1);
 }
 if (home.includes("Nad 5 000 000 Kč") || home.includes(">Srub</option>") || home.includes("Lokalita stavby")) {
