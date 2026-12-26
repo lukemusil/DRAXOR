@@ -216,10 +216,11 @@ const Hero = () => {
       <div className="absolute inset-0">
         <ResponsiveImage
           image={images.heroJezero}
+          desktopImage={images.heroJezeroDesktop}
           alt="A-frame chata u mlžného jezera"
           sizes="100vw"
           priority
-          className="h-full w-full object-cover object-[42%_center] brightness-[0.68]"
+          className="h-full w-full object-cover object-[42%_center] brightness-[0.68] md:object-[55%_center]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/45" />

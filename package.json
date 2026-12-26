@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs",
     "images:ig": "node scripts/optimize-images.mjs --ig-only",
+    "images:hero-desktop": "node scripts/optimize-images.mjs --hero-desktop-only",
     "clean": "rm -rf dist dist-ssr server.js",
     "lint": "tsc --noEmit"
   },

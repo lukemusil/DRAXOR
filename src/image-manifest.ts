@@ -1229,5 +1229,51 @@ export const images = {
         "width": 1200
       }
     ]
+  },
+  "heroJezeroDesktop": {
+    "width": 2560,
+    "height": 1440,
+    "avif": [
+      {
+        "src": "/images/heroJezeroDesktop-1280.avif",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroJezeroDesktop-1920.avif",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroJezeroDesktop-2560.avif",
+        "width": 2560
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/heroJezeroDesktop-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroJezeroDesktop-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroJezeroDesktop-2560.webp",
+        "width": 2560
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/heroJezeroDesktop-1280.jpg",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroJezeroDesktop-1920.jpg",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroJezeroDesktop-2560.jpg",
+        "width": 2560
+      }
+    ]
   }
 } as const;
