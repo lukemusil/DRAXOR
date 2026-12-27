@@ -211,35 +211,40 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
   );
 };
 
+const HERO_DESKTOP_MEDIA = "(min-width: 1024px), (min-width: 768px) and (orientation: landscape)";
+
 const Hero = () => {
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-black text-[#f5f2ed]">
       <div className="absolute inset-0">
         <ResponsiveImage
-          image={images.heroJezero}
-          alt="A-frame chata u mlžného jezera"
+          image={images.heroAframeMobile}
+          desktopImage={images.heroAframeDesktop}
+          desktopMedia={HERO_DESKTOP_MEDIA}
+          alt="Noční ilustrace A-frame chaty DRAXOR"
           sizes="100vw"
           priority
-          className="h-full w-full object-cover object-[42%_center] brightness-[0.68]"
+          pictureClassName="absolute inset-x-0 top-0 block h-[124%] w-full sm:h-[112%] lg:inset-0 lg:h-full"
+          className="h-full w-full object-cover object-top lg:object-[100%_42%] xl:object-[90%_center] 2xl:object-[82%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent lg:bg-gradient-to-r lg:from-black/82 lg:via-black/38 lg:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/25 lg:from-black/30 lg:to-black/10" />
       </div>
 
-      <div className="container relative z-10 mx-auto flex min-h-[100svh] flex-col justify-end px-6 pb-16 pt-36 md:pb-20">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d8a876]">
+      <div className="container relative z-10 mx-auto flex min-h-[100svh] flex-col justify-start px-6 pb-16 pt-20 sm:pt-28 lg:justify-center lg:pb-20 lg:pt-36">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#d8a876] sm:text-[11px] sm:tracking-[0.28em]">
           Dřevostavby na míru / Brno a okolí
         </p>
-        <h1 className="mt-5 max-w-5xl font-headline text-5xl font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#fbf8f5] sm:text-6xl md:text-7xl lg:text-8xl">
+        <h1 className="mt-2 max-w-[16.5rem] font-headline text-[1.55rem] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#fbf8f5] sm:mt-4 sm:max-w-md sm:text-4xl lg:mt-5 lg:max-w-[14.5rem] lg:text-[2.35rem] xl:max-w-[18.5rem] xl:text-5xl 2xl:max-w-[28rem] 2xl:text-6xl">
           Tvoříme vaši vizi ve dřevě a kovu
         </h1>
-        <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-[#d6cec3] md:text-lg">
+        <p className="mt-2 max-w-[20rem] text-[13px] font-light leading-snug text-[#d6cec3] sm:mt-4 sm:max-w-md sm:text-base sm:leading-relaxed lg:mt-6 lg:max-w-[13.5rem] lg:text-sm xl:max-w-[18.5rem] xl:text-base 2xl:max-w-[26rem] 2xl:text-lg">
           Dřevěné chaty s obkladem v rámové konstrukci two-by-four, terasy a bioklimatické pergoly na míru v Brně a okolí. Chata 25 m² od 625 000 Kč bez základů.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-6">
+        <div className="mt-4 flex flex-wrap items-center gap-4 lg:mt-8 lg:flex-col lg:items-start lg:gap-4 xl:flex-row xl:items-center xl:gap-6">
           <a
             href="#poptavka"
-            className="bg-[#c59b6d] px-7 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] hover:bg-[#d8a876]"
+            className="bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] hover:bg-[#d8a876] lg:px-7 lg:py-4"
           >
             Nezávazná poptávka
           </a>

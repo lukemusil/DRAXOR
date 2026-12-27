@@ -1229,5 +1229,97 @@ export const images = {
         "width": 1200
       }
     ]
+  },
+  "heroAframeDesktop": {
+    "width": 2560,
+    "height": 1440,
+    "avif": [
+      {
+        "src": "/images/heroAframeDesktop-1280.avif",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroAframeDesktop-1920.avif",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroAframeDesktop-2560.avif",
+        "width": 2560
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/heroAframeDesktop-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroAframeDesktop-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroAframeDesktop-2560.webp",
+        "width": 2560
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/heroAframeDesktop-1280.jpg",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroAframeDesktop-1920.jpg",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroAframeDesktop-2560.jpg",
+        "width": 2560
+      }
+    ]
+  },
+  "heroAframeMobile": {
+    "width": 1440,
+    "height": 2560,
+    "avif": [
+      {
+        "src": "/images/heroAframeMobile-720.avif",
+        "width": 720
+      },
+      {
+        "src": "/images/heroAframeMobile-1080.avif",
+        "width": 1080
+      },
+      {
+        "src": "/images/heroAframeMobile-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/heroAframeMobile-720.webp",
+        "width": 720
+      },
+      {
+        "src": "/images/heroAframeMobile-1080.webp",
+        "width": 1080
+      },
+      {
+        "src": "/images/heroAframeMobile-1440.webp",
+        "width": 1440
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/heroAframeMobile-720.jpg",
+        "width": 720
+      },
+      {
+        "src": "/images/heroAframeMobile-1080.jpg",
+        "width": 1080
+      },
+      {
+        "src": "/images/heroAframeMobile-1440.jpg",
+        "width": 1440
+      }
+    ]
   }
 } as const;
