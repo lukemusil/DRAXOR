@@ -50,9 +50,17 @@ function applyMeta(html, meta) {
     .join("\n");
   html = html.replace("<!--jsonld-->", jsonLd);
 
-  const preload = meta.preloadHero
-    ? `<link rel="preload" as="image" href="${escapeAttr(meta.preloadHero.href)}" type="image/avif" imagesrcset="${escapeAttr(meta.preloadHero.imagesrcset)}" imagesizes="${escapeAttr(meta.preloadHero.imagesizes)}" fetchpriority="high" />`
-    : "";
+  const preloadItems = Array.isArray(meta.preloadHero)
+    ? meta.preloadHero
+    : meta.preloadHero
+      ? [meta.preloadHero]
+      : [];
+  const preload = preloadItems
+    .map((item) => {
+      const media = item.media ? ` media="${escapeAttr(item.media)}"` : "";
+      return `<link rel="preload" as="image"${media} href="${escapeAttr(item.href)}" type="image/avif" imagesrcset="${escapeAttr(item.imagesrcset)}" imagesizes="${escapeAttr(item.imagesizes)}" fetchpriority="high" />`;
+    })
+    .join("\n    ");
   html = html.replace("<!--hero-preload-->", preload);
   html = html.replace("<!--extra-head-->", meta.extraHead || "");
   return html;

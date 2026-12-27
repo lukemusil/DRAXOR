@@ -9,6 +9,22 @@ const outDir = path.join(root, "public/images");
 const jobs = [
   { key: "hero", file: "aframe_cabin_hero_1792270806419.jpg" },
   { key: "heroJezero", file: "aframe_jezero_mlha.jpg" },
+  {
+    key: "heroAframeDesktop",
+    file: "hero-aframe-close-desktop-2560.jpg",
+    widths: [1280, 1920, 2560],
+    avif: { quality: 86, effort: 5, chromaSubsampling: "4:4:4" },
+    webp: { quality: 90, smartSubsample: false },
+    jpeg: { quality: 90, mozjpeg: true, progressive: true, chromaSubsampling: "4:4:4" },
+  },
+  {
+    key: "heroAframeMobile",
+    file: "hero-aframe-close-mobile-1440.jpg",
+    widths: [720, 1080, 1440],
+    avif: { quality: 86, effort: 5, chromaSubsampling: "4:4:4" },
+    webp: { quality: 90, smartSubsample: false },
+    jpeg: { quality: 90, mozjpeg: true, progressive: true, chromaSubsampling: "4:4:4" },
+  },
   { key: "aframe", file: "aframe_cabin_50m2_1792420411215.jpg" },
   { key: "srub", file: "modern_srub_50m2_1792420411532.jpg" },
   { key: "timberHouse", file: "modern_timber_house_1788274013170.jpg" },
@@ -35,20 +51,25 @@ const igJobs = [
 
 const candidateWidths = [480, 768, 960, 1200, 1440];
 const igOnly = process.argv.includes("--ig-only");
+const heroAframeOnly = process.argv.includes("--hero-aframe-only");
 
 function fmt(bytes) {
   if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
   return `${Math.round(bytes / 1024)} kB`;
 }
 
-if (!igOnly) {
+if (!igOnly && !heroAframeOnly) {
   fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+} else {
   fs.mkdirSync(outDir, { recursive: true });
 }
 
 const igOutDir = path.join(outDir, "ig");
-fs.rmSync(igOutDir, { recursive: true, force: true });
-fs.mkdirSync(igOutDir, { recursive: true });
+if (!heroAframeOnly) {
+  fs.rmSync(igOutDir, { recursive: true, force: true });
+  fs.mkdirSync(igOutDir, { recursive: true });
+}
 
 const manifest = {};
 const report = [];
@@ -63,7 +84,12 @@ async function processJob(job, destinationDir, publicPrefix) {
   const meta = await sharp(input).metadata();
   const width = meta.width ?? 0;
   const height = meta.height ?? 0;
-  const widths = [...new Set(candidateWidths.filter((item) => item < width).concat(width))].sort((a, b) => a - b);
+  const widths = [
+    ...new Set((job.widths ?? candidateWidths).filter((item) => item < width).concat(width)),
+  ].sort((a, b) => a - b);
+  const avifOptions = job.avif ?? { quality: 50, effort: 4 };
+  const webpOptions = job.webp ?? { quality: 72 };
+  const jpegOptions = job.jpeg ?? { quality: 72, mozjpeg: true, progressive: true };
 
   const asset = { width, height, avif: [], webp: [], jpg: [] };
 
@@ -75,9 +101,9 @@ async function processJob(job, destinationDir, publicPrefix) {
     const webpPath = path.join(destinationDir, `${base}.webp`);
     const jpgPath = path.join(destinationDir, `${base}.jpg`);
 
-    await pipeline.clone().avif({ quality: 50, effort: 4 }).toFile(avifPath);
-    await pipeline.clone().webp({ quality: 72 }).toFile(webpPath);
-    await pipeline.clone().jpeg({ quality: 72, mozjpeg: true, progressive: true }).toFile(jpgPath);
+    await pipeline.clone().avif(avifOptions).toFile(avifPath);
+    await pipeline.clone().webp(webpOptions).toFile(webpPath);
+    await pipeline.clone().jpeg(jpegOptions).toFile(jpgPath);
 
     for (const format of ["avif", "webp", "jpg"]) {
       const filePath = path.join(destinationDir, `${base}.${format}`);
@@ -101,17 +127,25 @@ async function processJob(job, destinationDir, publicPrefix) {
   });
 }
 
-if (!igOnly) {
+if (heroAframeOnly) {
+  for (const key of ["heroAframeDesktop", "heroAframeMobile"]) {
+    const job = jobs.find((item) => item.key === key);
+    if (!job) throw new Error(`Chybí úloha ${key}.`);
+    await processJob(job, outDir, "/images");
+  }
+} else if (!igOnly) {
   for (const job of jobs) {
     await processJob(job, outDir, "/images");
   }
 }
 
-for (const job of igJobs) {
-  await processJob(job, igOutDir, "/images/ig");
+if (!heroAframeOnly) {
+  for (const job of igJobs) {
+    await processJob(job, igOutDir, "/images/ig");
+  }
 }
 
-if (!igOnly) {
+if (!igOnly && !heroAframeOnly) {
   const heroInput = path.join(sourceDir, "aframe_cabin_hero_1792270806419.jpg");
   await sharp(heroInput)
     .rotate()
@@ -125,7 +159,7 @@ if (!igOnly) {
 
 const manifestPath = path.join(root, "src/image-manifest.ts");
 let nextManifest = manifest;
-if (igOnly) {
+if (igOnly || heroAframeOnly) {
   const current = fs.readFileSync(manifestPath, "utf8");
   const json = current.replace(/^[\s\S]*export const images = /, "").replace(/ as const;\s*$/, "");
   nextManifest = { ...JSON.parse(json), ...manifest };
