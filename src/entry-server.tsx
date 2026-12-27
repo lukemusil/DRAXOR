@@ -104,12 +104,16 @@ export function documentMeta(url: string) {
   const canonical =
     page.kind === "home" ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${path === "/404" ? "/" : path}`;
 
-  const hero = images.heroJezero;
-  const preload = {
+  const heroPreload = (hero: (typeof images)["heroJezero"] | (typeof images)["heroJezeroDesktop"], media: string) => ({
     href: hero.avif[hero.avif.length - 1]?.src ?? "/og-image.jpg",
     imagesrcset: hero.avif.map((variant) => `${variant.src} ${variant.width}w`).join(", "),
     imagesizes: "100vw",
-  };
+    media,
+  });
+  const preload = [
+    heroPreload(images.heroJezeroDesktop, "(min-width: 768px)"),
+    heroPreload(images.heroJezero, "(max-width: 767px)"),
+  ];
 
   const galleryImage = product?.gallery[0] ? images[product.gallery[0].image].jpg.at(-1)?.src : null;
   const ogImage = galleryImage ? `${siteConfig.siteUrl}${galleryImage}` : `${siteConfig.siteUrl}/og-image.jpg`;
