@@ -90,11 +90,9 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 w-full z-50 border-b border-[#221c16] transition-colors duration-300 ${
-        isScrolled ? "bg-black" : "bg-black/90"
-      }`}
+      className={`site-header fixed top-0 z-50 w-full backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${isScrolled ? "is-scrolled" : ""}`}
     >
-      <div className="hidden border-b border-[#221c16] md:block">
+      <div className="hidden border-b border-white/8 md:block">
         <div className="container mx-auto flex items-center justify-between px-6 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#b8aea2]">
           <span>Brno a okolí</span>
           <span>Dřevostavby na zakázku</span>
@@ -135,7 +133,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
 
           <a
             href={sectionHref(onHome, "poptavka")}
-            className="bg-[#c59b6d] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#120e0b] transition-colors hover:bg-[#d8a876]"
+            className="bg-[#c59b6d] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#120e0b] transition-[color,background-color,transform,box-shadow] hover:bg-[#d8a876]"
           >
             Nezávazná poptávka
           </a>
@@ -159,7 +157,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-black/98 backdrop-blur-xl border-t border-[#221c16] flex flex-col px-6 py-8 space-y-5"
+            className="lg:hidden flex flex-col space-y-5 border-t border-white/8 bg-black/88 px-6 py-8 backdrop-blur-xl"
           >
             {navItems.map((item) => (
               <a
@@ -236,7 +234,7 @@ const Hero = () => {
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d8a876] sm:tracking-[0.28em]">
           Dřevostavby na míru / Brno a okolí
         </p>
-        <h1 className="hero-heading mt-3 w-full max-w-none font-headline text-5xl font-extrabold uppercase leading-[1.1] tracking-[-0.02em] text-[#fbf8f5] sm:mt-4 lg:mt-5 lg:max-w-[46rem] lg:text-[4.75rem] lg:leading-[1.02] lg:tracking-[-0.03em] xl:max-w-[54rem] xl:text-[5.75rem] 2xl:max-w-[62rem] 2xl:text-[6.5rem]">
+        <h1 className="hero-heading mt-3 w-full max-w-none font-headline text-5xl font-extrabold uppercase leading-[1.08] tracking-[-0.025em] text-[#fbf8f5] sm:mt-4 lg:mt-5 lg:max-w-[46rem] lg:text-[4.75rem] lg:leading-[1.06] lg:tracking-[-0.03em] xl:max-w-[54rem] xl:text-[5.75rem] 2xl:max-w-[62rem] 2xl:text-[6.5rem]">
           <span className="hero-line">Tvoříme vaši </span>
           <span className="hero-line">vizi ve dřevě </span>
           <span className="hero-line">a kovu</span>
@@ -247,7 +245,7 @@ const Hero = () => {
         <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-8 lg:gap-6">
           <a
             href="#poptavka"
-            className="bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] hover:bg-[#d8a876] lg:px-7 lg:py-4"
+            className="bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] transition-colors hover:bg-[#d8a876] lg:px-7 lg:py-4"
           >
             Nezávazná poptávka
           </a>
@@ -279,7 +277,7 @@ const FeaturedProducts = () => {
   ] as const;
 
   return (
-    <section className="overflow-x-hidden bg-black py-20 text-[#f5f2ed]" id="produkty">
+    <section className="overflow-x-hidden bg-black py-16 text-[#f5f2ed] md:py-20" id="produkty">
       <div className="container mx-auto px-6">
         <div className="mb-12 flex flex-col gap-6 border-b border-[#221c16] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -457,7 +455,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
   };
 
   return (
-    <section className="py-24 bg-black text-[#f5f2ed] border-t border-[#1f1914]" id="poptavka">
+    <section className="border-t border-white/8 bg-black py-16 text-[#f5f2ed] md:py-20" id="poptavka">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto bg-[#0c0c0c] text-[#f5f2ed] rounded-lg p-8 md:p-16 relative overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9)] border border-[#221c16]">
           <div className="absolute top-0 right-0 w-80 h-80 bg-[#c59b6d]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
@@ -727,7 +725,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
 };
 
 const logoLinkClass =
-  "inline-flex items-center gap-1 rounded-md border border-[#c59b6d]/30 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#d8a876] hover:border-[#c59b6d] hover:text-[#f5eee6]";
+  "inline-flex items-center gap-1 rounded-md bg-[#c59b6d] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]";
 
 const LogoFileLinks = ({ hrefBase, downloadBase }: { hrefBase: string; downloadBase: string }) => (
   <div className="mt-2 flex gap-2">
@@ -804,7 +802,7 @@ const LogoDownloads = () => (
 const footerHeading = "text-sm font-bold mb-6 font-headline uppercase tracking-widest text-[#d8a876]";
 
 const Footer = ({ onHome }: { onHome: boolean }) => (
-  <footer className="bg-black text-[#f5f2ed] py-16 border-t border-[#1a140f]">
+  <footer className="border-t border-white/8 bg-black py-14 text-[#f5f2ed] md:py-16">
     <div className="container mx-auto px-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
         <div className="space-y-4">

@@ -4,7 +4,7 @@
 /*
   Jemně zaoblený rám webu. Tlačítka a pole mají 6px, karty, formulářové boxy
   a samostatné fotky 10px. Celé šířky (hlavička, hero, sekce) zůstávají ostré.
-  Stíny zůstávají vypnuté. Měkké světelné kruhy (.blur-3xl) zůstávají kulaté.
+  Karty mají jemný stín. Měkké světelné kruhy (.blur-3xl) zůstávají kulaté.
 */
 @theme {
   --radius: 6px;
@@ -17,15 +17,15 @@
   --radius-3xl: 10px;
   --radius-4xl: 10px;
 
-  --shadow: 0 0 #0000;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   --shadow-inner: 0 0 #0000;
-  --shadow-2xs: 0 0 #0000;
-  --shadow-xs: 0 0 #0000;
-  --shadow-sm: 0 0 #0000;
-  --shadow-md: 0 0 #0000;
-  --shadow-lg: 0 0 #0000;
-  --shadow-xl: 0 0 #0000;
-  --shadow-2xl: 0 0 #0000;
+  --shadow-2xs: 0 4px 12px rgba(0, 0, 0, 0.18);
+  --shadow-xs: 0 6px 16px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.32);
+  --shadow-xl: 0 18px 40px rgba(0, 0, 0, 0.36);
+  --shadow-2xl: 0 22px 48px rgba(0, 0, 0, 0.4);
 }
 
 @layer base {
@@ -47,10 +47,15 @@
     background-color: #000000;
     color: #f5f2ed;
     font-family: var(--font-sans);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, .font-headline {
     font-family: var(--font-headline);
+    letter-spacing: -0.022em;
+    line-height: 1.08;
   }
 
   section[id] {
@@ -88,7 +93,18 @@
   border-radius: 10px;
 }
 
+.site-header {
+  background: rgba(0, 0, 0, 0.72);
+  border-bottom: 1px solid rgba(245, 242, 237, 0.08);
+}
+
+.site-header.is-scrolled {
+  background: rgba(0, 0, 0, 0.82);
+}
+
 .hero-heading {
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72), 0 1px 2px rgba(0, 0, 0, 0.88);
 }
 
@@ -101,7 +117,7 @@
   .hero-heading {
     max-width: 54rem;
     font-size: clamp(4.25rem, 6.2vw, 6.5rem);
-    line-height: 1.02;
+    line-height: 1.06;
     letter-spacing: -0.03em;
   }
 }
@@ -113,8 +129,8 @@
   .hero-heading {
     max-width: none;
     font-size: 3rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 }
@@ -178,9 +194,51 @@ span[class*="bg-black/85"] {
   overflow: hidden;
 }
 
-/* Jednorázový stín mimo škálu. Drop-shadow loga zůstává. */
-[class*="shadow-["]:not([class*="drop-shadow"]) {
-  box-shadow: none !important;
+/* Karty a samostatné fotky: jemný stín a měkčí hrana. */
+:is(article, figure, form, details, div)[class*="border-[#221c16]"][class*="bg-[#0c0c0c]"],
+:is(article, figure, form, details, div)[class*="border-[#221c16]"][class*="bg-[#121212]"] {
+  border-color: rgba(216, 168, 118, 0.14);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+:is(a, button)[class~="bg-[#c59b6d]"],
+:is(a, button)[class~="bg-[#f5eee6]"],
+:is(a, button)[class*="border-[#c59b6d]"] {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(article, figure)[class*="border-[#221c16]"][class*="bg-[#0c0c0c]"]:hover,
+  a[class*="border-[#221c16]"][class*="bg-[#0c0c0c]"]:hover {
+    transform: translateY(-2px);
+    border-color: rgba(216, 168, 118, 0.28);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+  }
+
+  :is(a, button)[class~="bg-[#c59b6d]"]:hover,
+  :is(a, button)[class~="bg-[#f5eee6]"]:hover,
+  :is(a, button)[class*="border-[#c59b6d]"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  :is(article, figure, a, button)[class*="border-[#221c16]"],
+  :is(a, button)[class~="bg-[#c59b6d]"],
+  :is(a, button)[class~="bg-[#f5eee6]"],
+  :is(a, button)[class*="border-[#c59b6d]"] {
+    transition: none;
+  }
+
+  :is(article, figure, a, button):hover {
+    transform: none;
+  }
 }
 
 /* Nekonečný vodorovný posuv produktů na úvodu. Karty drží šířku původní dvoukolony. */
@@ -195,6 +253,8 @@ span[class*="bg-black/85"] {
   overflow: hidden;
   width: calc(100% + var(--loop-peek));
   margin-right: calc(-1 * var(--loop-peek));
+  padding: 4px 0 14px;
+  margin-top: -4px;
   cursor: grab;
   touch-action: pan-y;
   overscroll-behavior-x: contain;
@@ -249,7 +309,7 @@ span[class*="bg-black/85"] {
 :is(a, button, span)[class~="bg-[#c59b6d]"],
 :is(a, button)[class~="bg-[#f5eee6]"],
 :is(a, button)[class~="bg-gradient-to-r"] {
-  border: 1px solid var(--frame-ink);
+  border: 1px solid rgba(18, 14, 11, 0.28);
   border-radius: 6px;
 }
 
