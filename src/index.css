@@ -2,21 +2,20 @@
 @import "tailwindcss";
 
 /*
-  Hranatý rám celého webu. Poloměr a stín jsou na jednom místě, takže tlačítka,
-  karty, pole, odznaky i pozdější obsah (včetně blogu) zůstanou ostré bez
-  úprav po komponentách. Kulaté zůstává jen to, co je kruh samo o sobě:
-  favicon (rx ve SVG, ne CSS) a měkké světelné kruhy (.blur-3xl).
+  Jemně zaoblený rám webu. Tlačítka a pole mají 6px, karty, formulářové boxy
+  a samostatné fotky 10px. Celé šířky (hlavička, hero, sekce) zůstávají ostré.
+  Stíny zůstávají vypnuté. Měkké světelné kruhy (.blur-3xl) zůstávají kulaté.
 */
 @theme {
-  --radius: 0px;
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+  --radius: 6px;
+  --radius-xs: 6px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
+  --radius-3xl: 10px;
+  --radius-4xl: 10px;
 
   --shadow: 0 0 #0000;
   --shadow-inner: 0 0 #0000;
@@ -75,19 +74,108 @@
   }
 }
 
-/* rounded-full je statická utilita (infinity), ne token z theme. */
-.rounded-full {
-  border-radius: 0 !important;
+/* Tlačítka a odznaky nejsou pilulky. Světelné kruhy zůstávají kulaté. */
+.rounded-full:not(.blur-3xl) {
+  border-radius: 6px;
 }
 
-/* Libovolné poloměry, např. rounded-[2.5rem]. */
-[class*="rounded-["] {
-  border-radius: 0 !important;
-}
-
-/* Světelné kruhy nejsou rámy. */
 .rounded-full.blur-3xl {
-  border-radius: 9999px !important;
+  border-radius: 9999px;
+}
+
+/* Libovolné velké poloměry drží jemných 10px. */
+[class*="rounded-["] {
+  border-radius: 10px;
+}
+
+.hero-heading {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72), 0 1px 2px rgba(0, 0, 0, 0.88);
+}
+
+/*
+  Hero: velký nadpis přes fotografii chaty. Na mobilu je text níž pod hlavičkou.
+  Na nízkém displeji na šířku se blok posune méně, aby se vešel.
+*/
+
+@media (min-width: 1024px) {
+  .hero-heading {
+    max-width: 54rem;
+    font-size: clamp(4.25rem, 6.2vw, 6.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+}
+@media (max-width: 1023px) {
+  .hero-copy {
+    padding-top: 8.75rem;
+  }
+
+  .hero-heading {
+    max-width: none;
+    font-size: 3rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-heading {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-heading .hero-line {
+    display: block;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-copy {
+    padding-top: 7.6rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-heading {
+    font-size: 2.875rem;
+    line-height: 1.08;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .hero-heading {
+    font-size: 3.25rem;
+  }
+}
+
+/* Ovládací prvky: tlačítka a pole 6px. */
+:is(a, button, span)[class~="bg-[#c59b6d]"],
+:is(a, button)[class~="bg-[#f5eee6]"],
+:is(a, button)[class~="bg-gradient-to-r"],
+:is(a, button)[class*="border-[#c59b6d]"],
+button[class*="border-[#221c16]"],
+input,
+select,
+textarea {
+  border-radius: 6px;
+}
+
+/* Karty, formulářové boxy a samostatné fotky 10px. */
+:is(article, figure, form, details, li, p, div, a)[class*="border-[#221c16]"][class*="bg-[#0c0c0c]"],
+:is(article, figure, form, details, div)[class*="border-[#221c16]"][class*="bg-[#121212]"],
+:is(div, form)[class*="rounded-[2.5rem]"],
+div[class*="bg-[#0c0c0c]"][class*="rounded-[2.5rem]"],
+:is(div, article)[class*="border-[#c59b6d]"][class*="bg-[#121212]"] {
+  border-radius: 10px;
+}
+
+span[class*="bg-black/85"] {
+  border-radius: 6px;
+}
+
+:is(article, figure, a, div)[class*="border-[#221c16]"][class*="bg-[#0c0c0c]"] {
+  overflow: hidden;
 }
 
 /* Jednorázový stín mimo škálu. Drop-shadow loga zůstává. */
@@ -162,5 +250,6 @@
 :is(a, button)[class~="bg-[#f5eee6]"],
 :is(a, button)[class~="bg-gradient-to-r"] {
   border: 1px solid var(--frame-ink);
+  border-radius: 6px;
 }
 
