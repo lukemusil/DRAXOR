@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   CircleAlert,
   ShieldCheck,
+  Download,
   ExternalLink,
 } from "lucide-react";
 import React, { useRef, useState, useEffect } from "react";
@@ -89,11 +90,9 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 w-full z-50 border-b border-[#221c16] transition-colors duration-300 ${
-        isScrolled ? "bg-black" : "bg-black/90"
-      }`}
+      className={`site-header fixed top-0 z-50 w-full backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${isScrolled ? "is-scrolled" : ""}`}
     >
-      <div className="hidden border-b border-[#221c16] md:block">
+      <div className="hidden border-b border-white/8 md:block">
         <div className="container mx-auto flex items-center justify-between px-6 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#b8aea2]">
           <span>Brno a okolí</span>
           <span>Dřevostavby na zakázku</span>
@@ -134,7 +133,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
 
           <a
             href={sectionHref(onHome, "poptavka")}
-            className="bg-[#c59b6d] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#120e0b] transition-colors hover:bg-[#d8a876]"
+            className="bg-[#c59b6d] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#120e0b] transition-[color,background-color,transform,box-shadow] hover:bg-[#d8a876]"
           >
             Nezávazná poptávka
           </a>
@@ -158,7 +157,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-black/98 backdrop-blur-xl border-t border-[#221c16] flex flex-col px-6 py-8 space-y-5"
+            className="lg:hidden flex flex-col space-y-5 border-t border-white/8 bg-black/88 px-6 py-8 backdrop-blur-xl"
           >
             {navItems.map((item) => (
               <a
@@ -199,7 +198,7 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
                     target.scrollIntoView();
                   }, 80);
                 }}
-                className="block text-center bg-[#c59b6d] text-[#120e0b] py-3 rounded-xl font-bold uppercase tracking-wider text-xs"
+                className="block text-center bg-[#c59b6d] text-[#120e0b] py-3 rounded-md font-bold uppercase tracking-wider text-xs"
               >
                 Poptat nabídku
               </a>
@@ -225,26 +224,28 @@ const Hero = () => {
           sizes="100vw"
           priority
           pictureClassName="absolute inset-x-0 top-0 block h-[124%] w-full sm:h-[112%] lg:inset-0 lg:h-full"
-          className="h-full w-full object-cover object-top lg:object-[100%_42%] xl:object-[90%_center] 2xl:object-[82%_center]"
+          className="h-full w-full object-cover object-top lg:object-[78%_center] xl:object-[72%_center] 2xl:object-[68%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent lg:bg-gradient-to-r lg:from-black/82 lg:via-black/38 lg:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/25 lg:from-black/30 lg:to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/82 via-black/52 to-black/18 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/48 lg:to-black/16" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/30 lg:from-black/42 lg:via-black/12 lg:to-black/28" />
       </div>
 
-      <div className="container relative z-10 mx-auto flex min-h-[100svh] flex-col justify-start px-6 pb-16 pt-20 sm:pt-28 lg:justify-center lg:pb-20 lg:pt-36">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#d8a876] sm:text-[11px] sm:tracking-[0.28em]">
+      <div className="hero-copy container relative z-10 mx-auto flex min-h-[100svh] flex-col justify-start px-6 pb-16 pt-36 sm:pt-40 lg:justify-center lg:pb-20 lg:pt-36">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d8a876] sm:tracking-[0.28em]">
           Dřevostavby na míru / Brno a okolí
         </p>
-        <h1 className="mt-2 max-w-[16.5rem] font-headline text-[1.55rem] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#fbf8f5] sm:mt-4 sm:max-w-md sm:text-4xl lg:mt-5 lg:max-w-[14.5rem] lg:text-[2.35rem] xl:max-w-[18.5rem] xl:text-5xl 2xl:max-w-[28rem] 2xl:text-6xl">
-          Tvoříme vaši vizi ve dřevě a kovu
+        <h1 className="hero-heading mt-3 w-full max-w-none font-headline text-5xl font-extrabold uppercase leading-[1.08] tracking-[-0.025em] text-[#fbf8f5] sm:mt-4 lg:mt-5 lg:max-w-[46rem] lg:text-[4.75rem] lg:leading-[1.06] lg:tracking-[-0.03em] xl:max-w-[54rem] xl:text-[5.75rem] 2xl:max-w-[62rem] 2xl:text-[6.5rem]">
+          <span className="hero-line">Tvoříme vaši </span>
+          <span className="hero-line">vizi ve dřevě </span>
+          <span className="hero-line">a kovu</span>
         </h1>
-        <p className="mt-2 max-w-[20rem] text-[13px] font-light leading-snug text-[#d6cec3] sm:mt-4 sm:max-w-md sm:text-base sm:leading-relaxed lg:mt-6 lg:max-w-[13.5rem] lg:text-sm xl:max-w-[18.5rem] xl:text-base 2xl:max-w-[26rem] 2xl:text-lg">
+        <p className="mt-4 max-w-xl text-[15px] font-light leading-relaxed text-[#d6cec3] sm:mt-5 sm:text-base lg:mt-6 lg:max-w-2xl lg:text-lg xl:max-w-2xl xl:text-xl 2xl:max-w-3xl 2xl:text-xl">
           Dřevěné chaty s obkladem v rámové konstrukci two-by-four, terasy a bioklimatické pergoly na míru v Brně a okolí. Chata 25 m² od 625 000 Kč bez základů.
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-4 lg:mt-8 lg:flex-col lg:items-start lg:gap-4 xl:flex-row xl:items-center xl:gap-6">
+        <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-8 lg:gap-6">
           <a
             href="#poptavka"
-            className="bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] hover:bg-[#d8a876] lg:px-7 lg:py-4"
+            className="bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#120e0b] transition-colors hover:bg-[#d8a876] lg:px-7 lg:py-4"
           >
             Nezávazná poptávka
           </a>
@@ -276,7 +277,7 @@ const FeaturedProducts = () => {
   ] as const;
 
   return (
-    <section className="overflow-x-hidden bg-black py-20 text-[#f5f2ed]" id="produkty">
+    <section className="overflow-x-hidden bg-black py-16 text-[#f5f2ed] md:py-20" id="produkty">
       <div className="container mx-auto px-6">
         <div className="mb-12 flex flex-col gap-6 border-b border-[#221c16] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -369,7 +370,7 @@ const FeaturedProducts = () => {
 };
 
 const fieldClass =
-  "w-full bg-[#121212] border border-[#221c16] rounded-xl p-4 text-sm text-[#f5f2ed] placeholder-[#8f8274] focus:outline-none focus:border-[#c59b6d] focus:bg-[#181818] transition-colors";
+  "w-full bg-[#121212] border border-[#221c16] rounded-md p-4 text-sm text-[#f5f2ed] placeholder-[#8f8274] focus:outline-none focus:border-[#c59b6d] focus:bg-[#181818] transition-colors";
 
 const QuoteSection = ({ preferredType }: { preferredType: string }) => {
   const [formData, setFormData] = useState({
@@ -454,14 +455,14 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
   };
 
   return (
-    <section className="py-24 bg-black text-[#f5f2ed] border-t border-[#1f1914]" id="poptavka">
+    <section className="border-t border-white/8 bg-black py-16 text-[#f5f2ed] md:py-20" id="poptavka">
       <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto bg-[#0c0c0c] text-[#f5f2ed] rounded-[2.5rem] p-8 md:p-16 relative overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9)] border border-[#221c16]">
+        <div className="max-w-4xl mx-auto bg-[#0c0c0c] text-[#f5f2ed] rounded-lg p-8 md:p-16 relative overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9)] border border-[#221c16]">
           <div className="absolute top-0 right-0 w-80 h-80 bg-[#c59b6d]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center space-x-2 bg-[#c59b6d]/15 border border-[#c59b6d]/30 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 text-[#ecd7be]">
+              <div className="inline-flex items-center space-x-2 bg-[#c59b6d]/15 border border-[#c59b6d]/30 px-3.5 py-1 rounded-md text-xs font-semibold uppercase tracking-wider mb-4 text-[#ecd7be]">
                 <ShieldCheck size={13} className="text-[#d8a876]" />
                 <span>Nezávazná kalkulace na míru</span>
               </div>
@@ -700,7 +701,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
                     type="submit"
                     disabled={status === "submitting"}
                     aria-busy={status === "submitting"}
-                    className="w-full bg-[#c59b6d] text-[#120e0b] hover:bg-[#d8a876] disabled:opacity-50 py-4 rounded-xl font-bold text-sm uppercase tracking-widest transition-all flex items-center justify-center space-x-3 shadow-lg shadow-black/60 cursor-pointer"
+                    className="w-full bg-[#c59b6d] text-[#120e0b] hover:bg-[#d8a876] disabled:opacity-50 py-4 rounded-md font-bold text-sm uppercase tracking-widest transition-all flex items-center justify-center space-x-3 shadow-lg shadow-black/60 cursor-pointer"
                   >
                     <span>{status === "submitting" ? "Odesílám…" : "Odeslat nezávaznou poptávku"}</span>
                     <ArrowRight size={18} />
@@ -723,10 +724,85 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
   );
 };
 
+const logoLinkClass =
+  "inline-flex items-center gap-1 rounded-md bg-[#c59b6d] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]";
+
+const LogoFileLinks = ({ hrefBase, downloadBase }: { hrefBase: string; downloadBase: string }) => (
+  <div className="mt-2 flex gap-2">
+    <a className={logoLinkClass} href={`${hrefBase}.svg`} download={`${downloadBase}.svg`}>
+      <Download size={12} />
+      SVG
+    </a>
+    <a className={logoLinkClass} href={`${hrefBase}.png`} download={`${downloadBase}.png`}>
+      <Download size={12} />
+      PNG
+    </a>
+  </div>
+);
+
+const LogoVariant = ({
+  label,
+  color,
+  src,
+  frame,
+  hrefBase,
+  downloadBase,
+  previewClass,
+}: {
+  label: string;
+  color: string;
+  src: string;
+  frame: string;
+  hrefBase: string;
+  downloadBase: string;
+  previewClass: string;
+}) => (
+  <div className="rounded-lg border border-[#221c16] bg-[#0c0c0c] p-3">
+    <div className={`flex h-16 items-center justify-center rounded-md px-3 ${frame}`}>
+      <img src={src} alt="" className={previewClass} />
+    </div>
+    <p className="mt-2 text-sm font-bold text-[#f5f2ed]">{label}</p>
+    <p className="text-[11px] text-[#b8aea2]">{color}</p>
+    <LogoFileLinks hrefBase={hrefBase} downloadBase={downloadBase} />
+  </div>
+);
+
+const LogoDownloads = () => (
+  <section id="loga" className="mt-16 border-t border-[#1a140f] pt-10">
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 className={footerHeading}>Loga ke stažení</h2>
+        <p className="max-w-xl text-xs leading-relaxed text-[#b8aea2]">Nápis DRAXOR. zlatá #d8a876</p>
+      </div>
+      <a
+        href="/downloads/draxor-logo-balicek.zip"
+        download="draxor-logo-balicek.zip"
+        className="inline-flex items-center justify-center gap-2 rounded-md bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
+      >
+        <Download size={14} />
+        Stáhnout celý balíček (ZIP)
+      </a>
+    </div>
+
+    <div className="max-w-sm">
+      <h3 className="mb-3 text-xs font-bold uppercase tracking-widest text-[#d8a876]">Nápis DRAXOR</h3>
+      <LogoVariant
+        label="Zlatá"
+        color="zlatá #d8a876"
+        src="/draxor-text-gold.svg"
+        frame="bg-[#121212]"
+        hrefBase="/draxor-text-gold"
+        downloadBase="draxor-text-gold"
+        previewClass="h-8 w-full object-contain"
+      />
+    </div>
+  </section>
+);
+
 const footerHeading = "text-sm font-bold mb-6 font-headline uppercase tracking-widest text-[#d8a876]";
 
 const Footer = ({ onHome }: { onHome: boolean }) => (
-  <footer className="bg-black text-[#f5f2ed] py-16 border-t border-[#1a140f]">
+  <footer className="border-t border-white/8 bg-black py-14 text-[#f5f2ed] md:py-16">
     <div className="container mx-auto px-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
         <div className="space-y-4">
@@ -906,6 +982,8 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
         </div>
       </div>
 
+      <LogoDownloads />
+
       <div className="mt-16 pt-8 border-t border-[#1a140f] space-y-6">
         <div className="space-y-2 text-sm text-[#b8aea2] font-light">
           <h2 className={footerHeading}>Identifikace podnikatele</h2>
@@ -940,7 +1018,7 @@ function NotFound() {
         <p className="text-[#b8aea2] font-light mb-8">Tato adresa na webu DRAXOR neexistuje.</p>
         <a
           href={routes.home}
-          className="inline-flex bg-[#c59b6d] text-[#120e0b] hover:bg-[#d8a876] px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider"
+          className="inline-flex bg-[#c59b6d] text-[#120e0b] hover:bg-[#d8a876] px-8 py-4 rounded-md text-sm font-bold uppercase tracking-wider"
         >
           Zpět na úvod
         </a>
@@ -974,7 +1052,7 @@ function MobileCallButton() {
   return (
     <a
       href={`tel:${siteConfig.phoneTel}`}
-      className={`${hide ? "hidden" : "inline-flex md:hidden"} fixed bottom-4 right-4 z-40 items-center gap-2 bg-[#c59b6d] text-[#120e0b] hover:bg-[#d8a876] px-5 py-3 rounded-full text-sm font-bold uppercase tracking-wider shadow-lg shadow-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5eee6]`}
+      className={`${hide ? "hidden" : "inline-flex md:hidden"} fixed bottom-4 right-4 z-40 items-center gap-2 bg-[#c59b6d] text-[#120e0b] hover:bg-[#d8a876] px-5 py-3 rounded-md text-sm font-bold uppercase tracking-wider shadow-lg shadow-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5eee6]`}
     >
       <Phone size={16} />
       Zavolat

@@ -127,7 +127,7 @@ export function ProductPage({ product }: { product: ProductPageData }) {
           <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] mb-6">Galerie</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {product.gallery.map((item) => (
-              <div key={item.alt} className="overflow-hidden rounded-2xl border border-[#221c16] bg-[#0c0c0c]">
+              <div key={item.alt} className="overflow-hidden rounded-lg border border-[#221c16] bg-[#0c0c0c]">
                 <ResponsiveImage
                   image={images[item.image]}
                   alt={item.alt}
@@ -157,7 +157,7 @@ export function ProductPage({ product }: { product: ProductPageData }) {
           )}
           <a
             href={product.path === "/zahradni-prace" || product.path === "/terasy" ? "/#poptavka" : inquiryHref}
-            className={`${product.path === "/zahradni-prace" || product.path === "/terasy" ? "mt-4" : "mt-8"} inline-flex items-center gap-2 rounded-full bg-[#c59b6d] px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]`}
+            className={`${product.path === "/zahradni-prace" || product.path === "/terasy" ? "mt-4" : "mt-8"} inline-flex items-center gap-2 rounded-md bg-[#c59b6d] px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]`}
           >
             {product.path === "/chaty" ? "Spočítat moji chatu" : `Poptat ${product.buildingType.toLowerCase()}`}
             <ArrowRight size={16} />
