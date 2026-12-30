@@ -44,6 +44,7 @@ import {
   buildingTypes,
   formspreeEndpoint,
   normalizePath,
+  pageHref,
   routes,
   siteConfig,
 } from "./site.config";
@@ -82,10 +83,10 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
 
   const navItems = [
     { name: "Produkty", id: "produkty" },
-    { name: "Chaty", id: "chaty", href: "/chaty" },
-    { name: "Materiály", id: "materialy", href: "/materialy" },
-    { name: "Galerie", id: "galerie", href: "/galerie" },
-    ...(siteConfig.showBlog && articles.length > 0 ? [{ name: "Blog", id: "blog", href: "/blog" }] : []),
+    { name: "Chaty", id: "chaty", href: pageHref("/chaty") },
+    { name: "Materiály", id: "materialy", href: pageHref("/materialy") },
+    { name: "Galerie", id: "galerie", href: pageHref("/galerie") },
+    ...(siteConfig.showBlog && articles.length > 0 ? [{ name: "Blog", id: "blog", href: pageHref("/blog") }] : []),
     { name: "Poptávka", id: "poptavka" },
   ];
 
@@ -340,7 +341,7 @@ const FeaturedProducts = () => {
               ))}
             </InfiniteCarousel>
             <p className="mt-8">
-              <a href="/zahrada" className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+              <a href={pageHref("/zahrada")} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
                 Celý Exteriér (altány, zahradní architektura a práce) →
               </a>
             </p>
@@ -723,7 +724,7 @@ const QuoteSection = ({ preferredType }: { preferredType: string }) => {
                   <p className="text-[11px] leading-relaxed text-[#8f8274]">
                     Odesláním berete na vědomí zpracování jména, e-mailu, telefonu, typu stavby, obce stavby, případného
                     rozpočtu a textu zprávy za účelem vyřízení poptávky. Více v{" "}
-                    <a href={routes.privacy} className="text-[#d8a876] underline underline-offset-4">
+                    <a href={pageHref(routes.privacy)} className="text-[#d8a876] underline underline-offset-4">
                       Zásadách ochrany osobních údajů
                     </a>
                     .
@@ -849,17 +850,17 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
-              <a href="/zahrada" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/zahrada")} className="hover:text-[#d8a876] transition-colors">
                 Exteriér
               </a>
             </li>
             <li>
-              <a href="/galerie" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/galerie")} className="hover:text-[#d8a876] transition-colors">
                 Galerie
               </a>
             </li>
             <li>
-              <a href="/materialy" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/materialy")} className="hover:text-[#d8a876] transition-colors">
                 Materiály
               </a>
             </li>
@@ -875,13 +876,13 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
-              <a href="/spoluprace" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/spoluprace")} className="hover:text-[#d8a876] transition-colors">
                 Jak spolupráce probíhá
               </a>
             </li>
             {siteConfig.showBlog && articles.length > 0 && (
               <li>
-                <a href="/blog" className="hover:text-[#d8a876] transition-colors">
+                <a href={pageHref("/blog")} className="hover:text-[#d8a876] transition-colors">
                   Blog & Tipy
                 </a>
               </li>
@@ -892,7 +893,7 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
-              <a href={routes.privacy} className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref(routes.privacy)} className="hover:text-[#d8a876] transition-colors">
                 Ochrana osobních údajů
               </a>
             </li>
@@ -903,52 +904,52 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
           <h2 className={footerHeading}>Služby</h2>
           <ul className="space-y-3 text-sm text-[#b8aea2] font-light">
             <li>
-              <a href="/chaty" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/chaty")} className="hover:text-[#d8a876] transition-colors">
                 Dřevěné chaty
               </a>
             </li>
             <li>
-              <a href="/drevostavby" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/drevostavby")} className="hover:text-[#d8a876] transition-colors">
                 Dřevostavby na míru
               </a>
             </li>
             <li>
-              <a href="/a-frame-chata" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/a-frame-chata")} className="hover:text-[#d8a876] transition-colors">
                 A-frame chaty
               </a>
             </li>
             <li>
-              <a href="/srub" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/srub")} className="hover:text-[#d8a876] transition-colors">
                 Sruby
               </a>
             </li>
             <li>
-              <a href="/zahrada" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/zahrada")} className="hover:text-[#d8a876] transition-colors">
                 Exteriér
               </a>
             </li>
             <li>
-              <a href="/terasy" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/terasy")} className="hover:text-[#d8a876] transition-colors">
                 Terasy
               </a>
             </li>
             <li>
-              <a href="/bioklimaticke-pergoly" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/bioklimaticke-pergoly")} className="hover:text-[#d8a876] transition-colors">
                 Pergoly
               </a>
             </li>
             <li>
-              <a href="/zahradni-prace" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/zahradni-prace")} className="hover:text-[#d8a876] transition-colors">
                 Zahradní práce
               </a>
             </li>
             <li>
-              <a href="/altany" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/altany")} className="hover:text-[#d8a876] transition-colors">
                 Altány
               </a>
             </li>
             <li>
-              <a href="/akusticke-panely" className="hover:text-[#d8a876] transition-colors">
+              <a href={pageHref("/akusticke-panely")} className="hover:text-[#d8a876] transition-colors">
                 Akustické panely
               </a>
             </li>
@@ -1013,7 +1014,7 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
         </div>
         <div className="flex flex-col sm:flex-row justify-between items-center text-xs text-[#8f8274] gap-4">
           <span>© {new Date().getFullYear()} DRAXOR.cz. Všechna práva vyhrazena.</span>
-          <a href={routes.privacy} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5f2ed]">
+          <a href={pageHref(routes.privacy)} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5f2ed]">
             Zásady ochrany osobních údajů
           </a>
         </div>

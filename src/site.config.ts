@@ -144,6 +144,42 @@ export function normalizePath(pathname: string): string {
   return withoutQuery || "/";
 }
 
+/**
+ * Veřejný tvar interní adresy: úvod zůstává `/`, podstránky končí lomítkem.
+ * Kotvy (`/#poptavka`, `/chaty/#chata-25`), query a soubory s příponou se nemění.
+ */
+export function pageHref(href: string): string {
+  if (!href.startsWith("/") || href.startsWith("//")) return href;
+
+  const hashIndex = href.indexOf("#");
+  const queryIndex = href.indexOf("?");
+  let pathEnd = href.length;
+  if (hashIndex !== -1) pathEnd = Math.min(pathEnd, hashIndex);
+  if (queryIndex !== -1) pathEnd = Math.min(pathEnd, queryIndex);
+
+  const path = href.slice(0, pathEnd) || "/";
+  const suffix = href.slice(pathEnd);
+  if (path === "/") return `/${suffix}`;
+
+  const lastSegment = path.split("/").filter(Boolean).pop() ?? "";
+  if (lastSegment.includes(".")) return href;
+
+  const withSlash = path.endsWith("/") ? path : `${path}/`;
+  return `${withSlash}${suffix}`;
+}
+
+/** Absolutní kanonická URL stránky. Úvod je `https://draxor.cz/`. */
+export function absolutePageUrl(path: string): string {
+  const href = pageHref(path.startsWith("/") ? path : `/${path}`);
+  return `${siteConfig.siteUrl}${href}`;
+}
+
+export function canonicalUrl(pathname: string): string {
+  const path = normalizePath(pathname);
+  if (!path || path === "/" || path === "/404") return `${siteConfig.siteUrl}/`;
+  return absolutePageUrl(path);
+}
+
 /** Konkrétní lhůta, nebo neutrální věta, pokud lhůta ještě není doplněná. */
 export function retentionWording(): string {
   if (isPlaceholder(siteConfig.dataRetention)) return defaultRetentionWording;

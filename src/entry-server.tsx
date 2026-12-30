@@ -9,8 +9,10 @@ import { materialsSeo } from "./pages/MaterialsPage";
 import { processSeo } from "./pages/ProcessPage";
 import { htmlRoutes, resolvePage, sitemapPaths } from "./content/routes";
 import {
+  absolutePageUrl,
   analyticsHeadHtml,
   buildLocalBusinessJsonLd,
+  canonicalUrl,
   enabledAnalytics,
   googleVerificationToken,
   normalizePath,
@@ -45,7 +47,7 @@ function faqJsonLd(page: { faqs: { q: string; a: string }[] }) {
 }
 
 function articleJsonLd(article: { title: string; description: string; h1: string; date: string; slug: string }) {
-  const url = `${siteConfig.siteUrl}/blog/${article.slug}`;
+  const url = absolutePageUrl(`/blog/${article.slug}`);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -101,8 +103,7 @@ export function documentMeta(url: string) {
             : article
               ? { title: article.title, description: article.description }
               : seo.notFound;
-  const canonical =
-    page.kind === "home" ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${path === "/404" ? "/" : path}`;
+  const canonical = canonicalUrl(path);
 
   const heroPreload = (
     hero: (typeof images)["heroAframeDesktop"] | (typeof images)["heroAframeMobile"],
@@ -132,7 +133,10 @@ export function documentMeta(url: string) {
     description: meta.description,
     canonical,
     ogImage,
-    robots: page.kind === "notFound" || (page.kind === "blog" && articles.length === 0) ? "noindex, follow" : "index, follow",
+    robots:
+      page.kind === "notFound" || page.kind === "galerie" || (page.kind === "blog" && articles.length === 0)
+        ? "noindex, follow"
+        : "index, follow",
     jsonLd:
       page.kind === "home"
         ? buildLocalBusinessJsonLd()
