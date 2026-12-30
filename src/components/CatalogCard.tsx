@@ -95,8 +95,7 @@ export function CatalogCard({
         </h3>
         <p className={`font-semibold text-[#d8a876] ${stavby ? "mt-3 text-sm" : "mb-2 text-sm"}`}>Cena na zakázku</p>
         <p className={`text-sm font-light leading-relaxed text-[#b8aea2] ${stavby ? "mt-3" : "mb-3"}`}>{item.description}</p>
-        {item.extra && <p className="mt-3 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">{item.extra}</p>}
-        {!item.extra && <div className="flex-grow" />}
+        {item.extra && <p className="mt-3 text-sm font-light leading-relaxed text-[#b8aea2]">{item.extra}</p>}
         <a
           href={inquiryHref}
           className={`inline-flex items-center justify-center bg-[#c59b6d] text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876] ${
