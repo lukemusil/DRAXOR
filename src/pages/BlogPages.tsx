@@ -1,6 +1,8 @@
 import { RichText } from "../components/RichText";
+import { ResponsiveImage } from "../components/ResponsiveImage";
 import type { Article, ArticleBlock } from "../content/articles";
 import { articles } from "../content/articles";
+import { images } from "../image-manifest";
 import { pageHref, seo } from "../site.config";
 
 function Blocks({ blocks }: { blocks: ArticleBlock[] }) {
@@ -97,6 +99,16 @@ export function BlogArticle({ article }: { article: Article }) {
         </nav>
         <p className="text-xs uppercase tracking-[0.16em] text-[#b8aea2] mb-3">{article.date}</p>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight font-headline text-[#fbf8f5] mb-6">{article.h1}</h1>
+        {article.image && article.imageAlt && (
+          <div className="mb-10 overflow-hidden rounded-lg border border-[#221c16] bg-[#0c0c0c]">
+            <ResponsiveImage
+              image={images[article.image]}
+              alt={article.imageAlt}
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+        )}
         <p className="text-lg text-[#e6d9c8] leading-relaxed font-light mb-10">
           <RichText text={article.perex} />
         </p>

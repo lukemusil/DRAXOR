@@ -8,6 +8,7 @@ import { cabinsPath } from "../content/cabins";
 import type { Block, ProductPageData } from "../content/products";
 import { images } from "../image-manifest";
 import { pageHref, siteConfig } from "../site.config";
+import { podlahySeo, strechySeo } from "../content/seo10";
 import { ConversionLanding, conversionLandingFor } from "./ConversionLanding";
 
 function Rich({ text, inquiryHref }: { text: string; inquiryHref: string }) {
@@ -35,7 +36,15 @@ function Rich({ text, inquiryHref }: { text: string; inquiryHref: string }) {
             {plain.split("poptávkový formulář")[1]}
           </>
         ) : (
-          plain
+          plain.split(/(\[[^\]]+\]\([^)\s]+\))/g).map((part, partIndex) => {
+            const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+            if (!link) return <span key={partIndex}>{part}</span>;
+            return (
+              <a key={partIndex} href={pageHref(link[2])} className="text-[#d8a876] underline underline-offset-4">
+                {link[1]}
+              </a>
+            );
+          })
         );
         return strong ? (
           <strong key={index} className="font-semibold text-[#f5eee6]">
@@ -197,10 +206,24 @@ export function ProductPage({ product }: { product: ProductPageData }) {
             <p className="mt-8 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
           )}
           <a
-            href={product.path === "/zahradni-prace" || product.path === "/terasy" ? "/#poptavka" : inquiryHref}
+            href={
+              product.path === "/podlahy"
+                ? pageHref(podlahySeo.cta.url)
+                : product.path === "/strechy"
+                  ? pageHref(strechySeo.cta.url)
+                  : product.path === "/zahradni-prace" || product.path === "/terasy"
+                    ? "/#poptavka"
+                    : inquiryHref
+            }
             className={`${product.path === "/zahradni-prace" || product.path === "/terasy" ? "mt-4" : "mt-8"} inline-flex items-center gap-2 rounded-md bg-[#c59b6d] px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]`}
           >
-            {product.path === "/chaty" ? "Spočítat moji chatu" : `Poptat ${product.buildingType.toLowerCase()}`}
+            {product.path === "/chaty"
+              ? "Spočítat moji chatu"
+              : product.path === "/podlahy"
+                ? podlahySeo.cta.button
+                : product.path === "/strechy"
+                  ? strechySeo.cta.button
+                  : `Poptat ${product.buildingType.toLowerCase()}`}
             <ArrowRight size={16} />
           </a>
           {related.length > 0 && (

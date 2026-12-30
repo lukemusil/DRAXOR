@@ -1,3 +1,17 @@
+import {
+  aFrameSeo,
+  bioklimatickeSeo,
+  chatySeo,
+  drevostavbySeo,
+  faqsFromSeo,
+  linksToBlocks,
+  podlahySeo,
+  sectionsToBlocks,
+  strechySeo,
+  terasySeo,
+  zahradniPraceSeo,
+} from "./seo10";
+
 /** Texty produktových stránek. Zdroj je content/drafts/, do webu se složka neservíruje. */
 export type CopyBlock =
   | { t: "h2"; text: string }
@@ -15,7 +29,7 @@ export type ProductCopy = {
   closing: CopyBlock[];
 };
 
-export const productCopy: ProductCopy[] = [
+const productCopyBase: ProductCopy[] = [
   {
     "path": "/chaty",
     "title": "Dřevěné chaty s obkladem Brno | DRAXOR",
@@ -894,4 +908,75 @@ export const productCopy: ProductCopy[] = [
       }
     ]
   }
+];
+
+function applySeoMeta(
+  copy: ProductCopy,
+  seo: { title: string; description: string; h1: string; links: { sentence: string; anchor: string; url: string }[] },
+): ProductCopy {
+  return {
+    ...copy,
+    title: seo.title,
+    description: seo.description,
+    h1: seo.h1,
+    closing: [...copy.closing, ...linksToBlocks(seo.links)],
+  };
+}
+
+export const productCopy: ProductCopy[] = [
+  ...productCopyBase.map((copy) => {
+    if (copy.path === "/chaty") return applySeoMeta(copy, chatySeo);
+    if (copy.path === "/drevostavby") return applySeoMeta(copy, drevostavbySeo);
+    if (copy.path === "/bioklimaticke-pergoly") return applySeoMeta(copy, bioklimatickeSeo);
+    if (copy.path === "/zahradni-prace") return applySeoMeta(copy, zahradniPraceSeo);
+    if (copy.path === "/a-frame-chata") {
+      return {
+        ...copy,
+        title: aFrameSeo.title,
+        description: aFrameSeo.description,
+        h1: aFrameSeo.h1,
+        lead: sectionsToBlocks(aFrameSeo.sections),
+        faqs: faqsFromSeo(aFrameSeo.faqs),
+        closing: linksToBlocks(aFrameSeo.links),
+      };
+    }
+    if (copy.path === "/terasy") {
+      return {
+        ...copy,
+        title: terasySeo.title,
+        description: terasySeo.description,
+        h1: terasySeo.h1,
+        lead: sectionsToBlocks(terasySeo.sections),
+        faqs: faqsFromSeo(terasySeo.faqs),
+        closing: linksToBlocks(terasySeo.links),
+      };
+    }
+    return copy;
+  }),
+  {
+    path: "/podlahy",
+    title: podlahySeo.title,
+    description: podlahySeo.description,
+    h1: podlahySeo.h1,
+    lead: sectionsToBlocks(podlahySeo.sections),
+    faqs: faqsFromSeo(podlahySeo.faqs),
+    closing: [
+      { t: "p", text: podlahySeo.cta.price },
+      { t: "p", text: podlahySeo.cta.text },
+      ...linksToBlocks(podlahySeo.links),
+    ],
+  },
+  {
+    path: "/strechy",
+    title: strechySeo.title,
+    description: strechySeo.description,
+    h1: strechySeo.h1,
+    lead: sectionsToBlocks(strechySeo.sections),
+    faqs: faqsFromSeo(strechySeo.faqs),
+    closing: [
+      { t: "p", text: strechySeo.cta.price },
+      { t: "p", text: strechySeo.cta.text },
+      ...linksToBlocks(strechySeo.links),
+    ],
+  },
 ];

@@ -1,5 +1,6 @@
 import { InquiryForm } from "../components/InquiryForm";
 import { ResponsiveImage } from "../components/ResponsiveImage";
+import { RichText } from "../components/RichText";
 import { StickyInquiryBar } from "../components/StickyInquiryBar";
 import { articlesForProduct } from "../content/articles";
 import { cabinCards, cabinPriceNote } from "../content/cabins";
@@ -15,6 +16,14 @@ import {
   type ProductLanding,
 } from "../content/landings";
 import { images } from "../image-manifest";
+import {
+  bioklimatickeSeo,
+  chatySeo,
+  linkSentence,
+  terasySeo,
+  type SeoLink,
+  type SeoSection,
+} from "../content/seo10";
 import { pageHref, siteConfig } from "../site.config";
 
 
@@ -133,6 +142,30 @@ function PergolaPlacements() {
       ))}
       <p className="text-sm font-semibold text-[#d8a876] md:col-span-3">Cena na zakázku</p>
     </div>
+  );
+}
+
+function SeoCopy({ sections, links }: { sections?: SeoSection[]; links: SeoLink[] }) {
+  return (
+    <section className="container mx-auto mt-16 max-w-3xl px-6">
+      {sections?.map((section) => (
+        <div key={section.h2} className="mt-10 first:mt-0">
+          <h2 className="mb-5 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">{section.h2}</h2>
+          <div className="space-y-5 text-base font-light leading-relaxed text-[#d6cec3]">
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div className={`${sections ? "mt-10" : ""} space-y-4 text-base font-light leading-relaxed text-[#d6cec3]`}>
+        {links.map((link) => (
+          <p key={link.sentence}>
+            <RichText text={linkSentence(link)} />
+          </p>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -275,6 +308,10 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
             ))}
           </ol>
         </section>
+
+        {landing.path === "/terasy" && <SeoCopy sections={terasySeo.sections} links={terasySeo.links} />}
+        {landing.path === "/chaty" && <SeoCopy links={chatySeo.links} />}
+        {landing.path === "/bioklimaticke-pergoly" && <SeoCopy links={bioklimatickeSeo.links} />}
 
         <section className="container mx-auto mt-16 max-w-3xl px-6">
           <h2 className="mb-6 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">Časté otázky</h2>

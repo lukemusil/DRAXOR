@@ -84,6 +84,8 @@ const Navbar = ({ onHome }: { onHome: boolean }) => {
   const navItems = [
     { name: "Produkty", id: "produkty" },
     { name: "Chaty", id: "chaty", href: pageHref("/chaty") },
+    { name: "Podlahy", id: "podlahy", href: pageHref("/podlahy") },
+    { name: "Střechy", id: "strechy", href: pageHref("/strechy") },
     { name: "Materiály", id: "materialy", href: pageHref("/materialy") },
     { name: "Galerie", id: "galerie", href: pageHref("/galerie") },
     ...(siteConfig.showBlog && articles.length > 0 ? [{ name: "Blog", id: "blog", href: pageHref("/blog") }] : []),
@@ -940,6 +942,16 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
             <li>
               <a href={pageHref("/akusticke-panely")} className="hover:text-[#d8a876] transition-colors">
                 Akustické panely
+              </a>
+            </li>
+            <li>
+              <a href={pageHref("/podlahy")} className="hover:text-[#d8a876] transition-colors">
+                Dřevěné podlahy
+              </a>
+            </li>
+            <li>
+              <a href={pageHref("/strechy")} className="hover:text-[#d8a876] transition-colors">
+                Střechy
               </a>
             </li>
             <li>

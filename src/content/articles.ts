@@ -21,6 +21,8 @@ export type Article = {
   lead: ArticleBlock[];
   faqs: ArticleFaq[];
   closing: ArticleBlock[];
+  image?: "wood";
+  imageAlt?: string;
 };
 
 const materialArticles: Article[] = [
