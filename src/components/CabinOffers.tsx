@@ -4,6 +4,7 @@ import { CatalogCard } from "./CatalogCard";
 import { cabinOffers, cabinPriceNote, cabinsPath, type CabinOffer } from "../content/cabins";
 import { catalogByCategory } from "../content/catalog";
 import { images } from "../image-manifest";
+import { pageHref } from "../site.config";
 import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./InfiniteCarousel";
 
 const homeStavbyCatalog = catalogByCategory("Stavby");
@@ -19,7 +20,7 @@ function CabinCard({
   placement: "home" | "page";
   index: number;
 }) {
-  const detailsHref = `${cabinsPath}#${cabin.anchor}`;
+  const detailsHref = pageHref(`${cabinsPath}#${cabin.anchor}`);
   const imageSizes = placement === "home" ? "(min-width: 768px) 42vw, 86vw" : "(min-width: 768px) 33vw, 100vw";
 
   return (
@@ -136,7 +137,7 @@ function HomeCabinOffers({ note }: { note: ReactNode }) {
       {note}
       <CabinCards placement="home" carouselRef={carouselRef} />
       <p className="mt-8 text-sm font-light text-[#b8aea2]">
-        <a href={cabinsPath} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+        <a href={pageHref(cabinsPath)} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
           Všechny chaty →
         </a>
       </p>

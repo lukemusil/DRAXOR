@@ -1,5 +1,5 @@
 import { images } from "../image-manifest";
-import { siteConfig } from "../site.config";
+import { absolutePageUrl, siteConfig } from "../site.config";
 import type { ImageKey } from "./products";
 
 /**
@@ -88,7 +88,7 @@ function cabinImageUrl(image: ImageKey): string {
 /** Product + Offer pro orientační příklady rozměrů chaty. Bez adresy, bez horní ceny. */
 export function buildCabinProductsJsonLd(): Record<string, unknown>[] {
   return cabinOffers.map((cabin) => {
-    const url = `${siteConfig.siteUrl}${cabinsPath}#${cabin.anchor}`;
+    const url = `${absolutePageUrl(cabinsPath)}#${cabin.anchor}`;
     return {
       "@context": "https://schema.org",
       "@type": "Product",

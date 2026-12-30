@@ -1,6 +1,6 @@
 import { ArrowRight, CheckCircle2, CircleAlert, Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { formspreeEndpoint, routes, siteConfig } from "../site.config";
+import { formspreeEndpoint, pageHref, routes, siteConfig } from "../site.config";
 
 const fieldClass =
   "w-full bg-[#121212] border border-[#221c16] p-4 text-sm text-[#f5f2ed] placeholder-[#8f8274] focus:outline-none focus:border-[#c59b6d] focus:bg-[#181818] transition-colors";
@@ -207,7 +207,7 @@ export function InquiryForm({
               <p className="text-[11px] leading-relaxed text-[#8f8274]">
                 Odesláním berete na vědomí zpracování jména, e-mailu, telefonu, typu stavby a textu zprávy za účelem
                 vyřízení poptávky. Více v{" "}
-                <a href={routes.privacy} className="text-[#d8a876] underline underline-offset-4">
+                <a href={pageHref(routes.privacy)} className="text-[#d8a876] underline underline-offset-4">
                   Zásadách ochrany osobních údajů
                 </a>
                 .

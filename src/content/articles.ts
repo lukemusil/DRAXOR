@@ -857,6 +857,7 @@ function articleText(article: Article): string {
 
 /** Články, které odkazují na danou produktovou stránku. */
 export function articlesForProduct(path: string): Article[] {
-  const needle = `](${path})`;
-  return articles.filter((article) => articleText(article).includes(needle));
+  const slashPath = path.endsWith("/") ? path : `${path}/`;
+  const needles = [`](${path})`, `](${slashPath})`];
+  return articles.filter((article) => needles.some((needle) => articleText(article).includes(needle)));
 }

@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { images } from "../image-manifest";
+import { pageHref } from "../site.config";
 import { ResponsiveImage } from "./ResponsiveImage";
 
 const interiorItems = [
@@ -37,7 +38,7 @@ export function InteriorCard({
 }) {
   return (
     <article className="group flex h-full flex-col border border-[#221c16] bg-[#0c0c0c]">
-      <a href={item.href} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
+      <a href={pageHref(item.href)} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
         <ResponsiveImage
           image={item.image}
           alt={item.imageAlt}
@@ -52,13 +53,13 @@ export function InteriorCard({
       </a>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="mb-2 font-headline text-xl font-bold uppercase tracking-tight text-[#fbf8f5] transition-colors group-hover:text-[#d8a876]">
-          <a href={item.href}>{item.title}</a>
+          <a href={pageHref(item.href)}>{item.title}</a>
         </h3>
         <p className="mb-2 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
         <p className="mb-4 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">{item.description}</p>
         {item.href !== item.ctaHref && (
           <a
-            href={item.href}
+            href={pageHref(item.href)}
             className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-[#d8a876] transition-colors hover:text-[#f5eee6]"
           >
             <span>{item.linkLabel}</span>
@@ -66,7 +67,7 @@ export function InteriorCard({
           </a>
         )}
         <a
-          href={item.ctaHref}
+          href={pageHref(item.ctaHref)}
           className="mt-4 inline-flex items-center justify-center bg-[#c59b6d] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
         >
           {item.ctaLabel}

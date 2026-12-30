@@ -4,7 +4,7 @@ import { materialsSeo } from "../pages/MaterialsPage";
 import { processSeo } from "../pages/ProcessPage";
 import { productByPath, productPages, type ProductPageData } from "./products";
 import type { Article } from "./articles";
-import { normalizePath, seo, siteConfig } from "../site.config";
+import { absolutePageUrl, normalizePath, pageHref, seo } from "../site.config";
 
 export type ResolvedPage =
   | { kind: "home" }
@@ -48,13 +48,13 @@ export function sitemapPaths(): { loc: string; lastmod?: string }[] {
     ...productPages.map((product) => product.path),
   ];
   const entries: { loc: string; lastmod?: string }[] = paths.map((path) => ({
-    loc: path === "/" ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${path}`,
+    loc: absolutePageUrl(path),
   }));
   if (articles.length > 0) {
-    entries.push({ loc: `${siteConfig.siteUrl}/blog` });
+    entries.push({ loc: absolutePageUrl("/blog") });
     for (const article of articles) {
       entries.push({
-        loc: `${siteConfig.siteUrl}/blog/${article.slug}`,
+        loc: absolutePageUrl(`/blog/${article.slug}`),
         lastmod: article.date,
       });
     }
@@ -71,49 +71,49 @@ export function htmlRoutes(): { url: string; file: string; title: string; h1: st
       h1: "Tvoříme vaši vizi ve",
     },
     {
-      url: "/ochrana-osobnich-udaju",
+      url: pageHref("/ochrana-osobnich-udaju"),
       file: "dist/ochrana-osobnich-udaju/index.html",
       title: seo.privacy.title,
       h1: "Zásady ochrany osobních údajů",
     },
     {
-      url: gardenPath,
+      url: pageHref(gardenPath),
       file: "dist/zahrada/index.html",
       title: gardenSeo.title,
       h1: gardenSeo.h1,
     },
     {
-      url: "/galerie",
+      url: pageHref("/galerie"),
       file: "dist/galerie/index.html",
       title: "Galerie realizací | DRAXOR",
       h1: "Galerie realizací",
     },
     {
-      url: "/materialy",
+      url: pageHref("/materialy"),
       file: "dist/materialy/index.html",
       title: materialsSeo.title,
       h1: materialsSeo.h1,
     },
     {
-      url: "/spoluprace",
+      url: pageHref("/spoluprace"),
       file: "dist/spoluprace/index.html",
       title: processSeo.title,
       h1: processSeo.h1,
     },
     ...productPages.map((product) => ({
-      url: product.path,
+      url: pageHref(product.path),
       file: `dist${product.path}/index.html`,
       title: product.title,
       h1: product.h1,
     })),
     {
-      url: "/blog",
+      url: pageHref("/blog"),
       file: "dist/blog/index.html",
       title: "Blog | DRAXOR",
       h1: "Blog",
     },
     ...articles.map((article) => ({
-      url: `/blog/${article.slug}`,
+      url: pageHref(`/blog/${article.slug}`),
       file: `dist/blog/${article.slug}/index.html`,
       title: article.title,
       h1: article.h1,
