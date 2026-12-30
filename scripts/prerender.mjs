@@ -178,6 +178,23 @@ const required = [
   ["úvod", home, "Poptat návrh zahrady"],
   ["úvod", home, "Poptat strop a podlahu"],
   ["úvod", home, "Poptat akustické panely"],
+  ["úvod", home, "Garáž 60 m²"],
+  ["úvod", home, "Poptat garáž"],
+  ["úvod", home, "Střechy"],
+  ["úvod", home, "Markýzy a stínění"],
+  ["úvod", home, "Sendvičové panely PUR a PIR"],
+  ["úvod", home, "Dřevěné fasády a obklady"],
+  ["úvod", home, "Terasová prkna"],
+  ["úvod", home, "Dřevěné ploty a brány"],
+  ["úvod", home, "Oplechování"],
+  ["úvod", home, "Ocelová zábradlí"],
+  ["úvod", home, "Brány a vrata"],
+  ["úvod", home, "Kovové konstrukce na pergoly"],
+  ["úvod", home, "Dřevěné stropy"],
+  ["úvod", home, "Dřevěné podlahy"],
+  ["úvod", home, "Poptat střechy"],
+  ["úvod", home, "Poptat dřevěné stropy"],
+  ["úvod", home, "Poptat dřevěné podlahy"],
   ["úvod", home, "two-by-four"],
   ["úvod", home, "Thermowood"],
   ["úvod", home, "Zavolat"],
@@ -422,6 +439,25 @@ if (
 }
 if (!home.includes("Dřevěný strop a podlaha") || !home.includes("Akustické panely") || !home.includes('href="/akusticke-panely"')) {
   console.error("Úvodní kategorie Interiér nemá strop, podlahu a akustické panely.");
+  process.exit(1);
+}
+if (
+  !home.includes("Garáž 60 m²") ||
+  !home.includes("Střechy") ||
+  !home.includes("Markýzy a stínění") ||
+  !home.includes("Sendvičové panely PUR a PIR") ||
+  !home.includes("Dřevěné fasády a obklady") ||
+  !home.includes("Terasová prkna") ||
+  !home.includes("Dřevěné ploty a brány") ||
+  !home.includes("Oplechování") ||
+  !home.includes("Ocelová zábradlí") ||
+  !home.includes("Brány a vrata") ||
+  !home.includes("Kovové konstrukce na pergoly") ||
+  !home.includes("Dřevěné stropy") ||
+  !home.includes("Dřevěné podlahy") ||
+  !home.includes("data-catalog-card")
+) {
+  console.error("Úvodní katalog nemá 13 nových produktů bez fotek.");
   process.exit(1);
 }
 if (!home.includes("Celý Exteriér (altány, zahradní architektura a práce)")) {

@@ -20,10 +20,12 @@ import {
 } from "lucide-react";
 import React, { useRef, useState, useEffect } from "react";
 import { CabinOffers } from "./components/CabinOffers";
+import { CatalogCard } from "./components/CatalogCard";
 import { ConfigValue } from "./components/ConfigValue";
 import { ResponsiveImage } from "./components/ResponsiveImage";
 import { images } from "./image-manifest";
 import { articles } from "./content/articles";
+import { catalogByCategory } from "./content/catalog";
 import { gardenItems } from "./content/garden";
 import { isConversionPath } from "./content/landings";
 import { resolvePage } from "./content/routes";
@@ -269,6 +271,10 @@ const FeaturedProducts = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const gardenCarouselRef = useRef<InfiniteCarouselHandle>(null);
   const interiorCarouselRef = useRef<InfiniteCarouselHandle>(null);
+  const stavbyCatalogRef = useRef<InfiniteCarouselHandle>(null);
+  const stavbyCatalog = catalogByCategory("Stavby");
+  const exteriorCatalog = catalogByCategory("Exteriér");
+  const interiorCatalog = catalogByCategory("Interiér");
   const categories = [
     { id: "all", label: "Vše" },
     { id: "Stavby", label: "Stavby" },
@@ -304,7 +310,36 @@ const FeaturedProducts = () => {
           </div>
         </div>
 
-        {(selectedCategory === "all" || selectedCategory === "Stavby") && <CabinOffers placement="home" />}
+        {(selectedCategory === "all" || selectedCategory === "Stavby") && (
+          <>
+            <CabinOffers placement="home" />
+            {stavbyCatalog.length > 0 && (
+              <div className="mt-4">
+                {stavbyCatalog.length === 1 ? (
+                  <div className="catalog-single-card">
+                    <CatalogCard item={stavbyCatalog[0]} eager />
+                  </div>
+                ) : (
+                  <>
+                    <div className="mb-8 flex justify-end">
+                      <CarouselNav
+                        onPrev={() => stavbyCatalogRef.current?.prev()}
+                        onNext={() => stavbyCatalogRef.current?.next()}
+                      />
+                    </div>
+                    <InfiniteCarousel ref={stavbyCatalogRef} label="Další stavby" gapClassName="gap-6" gap="1.5rem">
+                      {stavbyCatalog.map((item) => (
+                        <div key={item.id} className="h-full">
+                          <CatalogCard item={item} eager />
+                        </div>
+                      ))}
+                    </InfiniteCarousel>
+                  </>
+                )}
+              </div>
+            )}
+          </>
+        )}
 
         {(selectedCategory === "all" || selectedCategory === "Exteriér") && (
           <div className={selectedCategory === "all" ? "mt-16 border-t border-[#1f1914] pt-12" : ""} id="zahrada">
@@ -312,10 +347,10 @@ const FeaturedProducts = () => {
               <div>
                 <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Exteriér</span>
                 <h3 className="mb-4 font-headline text-3xl font-bold uppercase tracking-tighter text-[#fbf8f5] md:text-4xl">
-                  Terasy a pergoly
+                  Terasy, pergoly a další prvky
                 </h3>
                 <p className="max-w-3xl text-base font-light leading-relaxed text-[#b8aea2] md:text-lg">
-                  Terasy kolem bazénu a bioklimatické pergoly na míru. Cena je podle zakázky.
+                  Terasy kolem bazénu, bioklimatické pergoly a další prvky k domu, chatě i zahradě. Cena je podle zakázky.
                 </p>
               </div>
               <CarouselNav
@@ -327,6 +362,11 @@ const FeaturedProducts = () => {
               {gardenItems.map((item) => (
                 <div key={item.id} className="h-full">
                   <GardenCard item={item} imageSizes="(min-width: 768px) 42vw, 86vw" eager />
+                </div>
+              ))}
+              {exteriorCatalog.map((item) => (
+                <div key={item.id} className="h-full">
+                  <CatalogCard item={item} eager />
                 </div>
               ))}
             </InfiniteCarousel>
@@ -359,6 +399,11 @@ const FeaturedProducts = () => {
               {interiorItems.map((item) => (
                 <div key={item.id} className="h-full">
                   <InteriorCard item={item} eager />
+                </div>
+              ))}
+              {interiorCatalog.map((item) => (
+                <div key={item.id} className="h-full">
+                  <CatalogCard item={item} eager />
                 </div>
               ))}
             </InfiniteCarousel>
