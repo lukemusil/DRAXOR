@@ -37,6 +37,7 @@ import { PergolyPage } from "./pages/PergolyPage";
 import { SrubRedirect } from "./pages/SrubRedirect";
 import { MaterialsPage } from "./pages/MaterialsPage";
 import { ProcessPage } from "./pages/ProcessPage";
+import { RecenzePage } from "./pages/RecenzePage";
 import { InstagramGrid } from "./components/InstagramGrid";
 import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./components/InfiniteCarousel";
 import {
@@ -1097,6 +1098,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
           </>
         )}
         {page.kind === "privacy" && <PrivacyPolicy />}
+        {page.kind === "recenze" && <RecenzePage />}
         {page.kind === "garden" && <GardenPage />}
         {page.kind === "galerie" && <GalerieRedirect />}
         {page.kind === "materials" && <MaterialsPage />}
@@ -1109,7 +1111,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
         {page.kind === "notFound" && <NotFound />}
       </main>
       <Footer onHome={onHome} />
-      {!isConversionPath(path) && <MobileCallButton />}
+      {!isConversionPath(path) && page.kind !== "recenze" && <MobileCallButton />}
     </div>
   );
 }

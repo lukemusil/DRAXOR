@@ -7,6 +7,7 @@ import { buildCabinProductsJsonLd, cabinsPath } from "./content/cabins";
 import { gardenSeo } from "./content/garden";
 import { materialsSeo } from "./pages/MaterialsPage";
 import { processSeo } from "./pages/ProcessPage";
+import { recenzeSeo } from "./pages/RecenzePage";
 import { htmlRoutes, resolvePage, sitemapPaths } from "./content/routes";
 import {
   absolutePageUrl,
@@ -86,6 +87,8 @@ export function documentMeta(url: string) {
   const meta =
     page.kind === "privacy"
       ? seo.privacy
+      : page.kind === "recenze"
+        ? { title: recenzeSeo.title, description: recenzeSeo.description }
       : page.kind === "home"
         ? seo.home
         : page.kind === "garden"
@@ -149,6 +152,7 @@ export function documentMeta(url: string) {
     robots:
       page.kind === "notFound" ||
       page.kind === "galerie" ||
+      page.kind === "recenze" ||
       page.kind === "srubRedirect" ||
       (page.kind === "blog" && articles.length === 0)
         ? "noindex, follow"

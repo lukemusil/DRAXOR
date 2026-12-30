@@ -2,6 +2,7 @@ import { articles } from "./articles";
 import { gardenPath, gardenSeo } from "./garden";
 import { materialsSeo } from "../pages/MaterialsPage";
 import { processSeo } from "../pages/ProcessPage";
+import { recenzeSeo } from "../pages/RecenzePage";
 import { productByPath, productPages, type ProductPageData } from "./products";
 import type { Article } from "./articles";
 import { absolutePageUrl, normalizePath, pageHref, seo } from "../site.config";
@@ -9,6 +10,7 @@ import { absolutePageUrl, normalizePath, pageHref, seo } from "../site.config";
 export type ResolvedPage =
   | { kind: "home" }
   | { kind: "privacy" }
+  | { kind: "recenze" }
   | { kind: "garden" }
   | { kind: "galerie" }
   | { kind: "materials" }
@@ -24,6 +26,7 @@ export function resolvePage(pathname: string): ResolvedPage {
   const path = normalizePath(pathname);
   if (path === "/" || path === "") return { kind: "home" };
   if (path === "/ochrana-osobnich-udaju") return { kind: "privacy" };
+  if (path === "/recenze") return { kind: "recenze" };
   if (path === gardenPath) return { kind: "garden" };
   if (path === "/galerie") return { kind: "galerie" };
   if (path === "/materialy") return { kind: "materials" };
@@ -80,6 +83,12 @@ export function htmlRoutes(): { url: string; file: string; title: string; h1: st
       file: "dist/ochrana-osobnich-udaju/index.html",
       title: seo.privacy.title,
       h1: "Zásady ochrany osobních údajů",
+    },
+    {
+      url: pageHref("/recenze"),
+      file: "dist/recenze/index.html",
+      title: recenzeSeo.title,
+      h1: recenzeSeo.h1,
     },
     {
       url: pageHref(gardenPath),
