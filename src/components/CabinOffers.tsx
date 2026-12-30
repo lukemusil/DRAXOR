@@ -1,8 +1,12 @@
 import { useRef, type ReactNode, type RefObject } from "react";
 import { ResponsiveImage } from "./ResponsiveImage";
+import { CatalogCard } from "./CatalogCard";
 import { cabinOffers, cabinPriceNote, cabinsPath, type CabinOffer } from "../content/cabins";
+import { catalogByCategory } from "../content/catalog";
 import { images } from "../image-manifest";
 import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./InfiniteCarousel";
+
+const homeStavbyCatalog = catalogByCategory("Stavby");
 
 const inquiryHref = "/?typ=Dřevěná chata s obkladem#poptavka";
 
@@ -81,6 +85,11 @@ function HomeCabinCarousel({ carouselRef }: { carouselRef: RefObject<InfiniteCar
       {cabinOffers.map((cabin, index) => (
         <div key={cabin.anchor} className="h-full">
           <CabinCard cabin={cabin} placement="home" index={index} />
+        </div>
+      ))}
+      {homeStavbyCatalog.map((item) => (
+        <div key={item.id} className="h-full">
+          <CatalogCard item={item} eager layout="stavby" />
         </div>
       ))}
     </InfiniteCarousel>
