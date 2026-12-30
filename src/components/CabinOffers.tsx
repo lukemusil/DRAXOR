@@ -37,8 +37,7 @@ function CabinCard({
             image={images[cabin.image]}
             alt={cabin.imageAlt}
             sizes={imageSizes}
-            priority={index === 0}
-            decoding={index === 0 ? "sync" : "async"}
+            decoding="async"
             className="aspect-[4/3] w-full object-cover"
           />
           <IllustrationBadge className="absolute bottom-5 left-5" />
@@ -49,7 +48,6 @@ function CabinCard({
             image={images[cabin.image]}
             alt={cabin.imageAlt}
             sizes={imageSizes}
-            priority={index === 0}
             className="aspect-[4/3] w-full object-cover"
           />
           <IllustrationBadge className="absolute bottom-5 left-5" />

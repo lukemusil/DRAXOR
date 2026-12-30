@@ -4,7 +4,7 @@ import { images } from "../image-manifest";
 const materials = [
   {
     title: "Severské dřevo a krovy",
-    desc: "Borovice, modřín a severský smrk z certifikovaných udržitelných zdrojů. Hodí se pro sruby, roubenky i nosné tesařské konstrukce.",
+    desc: "Borovice, modřín a severský smrk z certifikovaných udržitelných zdrojů. Hodí se pro dřevěné chaty, dřevostavby i nosné tesařské konstrukce.",
     img: images.wood,
   },
   {
@@ -20,10 +20,10 @@ const materials = [
 ];
 
 export const materialsSeo = {
-  title: "Materiály pro dřevostavby | DRAXOR",
+  title: "Dřevo a materiály pro dřevostavby | DRAXOR",
   description:
-    "Materiály DRAXOR z Brna: severské dřevo, hliník, kovové střechy a kartáčované povrchy pro chaty, terasy a pergoly.",
-  h1: "Prémiové materiály",
+    "Materiály, které DRAXOR používá pro dřevěné chaty, terasy a pergoly: dřevo, hliník, kovové střechy a povrchové úpravy dřeva.",
+  h1: "Materiály pro dřevostavby, terasy a pergoly",
 } as const;
 
 export function MaterialsPage() {

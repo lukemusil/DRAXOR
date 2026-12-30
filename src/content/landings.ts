@@ -36,7 +36,7 @@ export const processSteps = ["Konzultace", "Návrh", "Výroba", "Montáž"] as c
 export const chatyLanding: ProductLanding = {
   path: "/chaty",
   eyebrow: "Dřevěné chaty",
-  h1: "Dřevěná chata na míru od 625 000 Kč",
+  h1: "Dřevěné chaty s obkladem na zakázku – Brno a okolí",
   subtitle: "25 m² od 625 000 Kč bez základů. Rozměr i dispozici upravíme. Brno a jižní Morava.",
   primaryCta: "Poptat moji chatu",
   inquiryType: "Dřevěná chata s obkladem",
@@ -105,7 +105,7 @@ export const chatyLanding: ProductLanding = {
 export const terasyLanding: ProductLanding = {
   path: "/terasy",
   eyebrow: "Terasy",
-  h1: "Terasa k domu i bazénu na míru",
+  h1: "Dřevěné a WPC terasy na míru – Brno a jižní Morava",
   subtitle: "Terasová prkna pro terasu u domu, chaty i kolem bazénu. Výběr a skladba podle místa, napojení na dům a zahradu.",
   primaryCta: "Poptat terasová prkna",
   inquiryType: "Terasová prkna",
@@ -161,7 +161,7 @@ export const terasyLanding: ProductLanding = {
 export const pergolyLanding: ProductLanding = {
   path: "/bioklimaticke-pergoly",
   eyebrow: "Pergoly",
-  h1: "Bioklimatická pergola na míru",
+  h1: "Bioklimatické pergoly na míru – Brno a jižní Morava",
   subtitle: "Pergola na míru k domu, chatě nebo terase. Kryté posezení, které propojí dům se zahradou, navržené podle místa a způsobu užívání.",
   primaryCta: "Poptat pergolu",
   inquiryType: "Pergoly",
@@ -222,7 +222,7 @@ export const productLandings: Record<ProductLanding["path"], ProductLanding> = {
 export const gardenLanding = {
   path: "/zahrada" as const,
   eyebrow: "Exteriér",
-  h1: "Exteriér na míru",
+  h1: "Terasa, pergola a zahrada od jedné firmy",
   subtitle: "Střechy, pergoly, altány, terasová prkna, ploty a další prvky k domu, chatě i zahradě. Brno a okolí.",
   primaryCta: "Popsat svůj záměr",
   inquiryType: "Zahrada",

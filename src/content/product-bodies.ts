@@ -18,13 +18,13 @@ export type ProductCopy = {
 export const productCopy: ProductCopy[] = [
   {
     "path": "/chaty",
-    "title": "Dřevěné chaty s obkladem | Brno a okolí | DRAXOR",
-    "description": "Stavíme jakoukoliv dřevěnou chatu na zakázku v Brně a okolí. Orientační příklady rozměrů: 25 m², 40 m² a 60 m², se základním i celoročním provedením.",
-    "h1": "Dřevěná chata na míru od 625 000 Kč",
+    "title": "Dřevěné chaty s obkladem Brno | DRAXOR",
+    "description": "Postavíme vám dřevěnou chatu s obkladem na míru v Brně a Jihomoravském kraji. Rozměr, dispozici i fasádu navrhneme podle vašeho pozemku.",
+    "h1": "Dřevěné chaty s obkladem na zakázku – Brno a okolí",
     "lead": [
       {
         "t": "p",
-        "text": "V Brně a okolí a v Jihomoravském kraji stavíme jakoukoliv dřevěnou chatu na zakázku. Rozměr, půdorys, dispozici i obklad navrhneme přesně podle pozemku a vašeho přání. Konstrukce je rámová, v systému two-by-four, ze smrkových hranolů KVH a BSH. Fasádu tvoří dřevěný obklad, například thermowoodové palubky nebo modřín. Není to srub z kulatiny: stěna má skelet, izolaci a fasádu z palubek."
+        "text": "V Brně a okolí a v Jihomoravském kraji stavíme jakoukoliv dřevěnou chatu na zakázku. Rozměr, půdorys, dispozici i obklad navrhneme přesně podle pozemku a vašeho přání. Konstrukce je rámová, v systému two-by-four, ze smrkových hranolů KVH a BSH. Fasádu tvoří dřevěný obklad, například thermowoodové palubky nebo modřín. Stěna má skelet, izolaci a fasádu z palubek."
       },
       {
         "t": "h2",
@@ -52,7 +52,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Částky u karet platí pro základní provedení. Základová deska ani jiné základy v nich nejsou. Jak chatu založíme, záleží na terénu a podloží: patky, zemní vruty, nebo deska. Vhodné řešení doporučíme po seznámení s pozemkem a domluvíme, jak základy zajistíme."
+        "text": "Částky u karet platí pro základní provedení. Základová deska ani jiné základy v nich nejsou. Jak chatu založíme, záleží na terénu a podloží: patky, zemní vruty, nebo deska. Vhodné řešení doporučíme po seznámení s pozemkem a domluvíme, jak základy zajistíme. Jak stavíme [chaty a terasy na zemních vrutech](/blog/zemni-vruty-terasa-a-chata/)."
       },
       {
         "t": "h2",
@@ -107,8 +107,8 @@ export const productCopy: ProductCopy[] = [
   },
   {
     "path": "/a-frame-chata",
-    "title": "A-frame chata na klíč 50 m² | Brno a jižní Morava | DRAXOR",
-    "description": "Designová A-frame chata Alpin (~50 m²) na klíč z Brna. Štítové prosklení, obytné podkroví a masivní trámy. Stavíme po celé jižní Moravě.",
+    "title": "A-frame chata na klíč Brno | DRAXOR",
+    "description": "A-frame chata Alpin o ploše kolem 50 m² na klíč. Stavíme v Brně a na jižní Moravě. Prohlédněte si provedení a pošlete nám nezávaznou poptávku.",
     "h1": "A-frame chata na klíč Alpin – Brno a jižní Morava",
     "lead": [
       {
@@ -216,123 +216,9 @@ export const productCopy: ProductCopy[] = [
     ]
   },
   {
-    "path": "/srub",
-    "title": "Srub na klíč Harmonie 50 m² | Brno a jižní Morava | DRAXOR",
-    "description": "Moderní srub Harmonie (~50 m²) na klíč ze severské kulatiny. Panoramatické prosklení, krb a krytá terasa. Stavíme v Brně a na jižní Moravě.",
-    "h1": "Moderní srub na klíč Harmonie – Brno a jižní Morava",
-    "lead": [
-      {
-        "t": "p",
-        "text": "Srub je stavba, která voní dřevem, ještě než otevřete dveře. S modelem Harmonie spojujeme poctivou tradici srubů s moderní architekturou: masivní kulatinu, velká okna do krajiny a čisté, nadčasové tvary. Srub na klíč stavíme v Brně a po celém Jihomoravském kraji."
-      },
-      {
-        "t": "h2",
-        "text": "Srub Harmonie v kostce"
-      },
-      {
-        "t": "p",
-        "text": "Harmonie je kompaktní luxusní srub o výměře kolem 50 m². Na malé ploše nabízí všechno, co od srubu čekáte, a k tomu kus moderního komfortu:"
-      },
-      {
-        "t": "ul",
-        "items": [
-          "**Severská kulatina**: poctivé masivní dřevo, které dává srubu typický vzhled i příjemné vnitřní klima.",
-          "**Panoramatické prosklení**, které propojí interiér s krajinou kolem.",
-          "**Krb** jako srdce obytného prostoru pro chladné večery.",
-          "**Krytá vyhlídková terasa**, na které se dá sedět i za deště."
-        ]
-      },
-      {
-        "t": "p",
-        "text": "Srub Harmonie je skvělý jako rekreační chata, víkendové útočiště i stylové ubytování pro hosty. Dispozici i vybavení navrhneme individuálně podle vašich představ."
-      },
-      {
-        "t": "h2",
-        "text": "Moderní srub, ne kulisa z pohádky"
-      },
-      {
-        "t": "p",
-        "text": "Srub nemusí vypadat jako z westernu. Harmonie ukazuje, že masivní dřevo může působit elegantně a současně. Klademe důraz na proporce, na to, jak srub sedí na pozemku, a na detaily, které poznáte až při bližším pohledu: přesné spoje, čisté napojení oken a pečlivě opracované povrchy."
-      },
-      {
-        "t": "p",
-        "text": "Ke každému srubu připravíme individuální 3D návrh podle vašich představ a pozemku. Moderní technologie CNC kombinujeme s tradičními tesařskými postupy, takže kulatina do sebe zapadá přesně."
-      },
-      {
-        "t": "p",
-        "text": "Srub Harmonie si také můžete upravit: změnit dispozici, velikost terasy nebo umístění oken tak, aby výhled mířil přesně tam, kam chcete. Každou úpravu nejdřív uvidíte ve vizualizaci."
-      },
-      {
-        "t": "h2",
-        "text": "Dřevo, které vybíráme pečlivě"
-      },
-      {
-        "t": "p",
-        "text": "Pracujeme s kvalitním severským dřevem. Každý kus suroviny vybíráme podle trvanlivosti, konstrukční pevnosti a vzhledu. Povrchy ošetřujeme přírodními oleji, aby vynikla kresba dřeva. Dřevinu, průměr kulatiny i krytinu volíme podle projektu a vašich představ."
-      },
-      {
-        "t": "h2",
-        "text": "Jak stavba srubu probíhá"
-      },
-      {
-        "t": "ol",
-        "items": [
-          "**Konzultace:** probereme, jak chcete srub využívat a jaký máte pozemek.",
-          "**3D návrh:** srub Harmonie upravíme na míru a ukážeme vám ho ve vizualizaci.",
-          "**Příprava:** díky prefabrikaci připravíme konstrukci předem. Jak vám pomůžeme s projektovou dokumentací a úřady, domluvíme individuálně.",
-          "**Stavba a předání:** sehraný tým postaví srub a předá vám ho. Rozsah dodávky „na klíč“ domluvíme podle vašeho projektu."
-        ]
-      },
-      {
-        "t": "h2",
-        "text": "Kde stavíme sruby"
-      },
-      {
-        "t": "p",
-        "text": "Sídlíme v Brně a sruby stavíme hlavně v Brně a v celém Jihomoravském kraji: v okolí Brna, na Blanensku, Vyškovsku, Znojemsku, Břeclavsku i Hodonínsku. Jinde stavíme po domluvě, stačí se nám ozvat."
-      }
-    ],
-    "faqs": [
-      {
-        "q": "Potřebuji na srub stavební povolení?",
-        "a": "To záleží na velikosti srubu, na jeho účelu (rekreace, nebo bydlení) a na pravidlech pro váš pozemek, jako je územní plán nebo ochranná pásma. Některé stavby lze projednat jednodušším postupem, jiné vyžadují povolení. Doporučujeme začít konzultací. Projdeme s vámi, co bude potřeba, a ověříme to s projektantem nebo stavebním úřadem."
-      },
-      {
-        "q": "Sesedá srub z kulatiny?",
-        "a": "Masivní dřevo po stavbě ještě dosychá, a proto srub v prvních letech mírně sesedá. Konstrukce s tím musí počítat od začátku, hlavně u oken, dveří a sloupů. Konkrétní řešení navrhujeme u každého srubu podle projektu a rádi vám ho vysvětlíme při konzultaci."
-      },
-      {
-        "q": "Na jakých základech srub stojí?",
-        "a": "Srub potřebuje pevný a rovný základ, obvykle základovou desku nebo pasy. Vhodné řešení doporučíme podle terénu a podloží. Jak základy zajistíme, domluvíme podle projektu."
-      },
-      {
-        "q": "Dá se ve srubu bydlet celoročně?",
-        "a": "Záleží na projektu. Podle toho, jak chcete srub využívat, navrhneme vytápění i další vybavení. Krb je skvělý základ a zbytek domluvíme podle vašich představ."
-      },
-      {
-        "q": "Jak se o srub starat?",
-        "a": "Venkovní dřevo je dobré jednou ročně prohlédnout a podle potřeby obnovit ochranný nátěr, nejvíc na straně vystavené slunci a dešti. Při předání vám ukážeme, jak o povrch pečovat."
-      },
-      {
-        "q": "Jak dlouho stavba trvá?",
-        "a": "Doba stavby se odvíjí od projektu a rozsahu dodávky. Konkrétní harmonogram s vámi probereme při konzultaci."
-      }
-    ],
-    "closing": [
-      {
-        "t": "h2",
-        "text": "Napište nám, připravíme vám vizualizaci"
-      },
-      {
-        "t": "p",
-        "text": "Máte pozemek, kde by srub vypadal skvěle? Napište nám pár slov o svých představách a připravíme vám vizualizaci srubu Harmonie na míru. Zavolejte na **+420 732 527 871** nebo vyplňte poptávkový formulář."
-      }
-    ]
-  },
-  {
     "path": "/drevostavby",
-    "title": "Moderní dřevostavby na míru | Brno a jižní Morava | DRAXOR",
-    "description": "Moderní dřevostavby na míru z Brna. Panelová technologie, dřevovláknitá izolace, pečlivě přelepené membrány a montáž jeřábem. Jižní Morava.",
+    "title": "Dřevostavby na míru Brno | DRAXOR",
+    "description": "Moderní dřevostavby na míru z Brna pro Brno a Jihomoravský kraj. Podívejte se na konstrukci, materiály a průběh zakázky a pošlete nezávaznou poptávku.",
     "h1": "Moderní dřevostavby na míru – Brno a jižní Morava",
     "lead": [
       {
@@ -453,9 +339,9 @@ export const productCopy: ProductCopy[] = [
   },
   {
     "path": "/bioklimaticke-pergoly",
-    "title": "Bioklimatické pergoly na míru | Brno a jižní Morava | DRAXOR",
-    "description": "Hliníkové bioklimatické pergoly s natáčecími lamelami a stíněním na míru. Odolné, nenáročné na údržbu. Montáž v Brně a na jižní Moravě.",
-    "h1": "Bioklimatická pergola na míru",
+    "title": "Bioklimatické pergoly Brno | DRAXOR",
+    "description": "Hliníkové bioklimatické pergoly s natáčecími lamelami na míru. Montáž v Brně a na jižní Moravě. Poptávejte pergolu k domu, chatě nebo terase.",
+    "h1": "Bioklimatické pergoly na míru – Brno a jižní Morava",
     "lead": [
       {
         "t": "p",
@@ -551,9 +437,9 @@ export const productCopy: ProductCopy[] = [
   },
   {
     "path": "/altany",
-    "title": "Dřevěné altány na míru | Brno a jižní Morava | DRAXOR",
-    "description": "Dřevěné altány na míru z Brna. Poctivá tesařská práce, severské dřevo a design, který ladí se zahradou. Stavíme na jižní Moravě.",
-    "h1": "Dřevěné altány na míru – Brno a jižní Morava",
+    "title": "Dřevěné altány na zakázku Brno a JMK | DRAXOR",
+    "description": "Dřevěné altány na zakázku pro zahrady v Brně a celém Jihomoravském kraji. Velikost, tvar a zastřešení navrhneme podle vašeho prostoru.",
+    "h1": "Dřevěné altány na zakázku – Brno a Jihomoravský kraj",
     "lead": [
       {
         "t": "p",
@@ -656,9 +542,9 @@ export const productCopy: ProductCopy[] = [
   },
   {
     "path": "/terasy",
-    "title": "Dřevěné terasy na míru | Brno a jižní Morava | DRAXOR",
-    "description": "Dřevěné i WPC terasy kolem bazénu na míru z Brna. Pečlivá spodní konstrukce, kvalitní dřevo a čisté detaily. K domu, chatě i pergole. Stavíme na jižní Moravě.",
-    "h1": "Terasa k domu i bazénu na míru",
+    "title": "Terasy Brno – dřevěné a WPC terasy | DRAXOR",
+    "description": "Dřevěné a WPC terasy na míru k domu, chatě i bazénu. Stavíme v Brně a Jihomoravském kraji, také na zemních vrutech. Pošlete nezávaznou poptávku.",
+    "h1": "Dřevěné a WPC terasy na míru – Brno a jižní Morava",
     "lead": [
       {
         "t": "p",
@@ -734,7 +620,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Dřevěná terasa se skvěle doplňuje s bioklimatickou pergolou nebo dřevěným altánem. A k našim A-frame chatám i srubům terasa patří samozřejmě. Protože stavíme všechno z jedné ruky, celé venkovní zázemí může být navržené jako jeden celek."
+        "text": "Dřevěná terasa se skvěle doplňuje s bioklimatickou pergolou nebo dřevěným altánem. A k našim A-frame chatám terasa patří samozřejmě. Protože stavíme všechno z jedné ruky, celé venkovní zázemí může být navržené jako jeden celek. Terasy stavíme také na [zemních vrutech](/blog/zemni-vruty-terasa-a-chata/)."
       },
       {
         "t": "h2",
@@ -789,8 +675,8 @@ export const productCopy: ProductCopy[] = [
   },
   {
     "path": "/akusticke-panely",
-    "title": "Dřevěné akustické panely na míru | Brno | DRAXOR",
-    "description": "Dřevěné akustické lamelové panely na míru z Brna. Zklidní dozvuk a dodají interiéru teplo dřeva. Obývák, kancelář, studio i restaurace.",
+    "title": "Dřevěné akustické panely Brno | DRAXOR",
+    "description": "Dřevěné akustické lamelové panely na míru do obývacích pokojů, kanceláří, restaurací a kaváren v Brně a na jižní Moravě.",
     "h1": "Dřevěné akustické panely na míru – Brno a jižní Morava",
     "lead": [
       {
@@ -899,9 +785,9 @@ export const productCopy: ProductCopy[] = [
   },
   {
     "path": "/zahradni-prace",
-    "title": "Zahradní práce a dřevěné prvky na míru | Brno | DRAXOR",
-    "description": "Kompletace zahradních prací z Brna: dřevěné prvky do zahrady na míru, ploty, vyvýšené záhony, schody, zábradlí, přístřešky a úpravy okolí chaty či terasy. Cena na zakázku.",
-    "h1": "Zahradní práce – kompletace zahradních prací v Brně a okolí",
+    "title": "Zahradní práce a dřevěné prvky Brno | DRAXOR",
+    "description": "Dřevěné ploty, vyvýšené záhony, schody, zábradlí a přístřešky na míru. Zahradní práce v Brně a Jihomoravském kraji od DRAXOR.",
+    "h1": "Zahradní práce a dřevěné prvky – Brno a okolí",
     "lead": [
       {
         "t": "p",

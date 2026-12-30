@@ -129,7 +129,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Dřevo, výška okapu, sklon střechy a rytmus sloupů mají vycházet z hlavní stavby. U dřevostavby s falcovanou střechou často sedí podobný výraz i na carportu. U srubu nebo chaty může být konstrukce výrazněji tesařská. Sloupy nesmí překážet ve vjezdu a v otevírání dveří; to zní samozřejmě, na papíře se to ale snadno podcení."
+        "text": "Dřevo, výška okapu, sklon střechy a rytmus sloupů mají vycházet z hlavní stavby. U dřevostavby s falcovanou střechou často sedí podobný výraz i na carportu. U chaty nebo chaty může být konstrukce výrazněji tesařská. Sloupy nesmí překážet ve vjezdu a v otevírání dveří; to zní samozřejmě, na papíře se to ale snadno podcení."
       },
       {
         "t": "p",
@@ -324,9 +324,9 @@ export const laterArticles: Article[] = [
   {
     "slug": "jak-vybrat-pozemek-pro-chatu",
     "title": "Jak vybrat pozemek pro chatu | DRAXOR",
-    "description": "Na co se dívat při výběru pozemku pro chatu, srub nebo dřevostavbu: přístup, sítě, terén a pravidla místa. Rady od DRAXOR.",
+    "description": "Na co se dívat při výběru pozemku pro chatu nebo dřevostavbu: přístup, sítě, terén a pravidla místa. Rady od DRAXOR.",
     "h1": "Jak vybrat pozemek pro chatu, aby na něm stavba dávala smysl",
-    "perex": "Krásný výhled nestačí, pokud na pozemek nejde rozumně dojet, přivést vodu a elektřinu, nebo pokud se na něj chata úředně ani prakticky nevejde. Výběr místa rozhodne o návrhu víc než samotný tvar střechy. Shrnuli jsme, na co se dívat, když hledáte pozemek pro chatu, [srub](/srub) nebo menší dřevostavbu na jižní Moravě.",
+    "perex": "Krásný výhled nestačí, pokud na pozemek nejde rozumně dojet, přivést vodu a elektřinu, nebo pokud se na něj chata úředně ani prakticky nevejde. Výběr místa rozhodne o návrhu víc než samotný tvar střechy. Shrnuli jsme, na co se dívat, když hledáte pozemek pro [stavbu dřevěné chaty](/chaty/) nebo menší dřevostavbu na jižní Moravě.",
     "date": "2023-11-22",
     "lead": [
       {
@@ -392,7 +392,7 @@ export const laterArticles: Article[] = [
         "a": "Je to důležitý předpoklad, ale ne jediná podmínka. Záleží i na sítích, odstupech, přístupnosti a dalších omezeních konkrétního místa. Přesné možnosti vám potvrdí úřad a projektant podle daného pozemku."
       },
       {
-        "q": "Hodí se svažitý pozemek spíš pro A-frame, nebo pro srub?",
+        "q": "Hodí se svažitý pozemek spíš pro A-frame, nebo pro dřevěnou chatu?",
         "a": "Oboje na svahu stát může, ale terén ovlivní základy, přístup i tvar. Typ stavby vybíráme k místu, ne naopak. Po prohlídce pozemku je to mnohem jasnější než z mapy."
       },
       {
@@ -429,7 +429,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Tvar střechy rozhodne o charakteru stejně jako metry. [A-frame](/a-frame-chata) dává pocit výšky v hřebeni a zároveň šikmé stěny, se kterými se musí počítat u nábytku. Klasická chata má praktičtější stěny a jiný výraz v zahradě. Srub zase těží z hmoty dřeva a z jiného rytmu stavby. Volbu mezi těmito cestami jsme popsali už [dříve](/blog/a-frame-versus-klasicka-chata) a také v článku [srub, nebo moderní dřevostavba](/blog/srub-nebo-moderna-drevostavba)."
+        "text": "Tvar střechy rozhodne o charakteru stejně jako metry. [A-frame](/a-frame-chata) dává pocit výšky v hřebeni a zároveň šikmé stěny, se kterými se musí počítat u nábytku. Klasická chata má praktičtější stěny a jiný výraz v zahradě. Dřevěná chata zase těží z hmoty dřeva a z jiného rytmu stavby. Volbu mezi těmito cestami jsme popsali už [dříve](/blog/a-frame-versus-klasicka-chata) a také v článku [dřevěná chata, nebo moderní dřevostavba](/blog/srub-nebo-moderna-drevostavba)."
       },
       {
         "t": "p",
@@ -486,15 +486,19 @@ export const laterArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotku pozemku a napište, na kolik lidí a na jaký provoz má stavba stačit. Navrhneme řešení, které sedí k místu. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Aktuální nabídku najdete u [malých dřevěných chat na míru](/chaty/). Stavby na zemních vrutech popisujeme v článku [zemní vruty pod terasu a chatu](/blog/zemni-vruty-terasa-a-chata/)."
       }
     ]
   },
   {
     "slug": "okna-v-drevostavbe-a-chate",
     "title": "Okna v dřevostavbě a chatě | DRAXOR",
-    "description": "Jak navrhnout okna v dřevostavbě, A-frame chatě a srubu: velikost, orientace, stínění a osazení do konstrukce. Rady od DRAXOR.",
+    "description": "Jak navrhnout okna v dřevostavbě, A-frame chatě a dřevěné chatě: velikost, orientace, stínění a osazení do konstrukce. Rady od DRAXOR.",
     "h1": "Okna v dřevostavbě a chatě: světlo, teplo a správný detail",
-    "perex": "Okna dělají chatu i dům. Pouští dovnitř krajinu a světlo, ale v zimě umí být nejslabším místem pláště a v létě zdrojem přehřívání. U [dřevostavby](/drevostavby), [A-frame chaty](/a-frame-chata) i [srubu](/srub) proto okna navrhujeme spolu s konstrukcí, stíněním a dispozicí, ne jako pozdější výběr z katalogu.",
+    "perex": "Okna dělají chatu i dům. Pouští dovnitř krajinu a světlo, ale v zimě umí být nejslabším místem pláště a v létě zdrojem přehřívání. U [dřevostavby](/drevostavby), [A-frame chaty](/a-frame-chata) i [chaty](/chaty/) proto okna navrhujeme spolu s konstrukcí, stíněním a dispozicí, ne jako pozdější výběr z katalogu.",
     "date": "2024-02-07",
     "lead": [
       {
@@ -523,7 +527,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "U srubu je situace jiná, protože masivní dřevo v prvních letech mírně sesedá. Osazení oken a dveří s tím musí počítat od začátku. Není to důvod se srubu vyhnout, ale důvod návrh nepodcenit. Konkrétní řešení vysvětlíme u projektu, protože se liší podle konstrukce."
+        "text": "U chaty je situace jiná, protože masivní dřevo v prvních letech mírně sesedá. Osazení oken a dveří s tím musí počítat od začátku. Není to důvod se chaty vyhnout, ale důvod návrh nepodcenit. Konkrétní řešení vysvětlíme u projektu, protože se liší podle konstrukce."
       },
       {
         "t": "p",
@@ -552,8 +556,8 @@ export const laterArticles: Article[] = [
         "a": "Ano, pokud s nimi návrh počítá: s orientací, přesahy a stíněním. Samotné velké sklo bez ochrany umí být v létě nepříjemné. S dobrým návrhem naopak dům krásně propojí s krajinou."
       },
       {
-        "q": "Liší se okna u srubu a u dřevostavby?",
-        "a": "Ano v osazení. Srub pracuje s dosycháním a sesedáním kulatiny, rámová dřevostavba má stálé hranoly. Typ výplně i detail proto volíme k konstrukci."
+        "q": "Liší se okna u chaty a u dřevostavby?",
+        "a": "Ano v osazení. Rámová chata i dřevostavba mají stálé hranoly, detail ostění ale volíme k tloušťce stěny a k fasádě."
       },
       {
         "q": "Musím mít venkovní žaluzie?",
@@ -576,7 +580,7 @@ export const laterArticles: Article[] = [
     "title": "Osazení dřevěné stavby ve svahu | DRAXOR",
     "description": "Jak usadit chatu, dřevostavbu nebo terasu do svažitého pozemku: základy, přístup, odvodnění a tvar stavby. Rady od DRAXOR.",
     "h1": "Osazení dřevěné stavby ve svahu: aby dům terénu pomáhal",
-    "perex": "Svažitý pozemek umí být krásný: výhled, stupňovitá zahrada, chata, která sedí v krajině. Zároveň je náročnější na osazení. Špatně položená stavba buď zbytečně vyčnívá, nebo se zakopává do vlhkého svahu. U [chaty](/a-frame-chata), [srubu](/srub) i [dřevostavby](/drevostavby) proto nejdřív čteme terén a teprve potom kreslíme půdorys.",
+    "perex": "Svažitý pozemek umí být krásný: výhled, stupňovitá zahrada, chata, která sedí v krajině. Zároveň je náročnější na osazení. Špatně položená stavba buď zbytečně vyčnívá, nebo se zakopává do vlhkého svahu. U [chaty](/a-frame-chata), [chaty](/chaty/) i [dřevostavby](/drevostavby) proto nejdřív čteme terén a teprve potom kreslíme půdorys.",
     "date": "2024-04-04",
     "lead": [
       {
@@ -617,7 +621,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "A-frame, srub i soudobá dřevostavba ve svahu obstojí, pokud se k němu otočí správně. Někdy je výhodnější delší, nižší hmota podél vrstevnice než hluboký dům, který se do svahu zařezává. [Terasa](/terasy) může vyrovnat výškový rozdíl a stát se pobytovým stupněm mezi interiérem a zahradou. Schody a zábradlí pak nejsou doplněk, ale nutná součást cesty."
+        "text": "A-frame, dřevěná chata i soudobá dřevostavba ve svahu obstojí, pokud se k němu otočí správně. Někdy je výhodnější delší, nižší hmota podél vrstevnice než hluboký dům, který se do svahu zařezává. [Terasa](/terasy) může vyrovnat výškový rozdíl a stát se pobytovým stupněm mezi interiérem a zahradou. Schody a zábradlí pak nejsou doplněk, ale nutná součást cesty."
       },
       {
         "t": "p",
@@ -650,6 +654,10 @@ export const laterArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotky pozemku a ideálně i představu o vstupu a výhledu. Navrhneme osazení na míru. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "K založení menších staveb se hodí i článek [zemní vruty pod terasu a chatu](/blog/zemni-vruty-terasa-a-chata/)."
       }
     ]
   },
@@ -1053,10 +1061,10 @@ export const laterArticles: Article[] = [
   },
   {
     "slug": "snih-a-strechy-chat-a-srubu",
-    "title": "Sníh a střechy chat a srubů | DRAXOR",
-    "description": "Jak se sníh chová na střeše chaty, srubu a A-frame stavby, co hlídat u okapů a kdy sníh neshazovat násilím. Rady od DRAXOR.",
-    "h1": "Sníh a střechy chat a srubů: co má konstrukce zvládnout",
-    "perex": "Na jižní Moravě bývá sněhu méně než na horách, ale mokrý, těžký sníh a led u okapu dokážou střechu i okap zatížit. Dobrá střecha s tím počítá už v návrhu: tvarem, sklonem, odvodněním a tím, jak se bude udržovat. Platí to u [A-frame chaty](/a-frame-chata), [srubu](/srub) i [dřevostavby](/drevostavby).",
+    "title": "Sníh a střechy dřevěných chat | DRAXOR",
+    "description": "Jak se sníh chová na střeše dřevěné chaty a A-frame stavby, co hlídat u okapů a kdy sníh neshazovat násilím. Rady od DRAXOR.",
+    "h1": "Sníh a střechy dřevěných chat: co má konstrukce zvládnout",
+    "perex": "Na jižní Moravě bývá sněhu méně než na horách, ale mokrý, těžký sníh a led u okapu dokážou střechu i okap zatížit. Dobrá střecha s tím počítá už v návrhu: tvarem, sklonem, odvodněním a tím, jak se bude udržovat. Platí to u [A-frame chaty](/a-frame-chata), [chaty](/chaty/) i [dřevostavby](/drevostavby).",
     "date": "2023-12-06",
     "lead": [
       {
@@ -1085,7 +1093,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "U vstupu hlídejte spadávající sníh a led. U terasy to, zda z okapu nekape do spár a k prahu. U srubu i dřevostavby je citlivé místo sokl a detail nad terénem: voda z tajícího sněhu, která stříká na dřevo a nemůže vyschnout, ubližuje víc než samotná ledová krusta na střeše."
+        "text": "U vstupu hlídejte spadávající sníh a led. U terasy to, zda z okapu nekape do spár a k prahu. U chaty i dřevostavby je citlivé místo sokl a detail nad terénem: voda z tajícího sněhu, která stříká na dřevo a nemůže vyschnout, ubližuje víc než samotná ledová krusta na střeše."
       },
       {
         "t": "p",
@@ -1125,14 +1133,14 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Pokud plánujete chatu, srub nebo dřevostavbu v Brně či na jižní Moravě, rádi navrhneme tvar střechy i detaily odvodnění. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+        "text": "Pokud plánujete chatu nebo dřevostavbu v Brně či na jižní Moravě, rádi navrhneme tvar střechy i detaily odvodnění. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
       }
     ]
   },
   {
     "slug": "stresni-krytiny-pro-chaty-a-altany",
     "title": "Střešní krytiny pro chaty a altány | DRAXOR",
-    "description": "Jak vybrat střešní krytinu pro chatu, srub, dřevostavbu nebo altán a proč rozhodují detaily a odvodnění. Přehled od DRAXOR.",
+    "description": "Jak vybrat střešní krytinu pro chatu, dřevěná chata, dřevostavbu nebo altán a proč rozhodují detaily a odvodnění. Přehled od DRAXOR.",
     "h1": "Střešní krytiny pro chaty a altány: víc než jen vzhled",
     "perex": "Střecha chrání dřevěnou stavbu víc než jakýkoli nátěr. Krytina má držet vodu mimo konstrukci, ladit k domu a dát se udržovat. U našich staveb často používáme falcovanou plechovou krytinu, ale není to jediná možnost. Typ vždy volíme podle projektu, sklonu a charakteru stavby.",
     "date": "2023-12-19",
@@ -1143,7 +1151,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Dobrá střecha je systém, ne jen povrch, který je vidět z cesty. Pod krytinou je skladba, která odvádí vlhkost, chrání dřevo a pracuje se sklonem. Pokud selže detail u komína, atiky, úžlabí nebo napojení na stěnu, nepomůže ani kvalitní plech. Proto při návrhu [dřevostavby](/drevostavby), [A-frame chaty](/a-frame-chata) i [srubu](/srub) řešíme střechu spolu s klempířinou, žlaby a přesahy."
+        "text": "Dobrá střecha je systém, ne jen povrch, který je vidět z cesty. Pod krytinou je skladba, která odvádí vlhkost, chrání dřevo a pracuje se sklonem. Pokud selže detail u komína, atiky, úžlabí nebo napojení na stěnu, nepomůže ani kvalitní plech. Proto při návrhu [dřevostavby](/drevostavby), [A-frame chaty](/a-frame-chata) i [chaty](/chaty/) řešíme střechu spolu s klempířinou, žlaby a přesahy."
       },
       {
         "t": "p",
@@ -1207,7 +1215,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Napište nám, jaký typ chaty, srubu, dřevostavby nebo altánu plánujete. Navrhneme tvar střechy i krytinu k vašemu pozemku. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+        "text": "Napište nám, jaký typ chaty, chaty, dřevostavby nebo altánu plánujete. Navrhneme tvar střechy i krytinu k vašemu pozemku. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
       }
     ]
   },
@@ -1380,7 +1388,7 @@ export const laterArticles: Article[] = [
     "title": "Vlhkost a větrání v dřevostavbě | DRAXOR",
     "description": "Jak v dřevostavbě a chatě řešit vlhkost, větrání a vysychání konstrukce, aby dřevo i interiér zůstaly v pohodě. Rady od DRAXOR.",
     "h1": "Vlhkost a větrání v dřevostavbě a chatě",
-    "perex": "Dřevo a vlhkost k sobě patří, ale jen v rozumné míře. V interiéru potřebujete vzduch, který se vyměňuje, a konstrukci, která může vysychat. V lednu to poznáte na oknech, v koupelně i na pocitu v místnosti. U [dřevostavby](/drevostavby), [chaty](/a-frame-chata) i [srubu](/srub) je větrání součástí návrhu, ne až dodatečná starost.",
+    "perex": "Dřevo a vlhkost k sobě patří, ale jen v rozumné míře. V interiéru potřebujete vzduch, který se vyměňuje, a konstrukci, která může vysychat. V lednu to poznáte na oknech, v koupelně i na pocitu v místnosti. U [dřevostavby](/drevostavby), [chaty](/a-frame-chata) i [chaty](/chaty/) je větrání součástí návrhu, ne až dodatečná starost.",
     "date": "2024-01-24",
     "lead": [
       {
@@ -1397,7 +1405,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "U srubu z kulatiny je situace ještě o něco jiná. Masivní dřevo po stavbě ještě dosychá a konstrukce v prvních letech mírně sesedá. Prudké střídání velmi suchého, přetopeného interiéru a studeného, zavřeného vzduchu tomu neprospívá. Mírný, stálý provoz je k materiálu přívětivější."
+        "text": "U dřevěné chaty s obkladem je větrání stejně důležité jako u dřevostavby. Prudké střídání velmi suchého, přetopeného interiéru a studeného, zavřeného vzduchu dřevu neprospívá. Mírný, stálý provoz je k materiálu přívětivější."
       },
       {
         "t": "h2",
@@ -1438,8 +1446,8 @@ export const laterArticles: Article[] = [
         "a": "V mnoha provozech ano, pokud je větrání krátké a důkladné. Při vaření, sprchování nebo sušení prádla je potřeba větrat častěji, nebo mít odtah. U celoročního bydlení se způsob větrání navrhuje k domu."
       },
       {
-        "q": "Je vlhkost u srubu nebezpečnější?",
-        "a": "Srub má víc pohledového masivního dřeva a v prvních letech ještě pracuje. Není to důvod ke strachu, ale k rozumnému provozu: bez extrémního vysoušení a bez zavřené vlhkosti v koupelně. Konkrétní péči vysvětlíme k vaší stavbě."
+        "q": "Je vlhkost u chaty nebezpečnější?",
+        "a": "U dřevěné chaty záleží na skladbě stěny a na provozu. Není to důvod ke strachu, ale k rozumnému větrání: bez extrémního vysoušení a bez zavřené vlhkosti v koupelně. Konkrétní péči vysvětlíme k vaší stavbě."
       }
     ],
     "closing": [
@@ -1528,6 +1536,10 @@ export const laterArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotku zahrady a napište, k čemu má stavba sloužit. Připravíme návrh a vizualizaci. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Menší stavby řešíme také jako [menší dřevěné domky a chaty](/chaty/)."
       }
     ]
   },
@@ -1549,7 +1561,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Současně se vyjasňuje rozsah dodávky a to, co bude potřeba ověřit u pozemku a úřadů. Jak vám s dokumentací můžeme pomoct, domlouváme individuálně. Zima na to dává klid: změny se dělají v návrhu, ne už na rozestavěném pozemku. Platí to pro [srub](/srub) stejně jako pro [altán](/altany) nebo [terasu](/terasy)."
+        "text": "Současně se vyjasňuje rozsah dodávky a to, co bude potřeba ověřit u pozemku a úřadů. Jak vám s dokumentací můžeme pomoct, domlouváme individuálně. Zima na to dává klid: změny se dělají v návrhu, ne už na rozestavěném pozemku. Platí to pro [dřevěnou chatu](/chaty/) stejně jako pro [altán](/altany) nebo [terasu](/terasy)."
       },
       {
         "t": "h2",
@@ -1585,7 +1597,7 @@ export const laterArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Nemusíte mít hotový projekt, abyste mohli začít. Stačí představa a fotka pozemku. Přes zimu lze porovnat [A-frame chatu a klasický tvar](/blog/a-frame-versus-klasicka-chata), nebo [srub a dřevostavbu](/blog/srub-nebo-moderna-drevostavba), doladit dispozici a rozhodnout o terase či zastřešení. Čím dřív je návrh ustálený, tím líp se dá připravit výroba."
+        "text": "Nemusíte mít hotový projekt, abyste mohli začít. Stačí představa a fotka pozemku. Přes zimu lze porovnat [A-frame chatu a klasický tvar](/blog/a-frame-versus-klasicka-chata), nebo [dřevěnou chatu a dřevostavbu](/blog/srub-nebo-moderna-drevostavba), doladit dispozici a rozhodnout o terase či zastřešení. Čím dřív je návrh ustálený, tím líp se dá připravit výroba."
       },
       {
         "t": "p",

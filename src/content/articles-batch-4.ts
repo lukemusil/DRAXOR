@@ -288,6 +288,10 @@ export const earlierArticles: Article[] = [
       {
         "t": "p",
         "text": "Napište nám, jak často chcete chatu využívat. Navrhneme konstrukci, izolaci a vytápění přesně pro váš způsob pobytu. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Podívejte se na [chaty na sezonu i na celý rok](/chaty/)."
       }
     ]
   },
@@ -484,6 +488,10 @@ export const earlierArticles: Article[] = [
       {
         "t": "p",
         "text": "Napište nám, kam má pergola přijít a jak velká má být. Navrhneme konstrukci a detaily, které dřevo ochrání. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Přehled možností je na stránce [pergoly na míru v Brně](/pergoly/)."
       }
     ]
   },
@@ -664,6 +672,10 @@ export const earlierArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotky zahrady a představu o velikosti. Navrhneme altán včetně základů, střechy i napojení na zahradu. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Samotnou [stavbu dřevěného altánu](/altany/) popisujeme na stránce altánů."
       }
     ]
   },
@@ -762,6 +774,10 @@ export const earlierArticles: Article[] = [
       {
         "t": "p",
         "text": "Napište nám, jaký vzhled se vám líbí a kde chata bude. Doporučíme obklad a navrhneme fasádu, která vydrží. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Pokud plánujete stavbu, podívejte se na [dřevěné chaty s obkladem na zakázku](/chaty/)."
       }
     ]
   },
@@ -1224,6 +1240,10 @@ export const earlierArticles: Article[] = [
       {
         "t": "p",
         "text": "Napište nám, kde má terasa stát a na jakém podkladu. Navrhneme spodní konstrukci, která dřevo ochrání na dlouhé roky. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Podrobněji o založení píšeme v článku [terasa na zemních vrutech](/blog/zemni-vruty-terasa-a-chata/)."
       }
     ]
   },
@@ -1326,6 +1346,10 @@ export const earlierArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotky a polohu pozemku. Zhodnotíme, co je třeba připravit, a navrhneme vhodné založení chaty. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Pokud zvažujete založení na vrutech, přečtěte si článek [zemní vruty pod terasu a chatu](/blog/zemni-vruty-terasa-a-chata/)."
       }
     ]
   },
@@ -1518,6 +1542,10 @@ export const earlierArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotky a polohu pozemku. Navrhneme půdorys, který z něj vytěží slunce i výhled. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Když budete chtít pokračovat, připravíme [návrh chaty podle vašeho pozemku](/chaty/)."
       }
     ]
   },
@@ -1604,6 +1632,10 @@ export const earlierArticles: Article[] = [
       {
         "t": "p",
         "text": "Napište nám, jak chcete chatu používat a kde bude stát. Navrhneme konstrukci i skladbu stěn přesně pro váš pozemek. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Navazující nabídku najdete u [dřevěné chaty s obkladem v Brně](/chaty/)."
       }
     ]
   },

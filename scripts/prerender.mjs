@@ -97,7 +97,10 @@ for (const route of routes) {
     }
   }
   const routePathname = route.url.length > 1 && route.url.endsWith("/") ? route.url.slice(0, -1) : route.url;
-  if (routePathname.startsWith("/blog/") && !jsonLdItems.some((item) => item["@type"] === "Article")) {
+  if (
+    routePathname.startsWith("/blog/") &&
+    !jsonLdItems.some((item) => item["@type"] === "Article" || item["@type"] === "BlogPosting")
+  ) {
     console.error(`Článek ${route.url} nemá Article JSON-LD.`);
     process.exit(1);
   }
@@ -339,8 +342,12 @@ if (jsonLd.legalName !== "Lukáš Musil" || jsonLd.identifier?.value !== "139995
   console.error("JSON-LD neobsahuje legalName nebo IČO.");
   process.exit(1);
 }
-if (jsonLd.address || jsonLd.telephone !== "+420732527871") {
+if (jsonLd.address?.streetAddress || jsonLd.telephone !== "+420732527871") {
   console.error("JSON-LD nesmí mít ulici a musí mít telefon.");
+  process.exit(1);
+}
+if (jsonLd.name !== "DRAXOR" || jsonLd["@id"] !== "https://draxor.cz/#business") {
+  console.error("JSON-LD musí mít jméno DRAXOR a stabilní @id.");
   process.exit(1);
 }
 const areas = JSON.stringify(jsonLd.areaServed || {});
@@ -371,7 +378,8 @@ for (const needle of [
   "Poptat moji chatu",
   'href="#poptavka"',
   "Dřevěné chaty s obkladem",
-  "Dřevěná chata na míru od 625 000 Kč",
+  "Dřevěné chaty s obkladem na zakázku – Brno a okolí",
+  "od 625 000 Kč",
   "Zavolat",
 ]) {
   if (!chaty.includes(needle)) {
@@ -559,7 +567,7 @@ if (!fs.existsSync(path.join(root, "dist/CNAME"))) {
 
 const gardenHtml = fs.readFileSync(path.join(root, "dist/zahrada/index.html"), "utf8");
 const gardenWorkHtml = fs.readFileSync(path.join(root, "dist/zahradni-prace/index.html"), "utf8");
-for (const needle of ["Exteriér", "Pergoly", "Altány", "Střechy", "Terasová prkna", 'href="/altany/"', "Exteriér na míru", "Popsat svůj záměr", 'href="#poptavka"', "Zavolat", "Ilustrační vizualizace"]) {
+for (const needle of ["Exteriér", "Pergoly", "Altány", "Střechy", "Terasová prkna", 'href="/altany/"', "Terasa, pergola a zahrada od jedné firmy", "Popsat svůj záměr", 'href="#poptavka"', "Zavolat", "Ilustrační vizualizace"]) {
   if (!gardenHtml.includes(needle)) {
     console.error(`Stránka /zahrada neobsahuje: ${needle}`);
     process.exit(1);
@@ -611,15 +619,15 @@ if (!sitemap.includes("<loc>https://draxor.cz/materialy/</loc>") || !sitemap.inc
 }
 const materialsHtml = fs.readFileSync(path.join(root, "dist/materialy/index.html"), "utf8");
 const processHtml = fs.readFileSync(path.join(root, "dist/spoluprace/index.html"), "utf8");
-if (!materialsHtml.includes("Prémiové materiály") || !home.includes('href="/materialy/"')) {
+if (!materialsHtml.includes("Materiály pro dřevostavby, terasy a pergoly") || !home.includes('href="/materialy/"')) {
   console.error("Chybí stránka /materialy nebo odkaz z úvodu.");
   process.exit(1);
 }
-if (!processHtml.includes("Jak spolupráce probíhá") || !home.includes('href="/spoluprace/"')) {
+if (!processHtml.includes("Jak probíhá stavba na zakázku u DRAXOR") || !home.includes('href="/spoluprace/"')) {
   console.error("Chybí stránka /spoluprace nebo odkaz z úvodu.");
   process.exit(1);
 }
-if (home.includes("Prémiové materiály") || home.includes("Termíny upřesníme v nabídce") || home.includes("Severské dřevo a krovy")) {
+if (home.includes("Materiály pro dřevostavby, terasy a pergoly") || home.includes("Termíny upřesníme v nabídce") || home.includes("Severské dřevo a krovy")) {
   console.error("Úvod nemá obsahovat dlouhé sekce Materiály ani Spolupráce.");
   process.exit(1);
 }
@@ -689,5 +697,63 @@ for (const file of walk(path.join(root, "dist"))) {
 
 if (!home.includes('href="/#poptavka"') && !fs.readFileSync(path.join(root, "dist/materialy/index.html"), "utf8").includes('href="/#poptavka"')) {
   console.error("Kotvy na úvodní poptávku musí zůstat ve tvaru /#poptavka.");
+  process.exit(1);
+}
+
+const srubHtml = fs.readFileSync(path.join(root, "dist/srub/index.html"), "utf8");
+if (
+  !srubHtml.includes('http-equiv="refresh"') ||
+  !srubHtml.includes("https://draxor.cz/chaty/") ||
+  !srubHtml.includes('content="noindex, follow"') ||
+  !srubHtml.includes('rel="canonical" href="https://draxor.cz/chaty/"')
+) {
+  console.error("Stránka /srub/ musí přesměrovat na /chaty/, mít canonical na /chaty/ a noindex.");
+  process.exit(1);
+}
+if (sitemap.includes("https://draxor.cz/srub/") || sitemap.includes("https://draxor.cz/srub<")) {
+  console.error("Sitemap nesmí obsahovat /srub/.");
+  process.exit(1);
+}
+if (!sitemap.includes("<loc>https://draxor.cz/pergoly/</loc>") || !sitemap.includes("<loc>https://draxor.cz/blog/zemni-vruty-terasa-a-chata/</loc>")) {
+  console.error("Sitemap musí obsahovat /pergoly/ a článek o zemních vrutech.");
+  process.exit(1);
+}
+const pergolyPage = fs.readFileSync(path.join(root, "dist/pergoly/index.html"), "utf8");
+if (!pergolyPage.includes("Pergoly na míru v Brně a okolí") || !pergolyPage.includes('href="/bioklimaticke-pergoly/"') || !pergolyPage.includes("Kovové konstrukce na pergoly") || !pergolyPage.includes('href="/#poptavka"')) {
+  console.error("Stránka /pergoly/ nemá požadovaný obsah nebo odkazy.");
+  process.exit(1);
+}
+const zemniHtml = fs.readFileSync(path.join(root, "dist/blog/zemni-vruty-terasa-a-chata/index.html"), "utf8");
+if (!zemniHtml.includes("Zemní vruty pod terasu a chatu: stavby DRAXOR v Brně a okolí") || zemniHtml.includes("[DOPL") || zemniHtml.includes("foto bude doplněno")) {
+  console.error("Článek o zemních vrutech nemá správné H1 nebo obsahuje zástupný text.");
+  process.exit(1);
+}
+if (!chaty.includes("/blog/zemni-vruty-terasa-a-chata/") || !terasyHtml.includes("/blog/zemni-vruty-terasa-a-chata/")) {
+  console.error("Stránky /chaty/ a /terasy/ musí odkazovat na článek o zemních vrutech.");
+  process.exit(1);
+}
+
+for (const file of walk(path.join(root, "dist"))) {
+  if (!file.endsWith(".html") && !file.endsWith(".xml") && !file.endsWith(".txt")) continue;
+  const text = fs.readFileSync(file, "utf8");
+  if (/srub/i.test(text) && !file.endsWith(`${path.sep}srub${path.sep}index.html`) && !file.endsWith("sitemap.xml")) {
+    // slugy článků mohou zůstat v URL, veřejný text ale ne
+    const withoutUrls = text
+      .replaceAll("/blog/srub-nebo-moderna-drevostavba/", "")
+      .replaceAll("/blog/snih-a-strechy-chat-a-srubu/", "")
+      .replaceAll('sruby: "/chaty/"', "")
+      .replaceAll('srub: "/chaty/"', "")
+      .replaceAll("/srub/", "")
+      .replaceAll("/srub", "");
+    if (/srub/i.test(withoutUrls)) {
+      console.error(`Veřejný text stále obsahuje srub: ${path.relative(root, file)}`);
+      process.exit(1);
+    }
+  }
+}
+
+const eagerHome = [...home.matchAll(/<img\b[^>]*>/g)].filter((match) => /loading="eager"/.test(match[0]));
+if (eagerHome.length !== 1) {
+  console.error(`Úvod má mít právě jeden eager obrázek (hero), má ${eagerHome.length}.`);
   process.exit(1);
 }

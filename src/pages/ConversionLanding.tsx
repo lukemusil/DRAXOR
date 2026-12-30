@@ -140,6 +140,24 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">{landing.eyebrow}</p>
               <h1 className="font-headline text-4xl font-bold tracking-tight text-[#fbf8f5] md:text-5xl">{landing.h1}</h1>
               <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-[#d6cec3]">{landing.subtitle}</p>
+              {landing.path === "/chaty" && (
+                <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-[#d6cec3]">
+                  Jak stavíme{" "}
+                  <a href={pageHref("/blog/zemni-vruty-terasa-a-chata")} className="text-[#d8a876] underline underline-offset-4">
+                    chaty a terasy na zemních vrutech
+                  </a>
+                  .
+                </p>
+              )}
+              {landing.path === "/terasy" && (
+                <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-[#d6cec3]">
+                  Terasy stavíme také na{" "}
+                  <a href={pageHref("/blog/zemni-vruty-terasa-a-chata")} className="text-[#d8a876] underline underline-offset-4">
+                    zemních vrutech
+                  </a>
+                  .
+                </p>
+              )}
               {landing.path === "/chaty" && <CabinPermitBenefit className="mt-5" />}
               <HeroCtas primaryCta={landing.primaryCta} />
             </div>
@@ -273,7 +291,7 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
             Mohlo by vás zajímat
           </h2>
           <ul className="space-y-3">
-            {related.map((article) => (
+            {related.slice(0, 3).map((article) => (
               <li key={article.slug}>
                 <a href={pageHref(`/blog/${article.slug}`)} className="text-[#d8a876] underline underline-offset-4">
                   {article.h1}
@@ -283,6 +301,81 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
           </ul>
         </section>
       )}
+
+      <section className="container mx-auto max-w-3xl px-6 pb-16">
+        <h2 className="mb-4 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">
+          Související služby
+        </h2>
+        <ul className="space-y-3 text-base font-light text-[#d6cec3]">
+          {landing.path === "/chaty" && (
+            <>
+              <li>
+                <a href={pageHref("/terasy")} className="text-[#d8a876] underline underline-offset-4">
+                  Terasy na míru
+                </a>
+              </li>
+              <li>
+                <a href={pageHref("/pergoly")} className="text-[#d8a876] underline underline-offset-4">
+                  Pergoly na míru
+                </a>
+              </li>
+              <li>
+                <a href={pageHref("/a-frame-chata")} className="text-[#d8a876] underline underline-offset-4">
+                  A-frame chaty
+                </a>
+              </li>
+              <li>
+                <a href={pageHref("/blog/zemni-vruty-terasa-a-chata")} className="text-[#d8a876] underline underline-offset-4">
+                  Chaty a terasy na zemních vrutech
+                </a>
+              </li>
+            </>
+          )}
+          {landing.path === "/terasy" && (
+            <>
+              <li>
+                <a href={pageHref("/chaty")} className="text-[#d8a876] underline underline-offset-4">
+                  Dřevěné chaty s obkladem
+                </a>
+              </li>
+              <li>
+                <a href={pageHref("/pergoly")} className="text-[#d8a876] underline underline-offset-4">
+                  Pergoly na míru
+                </a>
+              </li>
+              <li>
+                <a href={pageHref("/altany")} className="text-[#d8a876] underline underline-offset-4">
+                  Dřevěné altány
+                </a>
+              </li>
+              <li>
+                <a href={pageHref("/blog/zemni-vruty-terasa-a-chata")} className="text-[#d8a876] underline underline-offset-4">
+                  Terasa na zemních vrutech
+                </a>
+              </li>
+            </>
+          )}
+          {landing.path === "/bioklimaticke-pergoly" && (
+            <>
+              <li>
+                <a href={pageHref("/pergoly")} className="text-[#d8a876] underline underline-offset-4">
+                  Přehled pergol
+                </a>
+              </li>
+              <li>
+                <a href={pageHref("/terasy")} className="text-[#d8a876] underline underline-offset-4">
+                  Terasy na míru
+                </a>
+              </li>
+              <li>
+                <a href={pageHref("/altany")} className="text-[#d8a876] underline underline-offset-4">
+                  Dřevěné altány
+                </a>
+              </li>
+            </>
+          )}
+        </ul>
+      </section>
 
       <StickyInquiryBar />
     </>

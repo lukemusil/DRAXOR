@@ -1,6 +1,7 @@
 import { moreArticles } from "./articles-batch";
 import { laterArticles } from "./articles-batch-3";
 import { earlierArticles } from "./articles-batch-4";
+import { zemniVrutyArticle } from "./article-zemni-vruty";
 
 export type ArticleBlock =
   | { t: "h2"; text: string }
@@ -97,7 +98,7 @@ const materialArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "U [srubu](/srub) je situace jiná. Srub Harmonie stavíme z masivní severské kulatiny, ne z hranolů KVH. Hranoly ale mohou doplnit navazující konstrukce, například zázemí nebo nosnou část terasy. Konkrétní skladbu vždy navrhujeme podle projektu."
+        "text": "U [dřevěné chaty s obkladem](/chaty/) je situace jiná než u masivní kulatiny. Nosnou část tvoří hranoly KVH a BSH, fasádu dřevěný obklad. Hranoly mohou doplnit navazující konstrukce, například zázemí nebo nosnou část terasy. Konkrétní skladbu vždy navrhujeme podle projektu."
       },
       {
         "t": "p",
@@ -151,7 +152,7 @@ const materialArticles: Article[] = [
       },
       {
         "q": "Sesychají tyto hranoly po stavbě?",
-        "a": "KVH a BSH se dodávají vysušené na nízkou vlhkost, proto se hýbou výrazně méně než masivní kulatina nebo mokré řezivo. Určitý pohyb dřeva je ale přirozený, hlavně při velkých změnách vlhkosti v interiéru. U srubu z kulatiny je potřeba počítat se sesedáním, jak popisujeme na stránce [srubu](/srub)."
+        "a": "KVH a BSH se dodávají vysušené na nízkou vlhkost, proto se hýbou výrazně méně než masivní kulatina nebo mokré řezivo. Určitý pohyb dřeva je ale přirozený, hlavně při velkých změnách vlhkosti v interiéru. U masivní kulatiny je potřeba počítat se sesedáním. U rámové chaty s obkladem je pohyb dřeva menší."
       }
     ],
     "closing": [
@@ -235,7 +236,7 @@ const materialArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "K [srubu](/srub) i k chatě se modřín hodí na terasu, obklady nebo navazující zahradní stavby, které mají s masivním dřevem ladit."
+        "text": "K [chaty](/chaty/) i k chatě se modřín hodí na terasu, obklady nebo navazující zahradní stavby, které mají s masivním dřevem ladit."
       },
       {
         "t": "h2",
@@ -507,7 +508,7 @@ const materialArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "V [dřevostavbách](/drevostavby), [A-frame chatách](/a-frame-chata) i ve [srubech](/srub) používáme dub na interiérové detaily, které mají být na dotek odolnější nebo výraznější než konstrukční smrk: například na obklady, atypické prvky, ostění nebo jiné pohledové plochy podle projektu. Nosná konstrukce zůstává ze smrkových hranolů KVH a BSH, u srubu z kulatiny. Dub je v tomto spojení spíš šperk než kostra stavby."
+        "text": "V [dřevostavbách](/drevostavby), [A-frame chatách](/a-frame-chata) i v [chatách](/chaty/) používáme dub na interiérové detaily, které mají být na dotek odolnější nebo výraznější než konstrukční smrk: například na obklady, atypické prvky, ostění nebo jiné pohledové plochy podle projektu. Nosná konstrukce zůstává ze smrkových hranolů KVH a BSH. Dub je v tomto spojení spíš šperk než kostra stavby."
       },
       {
         "t": "p",
@@ -637,7 +638,7 @@ const materialArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Hliník u nás patří především k [bioklimatickým pergolám](/bioklimaticke-pergoly). Navrhujeme a montujeme je k rodinným domům, k [dřevostavbám](/drevostavby), k [A-frame chatám](/a-frame-chata) i ke [srubům](/srub), všude tam, kde má terasa nebo zahrada sloužit jako další obývací pokoj."
+        "text": "Hliník u nás patří především k [bioklimatickým pergolám](/bioklimaticke-pergoly). Navrhujeme a montujeme je k rodinným domům, k [dřevostavbám](/drevostavby), k [A-frame chatám](/a-frame-chata) i ke [chatám](/chaty/), všude tam, kde má terasa nebo zahrada sloužit jako další obývací pokoj."
       },
       {
         "t": "p",
@@ -763,7 +764,7 @@ const materialArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "WPC používáme na [terasy](/terasy) k rodinným domům, k [dřevostavbám](/drevostavby), k [A-frame chatám](/a-frame-chata) i ke [srubům](/srub), stejně jako k [bioklimatickým pergolám](/bioklimaticke-pergoly) a [altánům](/altany). Hodí se k novostavbě i ke staršímu domu, na posezení u zahrady nebo k bazénu, pokud je podklad správně připravený."
+        "text": "WPC používáme na [terasy](/terasy) k rodinným domům, k [dřevostavbám](/drevostavby), k [A-frame chatám](/a-frame-chata) i ke [chatám](/chaty/), stejně jako k [bioklimatickým pergolám](/bioklimaticke-pergoly) a [altánům](/altany). Hodí se k novostavbě i ke staršímu domu, na posezení u zahrady nebo k bazénu, pokud je podklad správně připravený."
       },
       {
         "t": "p",
@@ -795,7 +796,7 @@ const materialArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Oproti modřínu nabízí WPC méně práce s olejem a pravidelnější vzhled. Modřín na oplátku dává přírodní kresbu, vůni a možnost nechat dřevo zestárnout do šedé patiny, nebo ho olejováním udržet medové. K dřevostavbě a srubu často vizuálně padne víc právě dřevo."
+        "text": "Oproti modřínu nabízí WPC méně práce s olejem a pravidelnější vzhled. Modřín na oplátku dává přírodní kresbu, vůni a možnost nechat dřevo zestárnout do šedé patiny, nebo ho olejováním udržet medové. K dřevostavbě a chaty často vizuálně padne víc právě dřevo."
       },
       {
         "t": "p",
@@ -841,7 +842,13 @@ const materialArticles: Article[] = [
   }
 ];
 
-export const articles: Article[] = [...materialArticles, ...moreArticles, ...laterArticles, ...earlierArticles].sort(
+export const articles: Article[] = [
+  zemniVrutyArticle,
+  ...materialArticles,
+  ...moreArticles,
+  ...laterArticles,
+  ...earlierArticles,
+].sort(
   (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug, "cs"),
 );
 

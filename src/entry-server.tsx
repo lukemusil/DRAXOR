@@ -11,7 +11,10 @@ import { htmlRoutes, resolvePage, sitemapPaths } from "./content/routes";
 import {
   absolutePageUrl,
   analyticsHeadHtml,
+  buildBreadcrumbJsonLd,
   buildLocalBusinessJsonLd,
+  buildServiceJsonLd,
+  businessId,
   canonicalUrl,
   enabledAnalytics,
   googleVerificationToken,
@@ -48,9 +51,10 @@ function faqJsonLd(page: { faqs: { q: string; a: string }[] }) {
 
 function articleJsonLd(article: { title: string; description: string; h1: string; date: string; slug: string }) {
   const url = absolutePageUrl(`/blog/${article.slug}`);
+  const featured = article.slug === "zemni-vruty-terasa-a-chata";
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": featured ? "BlogPosting" : "Article",
     headline: article.h1,
     description: article.description,
     datePublished: article.date,
@@ -58,16 +62,21 @@ function articleJsonLd(article: { title: string; description: string; h1: string
     mainEntityOfPage: url,
     url,
     author: { "@type": "Organization", name: siteConfig.brandName },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.brandName,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteConfig.siteUrl}/apple-touch-icon.png`,
-      },
-    },
+    publisher: { "@id": businessId },
   };
 }
+
+const servicePages: Record<string, { name: string; serviceType: string }> = {
+  "/chaty": { name: "Stavba dřevěných chat s obkladem", serviceType: "Dřevěné chaty s obkladem" },
+  "/terasy": { name: "Stavba teras na míru", serviceType: "Dřevěné a WPC terasy" },
+  "/pergoly": { name: "Stavba pergol na míru", serviceType: "Pergoly" },
+  "/bioklimaticke-pergoly": { name: "Montáž bioklimatických pergol", serviceType: "Bioklimatické pergoly" },
+  "/altany": { name: "Stavba dřevěných altánů", serviceType: "Dřevěné altány" },
+  "/a-frame-chata": { name: "Stavba A-frame chaty", serviceType: "A-frame chata" },
+  "/drevostavby": { name: "Stavba dřevostaveb na míru", serviceType: "Dřevostavby" },
+  "/zahradni-prace": { name: "Zahradní práce a dřevěné prvky", serviceType: "Zahradní práce" },
+  "/akusticke-panely": { name: "Montáž dřevěných akustických panelů", serviceType: "Akustické panely" },
+};
 
 export function documentMeta(url: string) {
   const path = normalizePath(url);
@@ -90,20 +99,24 @@ export function documentMeta(url: string) {
             ? { title: materialsSeo.title, description: materialsSeo.description }
           : page.kind === "process"
             ? { title: processSeo.title, description: processSeo.description }
+          : page.kind === "pergoly"
+            ? { title: seo.pergoly.title, description: seo.pergoly.description }
+          : page.kind === "srubRedirect"
+            ? { title: "Dřevěné chaty s obkladem | DRAXOR", description: seo.home.description }
           : product
             ? { title: product.title, description: product.description }
             : page.kind === "blog"
             ? {
-                title: "Blog | DRAXOR",
+                title: seo.blog.title,
                 description:
                   articles.length === 0
-                    ? "Články DRAXOR o chatách, srubech a dřevostavbách. Zatím je připravujeme."
-                    : "Články DRAXOR o dřevinách a materiálech, se kterými stavíme v Brně a na jižní Moravě.",
+                    ? "Články DRAXOR o chatách, terasách a dřevostavbách. Zatím je připravujeme."
+                    : seo.blog.description,
               }
             : article
               ? { title: article.title, description: article.description }
               : seo.notFound;
-  const canonical = canonicalUrl(path);
+  const canonical = page.kind === "srubRedirect" ? absolutePageUrl("/chaty") : canonicalUrl(path);
 
   const heroPreload = (
     hero: (typeof images)["heroAframeDesktop"] | (typeof images)["heroAframeMobile"],
@@ -134,18 +147,55 @@ export function documentMeta(url: string) {
     canonical,
     ogImage,
     robots:
-      page.kind === "notFound" || page.kind === "galerie" || (page.kind === "blog" && articles.length === 0)
+      page.kind === "notFound" ||
+      page.kind === "galerie" ||
+      page.kind === "srubRedirect" ||
+      (page.kind === "blog" && articles.length === 0)
         ? "noindex, follow"
         : "index, follow",
     jsonLd:
       page.kind === "home"
         ? buildLocalBusinessJsonLd()
+        : page.kind === "srubRedirect"
+          ? null
+        : page.kind === "pergoly"
+          ? [
+              buildServiceJsonLd({ path: "/pergoly", ...servicePages["/pergoly"] }),
+              faqJsonLd({
+                faqs: [
+                  {
+                    q: "Kam pergolu umístit?",
+                    a: "K domu, k chatě, k terase, nebo samostatně v zahradě. Umístění volíme podle slunce, provozu a pozemku.",
+                  },
+                  {
+                    q: "Dřevo, hliník, nebo kovová konstrukce?",
+                    a: "Dřevěná pergola, hliníková bioklimatická pergola i kovová konstrukce mají jiné provedení. Porovnáme je podle místa a podle toho, jak má pergola sloužit.",
+                  },
+                  {
+                    q: "Co poslat do poptávky?",
+                    a: "Přibližný rozměr, obec, fotku místa a zda má pergola navazovat na terasu nebo na dům.",
+                  },
+                ],
+              }),
+            ]
         : product
-          ? product.path === cabinsPath
-            ? [...buildCabinProductsJsonLd(), faqJsonLd(product)]
-            : faqJsonLd(product)
+          ? [
+              ...(servicePages[product.path]
+                ? [buildServiceJsonLd({ path: product.path, ...servicePages[product.path] })]
+                : []),
+              ...(product.path === cabinsPath ? buildCabinProductsJsonLd() : []),
+              faqJsonLd(product),
+            ]
           : article
-            ? [articleJsonLd(article), faqJsonLd(article)]
+            ? [
+                articleJsonLd(article),
+                faqJsonLd(article),
+                buildBreadcrumbJsonLd([
+                  { name: "DRAXOR", path: "/" },
+                  { name: "Blog", path: "/blog" },
+                  { name: article.h1, path: `/blog/${article.slug}` },
+                ]),
+              ]
             : null,
     preloadHero: page.kind === "home" ? preload : null,
     extraHead: [
@@ -156,6 +206,9 @@ export function documentMeta(url: string) {
         ? `<meta name="seznam-wmt" content="${seznamVerificationToken()}" />`
         : "",
       analyticsHeadHtml(),
+      page.kind === "srubRedirect"
+        ? `<meta http-equiv="refresh" content="0;url=https://draxor.cz/chaty/" />`
+        : "",
     ]
       .filter(Boolean)
       .join("\n"),
