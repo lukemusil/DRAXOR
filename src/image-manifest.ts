@@ -128,6 +128,98 @@ export const images = {
       }
     ]
   },
+  "heroAframeDesktop": {
+    "width": 2560,
+    "height": 1440,
+    "avif": [
+      {
+        "src": "/images/heroAframeDesktop-1280.avif",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroAframeDesktop-1920.avif",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroAframeDesktop-2560.avif",
+        "width": 2560
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/heroAframeDesktop-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroAframeDesktop-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroAframeDesktop-2560.webp",
+        "width": 2560
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/heroAframeDesktop-1280.jpg",
+        "width": 1280
+      },
+      {
+        "src": "/images/heroAframeDesktop-1920.jpg",
+        "width": 1920
+      },
+      {
+        "src": "/images/heroAframeDesktop-2560.jpg",
+        "width": 2560
+      }
+    ]
+  },
+  "heroAframeMobile": {
+    "width": 1440,
+    "height": 2560,
+    "avif": [
+      {
+        "src": "/images/heroAframeMobile-720.avif",
+        "width": 720
+      },
+      {
+        "src": "/images/heroAframeMobile-1080.avif",
+        "width": 1080
+      },
+      {
+        "src": "/images/heroAframeMobile-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/heroAframeMobile-720.webp",
+        "width": 720
+      },
+      {
+        "src": "/images/heroAframeMobile-1080.webp",
+        "width": 1080
+      },
+      {
+        "src": "/images/heroAframeMobile-1440.webp",
+        "width": 1440
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/heroAframeMobile-720.jpg",
+        "width": 720
+      },
+      {
+        "src": "/images/heroAframeMobile-1080.jpg",
+        "width": 1080
+      },
+      {
+        "src": "/images/heroAframeMobile-1440.jpg",
+        "width": 1440
+      }
+    ]
+  },
   "aframe": {
     "width": 896,
     "height": 1200,
@@ -928,6 +1020,1564 @@ export const images = {
       }
     ]
   },
+  "vizChata25": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizChata25-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata25-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata25-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata25-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata25-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata25-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizChata25-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata25-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata25-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata25-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata25-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata25-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizChata25-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata25-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata25-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata25-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata25-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata25-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizChata40": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizChata40-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata40-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata40-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata40-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata40-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata40-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizChata40-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata40-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata40-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata40-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata40-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata40-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizChata40-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata40-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata40-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata40-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata40-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata40-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizChata60": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizChata60-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata60-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata60-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata60-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata60-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata60-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizChata60-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata60-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata60-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata60-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata60-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata60-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizChata60-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizChata60-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizChata60-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizChata60-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizChata60-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizChata60-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizGaraz": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizGaraz-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizGaraz-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizGaraz-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizGaraz-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizGaraz-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizGaraz-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizGaraz-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizGaraz-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizGaraz-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizGaraz-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizGaraz-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizGaraz-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizGaraz-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizGaraz-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizGaraz-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizGaraz-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizGaraz-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizGaraz-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizStrechy": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizStrechy-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizStrechy-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizStrechy-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizStrechy-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizStrechy-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizStrechy-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizStrechy-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizStrechy-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizStrechy-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizStrechy-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizStrechy-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizStrechy-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizStrechy-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizStrechy-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizStrechy-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizStrechy-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizStrechy-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizStrechy-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizPergoly": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizPergoly-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPergoly-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPergoly-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPergoly-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPergoly-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPergoly-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizPergoly-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPergoly-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPergoly-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPergoly-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPergoly-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPergoly-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizPergoly-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPergoly-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPergoly-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPergoly-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPergoly-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPergoly-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizAltany": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizAltany-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizAltany-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizAltany-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizAltany-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizAltany-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizAltany-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizAltany-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizAltany-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizAltany-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizAltany-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizAltany-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizAltany-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizAltany-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizAltany-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizAltany-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizAltany-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizAltany-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizAltany-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizMarkyzy": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizMarkyzy-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizMarkyzy-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizMarkyzy-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizMarkyzy-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizMarkyzy-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizMarkyzy-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizMarkyzy-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizMarkyzy-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizMarkyzy-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizMarkyzy-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizMarkyzy-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizMarkyzy-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizMarkyzy-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizMarkyzy-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizMarkyzy-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizMarkyzy-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizMarkyzy-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizMarkyzy-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizPanely": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizPanely-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPanely-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPanely-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPanely-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPanely-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPanely-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizPanely-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPanely-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPanely-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPanely-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPanely-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPanely-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizPanely-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPanely-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPanely-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPanely-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPanely-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPanely-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizAkustika": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizAkustika-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizAkustika-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizAkustika-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizAkustika-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizAkustika-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizAkustika-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizAkustika-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizAkustika-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizAkustika-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizAkustika-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizAkustika-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizAkustika-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizAkustika-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizAkustika-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizAkustika-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizAkustika-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizAkustika-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizAkustika-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizStropy": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizStropy-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizStropy-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizStropy-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizStropy-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizStropy-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizStropy-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizStropy-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizStropy-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizStropy-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizStropy-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizStropy-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizStropy-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizStropy-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizStropy-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizStropy-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizStropy-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizStropy-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizStropy-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizPodlahy": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizPodlahy-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPodlahy-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPodlahy-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPodlahy-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPodlahy-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPodlahy-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizPodlahy-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPodlahy-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPodlahy-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPodlahy-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPodlahy-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPodlahy-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizPodlahy-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPodlahy-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPodlahy-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPodlahy-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPodlahy-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPodlahy-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizFasady": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizFasady-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizFasady-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizFasady-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizFasady-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizFasady-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizFasady-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizFasady-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizFasady-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizFasady-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizFasady-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizFasady-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizFasady-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizFasady-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizFasady-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizFasady-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizFasady-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizFasady-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizFasady-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizTerasovaPrkna": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizTerasovaPrkna-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizTerasovaPrkna-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizTerasovaPrkna-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizTerasovaPrkna-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizPloty": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizPloty-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPloty-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPloty-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPloty-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPloty-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPloty-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizPloty-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPloty-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPloty-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPloty-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPloty-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPloty-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizPloty-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizPloty-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizPloty-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizPloty-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizPloty-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizPloty-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizOplechovani": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizOplechovani-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizOplechovani-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizOplechovani-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizOplechovani-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizOplechovani-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizOplechovani-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizOplechovani-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizOplechovani-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizOplechovani-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizOplechovani-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizOplechovani-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizOplechovani-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizOplechovani-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizOplechovani-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizOplechovani-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizOplechovani-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizOplechovani-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizOplechovani-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizZabradli": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizZabradli-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizZabradli-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizZabradli-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizZabradli-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizZabradli-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizZabradli-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizZabradli-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizZabradli-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizZabradli-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizZabradli-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizZabradli-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizZabradli-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizZabradli-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizZabradli-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizZabradli-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizZabradli-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizZabradli-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizZabradli-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizBrany": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizBrany-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizBrany-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizBrany-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizBrany-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizBrany-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizBrany-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizBrany-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizBrany-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizBrany-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizBrany-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizBrany-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizBrany-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizBrany-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizBrany-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizBrany-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizBrany-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizBrany-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizBrany-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
+  "vizKovPergoly": {
+    "width": 1600,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "/images/vizKovPergoly-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/images/vizKovPergoly-768.avif",
+        "width": 768
+      },
+      {
+        "src": "/images/vizKovPergoly-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/images/vizKovPergoly-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizKovPergoly-1440.avif",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizKovPergoly-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/images/vizKovPergoly-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/vizKovPergoly-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/vizKovPergoly-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/images/vizKovPergoly-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizKovPergoly-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizKovPergoly-1600.webp",
+        "width": 1600
+      }
+    ],
+    "jpg": [
+      {
+        "src": "/images/vizKovPergoly-480.jpg",
+        "width": 480
+      },
+      {
+        "src": "/images/vizKovPergoly-768.jpg",
+        "width": 768
+      },
+      {
+        "src": "/images/vizKovPergoly-960.jpg",
+        "width": 960
+      },
+      {
+        "src": "/images/vizKovPergoly-1200.jpg",
+        "width": 1200
+      },
+      {
+        "src": "/images/vizKovPergoly-1440.jpg",
+        "width": 1440
+      },
+      {
+        "src": "/images/vizKovPergoly-1600.jpg",
+        "width": 1600
+      }
+    ]
+  },
   "ig1": {
     "width": 1080,
     "height": 1350,
@@ -1227,98 +2877,6 @@ export const images = {
       {
         "src": "/images/ig/ig5-1200.jpg",
         "width": 1200
-      }
-    ]
-  },
-  "heroAframeDesktop": {
-    "width": 2560,
-    "height": 1440,
-    "avif": [
-      {
-        "src": "/images/heroAframeDesktop-1280.avif",
-        "width": 1280
-      },
-      {
-        "src": "/images/heroAframeDesktop-1920.avif",
-        "width": 1920
-      },
-      {
-        "src": "/images/heroAframeDesktop-2560.avif",
-        "width": 2560
-      }
-    ],
-    "webp": [
-      {
-        "src": "/images/heroAframeDesktop-1280.webp",
-        "width": 1280
-      },
-      {
-        "src": "/images/heroAframeDesktop-1920.webp",
-        "width": 1920
-      },
-      {
-        "src": "/images/heroAframeDesktop-2560.webp",
-        "width": 2560
-      }
-    ],
-    "jpg": [
-      {
-        "src": "/images/heroAframeDesktop-1280.jpg",
-        "width": 1280
-      },
-      {
-        "src": "/images/heroAframeDesktop-1920.jpg",
-        "width": 1920
-      },
-      {
-        "src": "/images/heroAframeDesktop-2560.jpg",
-        "width": 2560
-      }
-    ]
-  },
-  "heroAframeMobile": {
-    "width": 1440,
-    "height": 2560,
-    "avif": [
-      {
-        "src": "/images/heroAframeMobile-720.avif",
-        "width": 720
-      },
-      {
-        "src": "/images/heroAframeMobile-1080.avif",
-        "width": 1080
-      },
-      {
-        "src": "/images/heroAframeMobile-1440.avif",
-        "width": 1440
-      }
-    ],
-    "webp": [
-      {
-        "src": "/images/heroAframeMobile-720.webp",
-        "width": 720
-      },
-      {
-        "src": "/images/heroAframeMobile-1080.webp",
-        "width": 1080
-      },
-      {
-        "src": "/images/heroAframeMobile-1440.webp",
-        "width": 1440
-      }
-    ],
-    "jpg": [
-      {
-        "src": "/images/heroAframeMobile-720.jpg",
-        "width": 720
-      },
-      {
-        "src": "/images/heroAframeMobile-1080.jpg",
-        "width": 1080
-      },
-      {
-        "src": "/images/heroAframeMobile-1440.jpg",
-        "width": 1440
       }
     ]
   }

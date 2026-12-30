@@ -23,9 +23,9 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
     buildingType: "Dřevěná chata s obkladem",
     eyebrow: "Dřevěné chaty",
     gallery: [
-      { image: "chata25", alt: "Chata 25 m² s obkladem z thermowoodových palubek" },
-      { image: "chata40", alt: "Chata 40 m² s obkladem z thermowoodových palubek a krytou terasou" },
-      { image: "chata60", alt: "Chata 60 m² s obkladem z thermowoodových palubek a krytou terasou" },
+      { image: "vizChata25", alt: "Ilustrační vizualizace dřevěné chaty 25 m² s obkladem" },
+      { image: "vizChata40", alt: "Ilustrační vizualizace dřevěné chaty 40 m² s obkladem" },
+      { image: "vizChata60", alt: "Ilustrační vizualizace dřevěné chaty 60 m² s obkladem" },
     ],
   },
   "/a-frame-chata": {
@@ -54,9 +54,9 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
     gallery: [{ image: "pergola", alt: "Hliníková bioklimatická pergola s natáčecími lamelami" }],
   },
   "/altany": {
-    buildingType: "Altán",
+    buildingType: "Altány",
     eyebrow: "Altány",
-    gallery: [],
+    gallery: [{ image: "vizAltany", alt: "Ilustrační vizualizace dřevěného altánu v zahradě" }],
   },
   "/terasy": {
     buildingType: "Terasa",
@@ -64,9 +64,9 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
     gallery: [],
   },
   "/akusticke-panely": {
-    buildingType: "Akustické panely",
+    buildingType: "Akustické dřevěné panely",
     eyebrow: "Interiér",
-    gallery: [{ image: "acoustic", alt: "Dřevěné akustické lamelové panely na akustickém filcu" }],
+    gallery: [{ image: "vizAkustika", alt: "Ilustrační vizualizace akustických dřevěných lamelových panelů" }],
   },
   "/zahradni-prace": {
     buildingType: "Zahradní práce",

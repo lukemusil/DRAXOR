@@ -92,8 +92,12 @@ export const buildingTypes = [
   "Ocelová zábradlí",
   "Brány a vrata",
   "Kovové konstrukce na pergoly",
+  "Zemní vruty",
   "Dřevěné stropy",
   "Dřevěné podlahy",
+  "Pergoly",
+  "Altány",
+  "Akustické dřevěné panely",
   "Jiné",
 ] as const;
 

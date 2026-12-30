@@ -1,4 +1,5 @@
 import type { ImageKey } from "./products";
+import { roofPermitParagraph } from "./assortment";
 
 export type CatalogCategory = "Stavby" | "Exteriér" | "Interiér";
 
@@ -15,17 +16,22 @@ export type CatalogIcon =
   | "gate"
   | "frame"
   | "ceiling"
-  | "floor";
+  | "floor"
+  | "pergola"
+  | "altan"
+  | "acoustic"
+  | "screws";
 
 export type CatalogProduct = {
   id: string;
   title: string;
   description: string;
+  extra?: string;
   category: CatalogCategory;
   buildingType: string;
   icon: CatalogIcon;
   ctaLabel: string;
-  /** Volitelná fotka. Dokud chybí, karta ukáže zlatou ikonu. */
+  href?: string;
   image?: ImageKey;
   imageAlt?: string;
 };
@@ -40,20 +46,52 @@ export const catalogProducts: CatalogProduct[] = [
     title: "Garáž 60 m²",
     description:
       "Garáž o ploše 60 m² vytvoří praktické zázemí u domu nebo chaty pro auto i uložení vybavení. Navrhneme ji podle vašeho pozemku a potřeb.",
+    extra: "Při splnění podmínek stavebního zákona lze tuto stavbu postavit bez stavebního povolení.",
     category: "Stavby",
     buildingType: "Garáž 60 m²",
     icon: "warehouse",
     ctaLabel: "Poptat garáž",
+    image: "vizGaraz",
+    imageAlt: "Ilustrační vizualizace garáže s dřevěným obkladem",
   },
   {
     id: "strechy",
     title: "Střechy",
     description:
       "Opravy střech, výměna krytiny a další úpravy střech domů, chat i garáží. Řešení přizpůsobíme stavu konstrukce a vzhledu vaší stavby.",
+    extra: roofPermitParagraph,
     category: "Exteriér",
     buildingType: "Střechy",
     icon: "house",
     ctaLabel: "Poptat střechy",
+    image: "vizStrechy",
+    imageAlt: "Ilustrační vizualizace hotové střechy z tmavého plechu na drážku",
+  },
+  {
+    id: "pergoly",
+    title: "Pergoly",
+    description:
+      "Pergola na míru k domu, chatě nebo terase. Kryté posezení, které propojí dům se zahradou, navržené podle místa a způsobu užívání.",
+    category: "Exteriér",
+    buildingType: "Pergoly",
+    icon: "pergola",
+    ctaLabel: "Poptat pergolu",
+    href: "/bioklimaticke-pergoly",
+    image: "vizPergoly",
+    imageAlt: "Ilustrační vizualizace dřevěné pergoly u domu",
+  },
+  {
+    id: "altany",
+    title: "Altány",
+    description:
+      "Dřevěný altán na míru jako kryté posezení v zahradě. Tesařská konstrukce a návrh podle pozemku, aby altán seděl k zahradě i k okolním stavbám.",
+    category: "Exteriér",
+    buildingType: "Altány",
+    icon: "altan",
+    ctaLabel: "Poptat altán",
+    href: "/altany",
+    image: "vizAltany",
+    imageAlt: "Ilustrační vizualizace dřevěného altánu v zahradě",
   },
   {
     id: "markyzy-stineni",
@@ -64,6 +102,8 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Markýzy a stínění",
     icon: "blinds",
     ctaLabel: "Poptat markýzy a stínění",
+    image: "vizMarkyzy",
+    imageAlt: "Ilustrační vizualizace markýzy a stínění u domu",
   },
   {
     id: "sendvicove-panely",
@@ -74,6 +114,8 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Sendvičové panely PUR a PIR",
     icon: "layers",
     ctaLabel: "Poptat sendvičové panely",
+    image: "vizPanely",
+    imageAlt: "Ilustrační vizualizace sendvičového panelu s plechem a izolačním jádrem",
   },
   {
     id: "drevene-fasady",
@@ -84,6 +126,8 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Dřevěné fasády a obklady",
     icon: "panels",
     ctaLabel: "Poptat dřevěné fasády",
+    image: "vizFasady",
+    imageAlt: "Ilustrační vizualizace dřevěné fasády se svislými prkny",
   },
   {
     id: "terasova-prkna",
@@ -94,6 +138,9 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Terasová prkna",
     icon: "boards",
     ctaLabel: "Poptat terasová prkna",
+    href: "/terasy",
+    image: "vizTerasovaPrkna",
+    imageAlt: "Ilustrační vizualizace terasy z dřevěných prken",
   },
   {
     id: "drevene-ploty",
@@ -104,6 +151,8 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Dřevěné ploty a brány",
     icon: "fence",
     ctaLabel: "Poptat dřevěné ploty a brány",
+    image: "vizPloty",
+    imageAlt: "Ilustrační vizualizace dřevěného plotu a brány",
   },
   {
     id: "oplechovani",
@@ -114,6 +163,8 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Oplechování",
     icon: "shield",
     ctaLabel: "Poptat oplechování",
+    image: "vizOplechovani",
+    imageAlt: "Ilustrační vizualizace oplechování střechy a detailů stavby",
   },
   {
     id: "ocelova-zabradli",
@@ -124,6 +175,8 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Ocelová zábradlí",
     icon: "rail",
     ctaLabel: "Poptat ocelová zábradlí",
+    image: "vizZabradli",
+    imageAlt: "Ilustrační vizualizace ocelového zábradlí",
   },
   {
     id: "brany-vrata",
@@ -134,6 +187,8 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Brány a vrata",
     icon: "gate",
     ctaLabel: "Poptat brány a vrata",
+    image: "vizBrany",
+    imageAlt: "Ilustrační vizualizace kovové brány a vrat",
   },
   {
     id: "kovove-konstrukce-pergol",
@@ -144,6 +199,31 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Kovové konstrukce na pergoly",
     icon: "frame",
     ctaLabel: "Poptat kovovou konstrukci pergoly",
+    image: "vizKovPergoly",
+    imageAlt: "Ilustrační vizualizace kovové konstrukce pergoly",
+  },
+  {
+    id: "zemni-vruty",
+    title: "Zemní vruty",
+    description:
+      "Zemní vruty jako základ pro chaty, pergoly, terasy, altány i ploty. Řešení navrhneme podle pozemku a stavby.",
+    category: "Exteriér",
+    buildingType: "Zemní vruty",
+    icon: "screws",
+    ctaLabel: "Poptat zemní vruty",
+  },
+  {
+    id: "akusticke-panely",
+    title: "Akustické dřevěné panely",
+    description:
+      "Akustické dřevěné panely do obytného prostoru i do provozovny. Zklidní zvuk v místnosti a zároveň ji obléknou do dřeva. Návrh podle místnosti.",
+    category: "Interiér",
+    buildingType: "Akustické dřevěné panely",
+    icon: "acoustic",
+    ctaLabel: "Poptat akustické panely",
+    href: "/akusticke-panely",
+    image: "vizAkustika",
+    imageAlt: "Ilustrační vizualizace akustických dřevěných lamelových panelů",
   },
   {
     id: "drevene-stropy",
@@ -154,6 +234,8 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Dřevěné stropy",
     icon: "ceiling",
     ctaLabel: "Poptat dřevěné stropy",
+    image: "vizStropy",
+    imageAlt: "Ilustrační vizualizace dřevěného stropu v interiéru",
   },
   {
     id: "drevene-podlahy",
@@ -164,9 +246,15 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Dřevěné podlahy",
     icon: "floor",
     ctaLabel: "Poptat dřevěné podlahy",
+    image: "vizPodlahy",
+    imageAlt: "Ilustrační vizualizace dřevěné podlahy v interiéru",
   },
 ];
 
 export function catalogByCategory(category: CatalogCategory): CatalogProduct[] {
   return catalogProducts.filter((product) => product.category === category);
+}
+
+export function catalogById(id: string): CatalogProduct | undefined {
+  return catalogProducts.find((product) => product.id === id);
 }

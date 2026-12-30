@@ -26,19 +26,17 @@ import { ResponsiveImage } from "./components/ResponsiveImage";
 import { images } from "./image-manifest";
 import { articles } from "./content/articles";
 import { catalogByCategory } from "./content/catalog";
-import { gardenItems } from "./content/garden";
 import { isConversionPath } from "./content/landings";
 import { resolvePage } from "./content/routes";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { BlogArticle, BlogIndex } from "./pages/BlogPages";
 import { ProductPage } from "./pages/ProductPage";
-import { GardenCard, GardenPage } from "./pages/GardenPage";
+import { GardenPage } from "./pages/GardenPage";
 import { GalerieRedirect } from "./pages/GalerieRedirect";
 import { MaterialsPage } from "./pages/MaterialsPage";
 import { ProcessPage } from "./pages/ProcessPage";
 import { InstagramGrid } from "./components/InstagramGrid";
 import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./components/InfiniteCarousel";
-import { InteriorCard, interiorItems } from "./components/InteriorCards";
 import {
   budgetRanges,
   buildingTypes,
@@ -317,10 +315,10 @@ const FeaturedProducts = () => {
               <div>
                 <span className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Exteriér</span>
                 <h3 className="mb-4 font-headline text-3xl font-bold uppercase tracking-tighter text-[#fbf8f5] md:text-4xl">
-                  Terasy, pergoly a další prvky
+                  Exteriér na míru
                 </h3>
                 <p className="max-w-3xl text-base font-light leading-relaxed text-[#b8aea2] md:text-lg">
-                  Terasy kolem bazénu, bioklimatické pergoly a další prvky k domu, chatě i zahradě. Cena je podle zakázky.
+                  Střechy, pergoly, altány a další prvky k domu, chatě i zahradě. Cena na zakázku.
                 </p>
               </div>
               <CarouselNav
@@ -329,20 +327,15 @@ const FeaturedProducts = () => {
               />
             </div>
             <InfiniteCarousel ref={gardenCarouselRef} label="Exteriér" gapClassName="gap-8" gap="2rem">
-              {gardenItems.map((item) => (
-                <div key={item.id} className="h-full">
-                  <GardenCard item={item} imageSizes="(min-width: 768px) 42vw, 86vw" eager />
-                </div>
-              ))}
               {exteriorCatalog.map((item) => (
                 <div key={item.id} className="h-full">
-                  <CatalogCard item={item} eager />
+                  <CatalogCard item={item} />
                 </div>
               ))}
             </InfiniteCarousel>
             <p className="mt-8">
               <a href={pageHref("/zahrada")} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
-                Celý Exteriér (altány, zahradní architektura a práce) →
+                Celý Exteriér →
               </a>
             </p>
           </div>
@@ -357,7 +350,7 @@ const FeaturedProducts = () => {
                   Strop, podlaha a akustika
                 </h3>
                 <p className="max-w-3xl text-base font-light leading-relaxed text-[#b8aea2] md:text-lg">
-                  Dřevěný strop a podlaha z masivu a akustické panely na míru. Cena je podle zakázky.
+                  Akustické dřevěné panely, dřevěné stropy a dřevěné podlahy. Cena na zakázku.
                 </p>
               </div>
               <CarouselNav
@@ -366,14 +359,9 @@ const FeaturedProducts = () => {
               />
             </div>
             <InfiniteCarousel ref={interiorCarouselRef} label="Interiér" gapClassName="gap-8" gap="2rem">
-              {interiorItems.map((item) => (
-                <div key={item.id} className="h-full">
-                  <InteriorCard item={item} eager />
-                </div>
-              ))}
               {interiorCatalog.map((item) => (
                 <div key={item.id} className="h-full">
-                  <CatalogCard item={item} eager />
+                  <CatalogCard item={item} />
                 </div>
               ))}
             </InfiniteCarousel>
