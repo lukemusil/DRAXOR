@@ -37,17 +37,23 @@ const catalogIcons: Record<CatalogIcon, LucideIcon> = {
 export function CatalogCard({
   item,
   eager = false,
+  layout = "catalog",
 }: {
   item: CatalogProduct;
   eager?: boolean;
+  layout?: "catalog" | "stavby";
 }) {
   const href = catalogInquiryHref(item.buildingType);
   const Icon = catalogIcons[item.icon];
   const photo = item.image ? images[item.image] : null;
+  const stavby = layout === "stavby";
 
   return (
     <article className="group flex h-full flex-col border border-[#221c16] bg-[#0c0c0c]" data-catalog-card={item.id}>
-      <a href={href} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
+      <a
+        href={href}
+        className={`relative block overflow-hidden border-b border-[#221c16] ${stavby ? "aspect-[4/3]" : "aspect-[4/5]"}`}
+      >
         {photo ? (
           <ResponsiveImage
             image={photo}
@@ -68,15 +74,23 @@ export function CatalogCard({
           {item.category}
         </span>
       </a>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="mb-2 font-headline text-xl font-bold uppercase tracking-tight text-[#fbf8f5] transition-colors group-hover:text-[#d8a876]">
+      <div className={`flex flex-1 flex-col ${stavby ? "p-6" : "p-5"}`}>
+        <h3
+          className={`font-headline font-bold uppercase tracking-tight text-[#fbf8f5] transition-colors group-hover:text-[#d8a876] ${
+            stavby ? "mt-3 text-2xl" : "mb-2 text-xl"
+          }`}
+        >
           <a href={href}>{item.title}</a>
         </h3>
-        <p className="mb-2 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
-        <p className="mb-4 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">{item.description}</p>
+        <p className={`font-semibold text-[#d8a876] ${stavby ? "mt-3 text-sm" : "mb-2 text-sm"}`}>Cena na zakázku</p>
+        <p className={`flex-grow text-sm font-light leading-relaxed text-[#b8aea2] ${stavby ? "mt-3" : "mb-4"}`}>
+          {item.description}
+        </p>
         <a
           href={href}
-          className="mt-4 inline-flex items-center justify-center bg-[#c59b6d] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
+          className={`inline-flex items-center justify-center bg-[#c59b6d] text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876] ${
+            stavby ? "mt-5 px-5 py-3" : "mt-4 px-4 py-3"
+          }`}
         >
           {item.ctaLabel}
         </a>

@@ -271,8 +271,6 @@ const FeaturedProducts = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const gardenCarouselRef = useRef<InfiniteCarouselHandle>(null);
   const interiorCarouselRef = useRef<InfiniteCarouselHandle>(null);
-  const stavbyCatalogRef = useRef<InfiniteCarouselHandle>(null);
-  const stavbyCatalog = catalogByCategory("Stavby");
   const exteriorCatalog = catalogByCategory("Exteriér");
   const interiorCatalog = catalogByCategory("Interiér");
   const categories = [
@@ -310,36 +308,7 @@ const FeaturedProducts = () => {
           </div>
         </div>
 
-        {(selectedCategory === "all" || selectedCategory === "Stavby") && (
-          <>
-            <CabinOffers placement="home" />
-            {stavbyCatalog.length > 0 && (
-              <div className="mt-4">
-                {stavbyCatalog.length === 1 ? (
-                  <div className="catalog-single-card">
-                    <CatalogCard item={stavbyCatalog[0]} eager />
-                  </div>
-                ) : (
-                  <>
-                    <div className="mb-8 flex justify-end">
-                      <CarouselNav
-                        onPrev={() => stavbyCatalogRef.current?.prev()}
-                        onNext={() => stavbyCatalogRef.current?.next()}
-                      />
-                    </div>
-                    <InfiniteCarousel ref={stavbyCatalogRef} label="Další stavby" gapClassName="gap-6" gap="1.5rem">
-                      {stavbyCatalog.map((item) => (
-                        <div key={item.id} className="h-full">
-                          <CatalogCard item={item} eager />
-                        </div>
-                      ))}
-                    </InfiniteCarousel>
-                  </>
-                )}
-              </div>
-            )}
-          </>
-        )}
+        {(selectedCategory === "all" || selectedCategory === "Stavby") && <CabinOffers placement="home" />}
 
         {(selectedCategory === "all" || selectedCategory === "Exteriér") && (
           <div className={selectedCategory === "all" ? "mt-16 border-t border-[#1f1914] pt-12" : ""} id="zahrada">

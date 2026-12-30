@@ -402,6 +402,14 @@ if (!home.includes("Chata 60 m²") || !home.includes("od 1 500 000 Kč")) {
   console.error("Úvod má ukazovat všechny tři orientační příklady chat včetně 60 m².");
   process.exit(1);
 }
+if (!home.includes("Garáž 60 m²") || !home.includes("Poptat garáž") || home.includes("Další stavby")) {
+  console.error("Úvodní kategorie Stavby má mít garáž ve stejném posuvu jako chaty, bez další sekce.");
+  process.exit(1);
+}
+if (chaty.includes("Garáž 60 m²") || chaty.includes("Poptat garáž")) {
+  console.error("Stránka /chaty nemá obsahovat garáž.");
+  process.exit(1);
+}
 if (home.includes("s DPH") || home.includes("bez DPH") || home.includes("highPrice")) {
   console.error("Úvod nesmí uvádět DPH ani horní cenu chat.");
   process.exit(1);
