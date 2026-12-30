@@ -12,10 +12,15 @@ import {
   Rows3,
   Shield,
   Warehouse,
+  TreePine,
+  House as PergolaIcon,
+  AudioLines,
+  Drill,
   type LucideIcon,
 } from "lucide-react";
 import { catalogInquiryHref, type CatalogIcon, type CatalogProduct } from "../content/catalog";
 import { images } from "../image-manifest";
+import { IllustrationBadge } from "./IllustrationBadge";
 import { ResponsiveImage } from "./ResponsiveImage";
 
 const catalogIcons: Record<CatalogIcon, LucideIcon> = {
@@ -32,6 +37,10 @@ const catalogIcons: Record<CatalogIcon, LucideIcon> = {
   frame: Frame,
   ceiling: Columns3,
   floor: Rows3,
+  pergola: PergolaIcon,
+  altan: TreePine,
+  acoustic: AudioLines,
+  screws: Drill,
 };
 
 export function CatalogCard({
@@ -43,7 +52,8 @@ export function CatalogCard({
   eager?: boolean;
   layout?: "catalog" | "stavby";
 }) {
-  const href = catalogInquiryHref(item.buildingType);
+  const inquiryHref = catalogInquiryHref(item.buildingType);
+  const detailsHref = item.href ?? inquiryHref;
   const Icon = catalogIcons[item.icon];
   const photo = item.image ? images[item.image] : null;
   const stavby = layout === "stavby";
@@ -51,7 +61,7 @@ export function CatalogCard({
   return (
     <article className="group flex h-full flex-col border border-[#221c16] bg-[#0c0c0c]" data-catalog-card={item.id}>
       <a
-        href={href}
+        href={detailsHref}
         className={`relative block overflow-hidden border-b border-[#221c16] ${stavby ? "aspect-[4/3]" : "aspect-[4/5]"}`}
       >
         {photo ? (
@@ -73,6 +83,7 @@ export function CatalogCard({
         <span className="absolute top-5 left-5 border border-[#c59b6d]/30 bg-black/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#ecd7be]">
           {item.category}
         </span>
+        {photo && <IllustrationBadge className="absolute bottom-5 left-5" />}
       </a>
       <div className={`flex flex-1 flex-col ${stavby ? "p-6" : "p-5"}`}>
         <h3
@@ -80,14 +91,14 @@ export function CatalogCard({
             stavby ? "mt-3 text-2xl" : "mb-2 text-xl"
           }`}
         >
-          <a href={href}>{item.title}</a>
+          <a href={detailsHref}>{item.title}</a>
         </h3>
         <p className={`font-semibold text-[#d8a876] ${stavby ? "mt-3 text-sm" : "mb-2 text-sm"}`}>Cena na zakázku</p>
-        <p className={`flex-grow text-sm font-light leading-relaxed text-[#b8aea2] ${stavby ? "mt-3" : "mb-4"}`}>
-          {item.description}
-        </p>
+        <p className={`text-sm font-light leading-relaxed text-[#b8aea2] ${stavby ? "mt-3" : "mb-3"}`}>{item.description}</p>
+        {item.extra && <p className="mt-3 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">{item.extra}</p>}
+        {!item.extra && <div className="flex-grow" />}
         <a
-          href={href}
+          href={inquiryHref}
           className={`inline-flex items-center justify-center bg-[#c59b6d] text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876] ${
             stavby ? "mt-5 px-5 py-3" : "mt-4 px-4 py-3"
           }`}

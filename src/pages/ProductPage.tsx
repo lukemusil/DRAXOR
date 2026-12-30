@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { CabinOffers } from "../components/CabinOffers";
+import { CatalogCard } from "../components/CatalogCard";
+import { catalogByCategory, catalogById } from "../content/catalog";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { articlesForProduct } from "../content/articles";
 import { cabinsPath } from "../content/cabins";
@@ -120,6 +122,45 @@ export function ProductPage({ product }: { product: ProductPageData }) {
             <Blocks blocks={product.lead} inquiryHref={inquiryHref} />
           </div>
         </>
+      )}
+
+      {(product.path === "/a-frame-chata" || product.path === "/srub" || product.path === "/drevostavby") && (
+        <div className="container mx-auto px-6 mt-16">
+          <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] mb-6">
+            Dřevěné chaty s obkladem
+          </h2>
+          <p className="mb-8 max-w-3xl text-sm font-light leading-relaxed text-[#d6cec3]">
+            Aktuální nabídka staveb je na stránce chat. Rozměry 25 m², 40 m² a 60 m² jsou orientační příklady.
+          </p>
+          <a href="/chaty" className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+            Dřevěné chaty s obkladem →
+          </a>
+        </div>
+      )}
+
+      {product.path === "/altany" && catalogById("altany") && (
+        <div className="container mx-auto px-6 mt-16 max-w-xl">
+          <CatalogCard item={catalogById("altany")!} />
+        </div>
+      )}
+
+      {product.path === "/akusticke-panely" && catalogById("akusticke-panely") && (
+        <div className="container mx-auto px-6 mt-16 max-w-xl">
+          <CatalogCard item={catalogById("akusticke-panely")!} />
+        </div>
+      )}
+
+      {product.path === "/zahradni-prace" && (
+        <div className="container mx-auto px-6 mt-16">
+          <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] mb-6">Exteriér</h2>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {catalogByCategory("Exteriér").map((item) => (
+              <div key={item.id} className="h-full">
+                <CatalogCard item={item} />
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
       {product.gallery.length > 0 && (

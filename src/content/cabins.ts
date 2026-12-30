@@ -1,15 +1,12 @@
 import { images } from "../image-manifest";
 import { siteConfig } from "../site.config";
+import { cabinPermitSentence, cabinPriceVariants } from "./assortment";
 import type { ImageKey } from "./products";
 
-/**
- * Schválené orientační ceny od pro dřevěné chaty s obkladem.
- * Na webu jen „od“, bez horní ceny, bez rozmezí a bez údaje o DPH.
- */
 export const cabinsPath = "/chaty";
 
 export const cabinPriceNote =
-  "Uvedené ceny jsou orientační ceny od. Platí pro základní provedení, bez základové desky a základů. Přesnou cenu spočítáme podle materiálů, provedení a vašeho pozemku.";
+  "Uvedené ceny platí pro základní provedení, bez základové desky a základů, a pro celoroční provedení na klíč bez základů a kuchyňské linky. Přesnou cenu spočítáme podle materiálů, provedení a vašeho pozemku.";
 
 export type CabinOffer = {
   anchor: string;
@@ -17,8 +14,12 @@ export type CabinOffer = {
   area: string;
   use: string;
   description: string;
+  permit: string;
   priceCzk: number;
   priceLabel: string;
+  basicPrice: string;
+  yearRoundPrice: string;
+  yearRoundCzk: number;
   image: ImageKey;
   imageAlt: string;
 };
@@ -28,54 +29,54 @@ function cabinPriceLabel(amount: number): string {
   return `od ${grouped} Kč`;
 }
 
-const approvedPrices = [
-  [625000, "od 625 000 Kč"],
-  [1000000, "od 1 000 000 Kč"],
-  [1500000, "od 1 500 000 Kč"],
-] as const;
-
-for (const [amount, label] of approvedPrices) {
-  if (cabinPriceLabel(amount) !== label) {
-    throw new Error(`Cena ${amount} neodpovídá schválenému znění „${label}“.`);
-  }
-}
-
 export const cabinOffers: CabinOffer[] = [
   {
     anchor: "chata-25",
-    title: "Chata 25 m²",
+    title: "Dřevěná chata 25 m²",
     area: "25 m²",
     use: "Orientační příklad",
     description:
-      "Příklad menšího rozměru kolem 25 m². Rámová konstrukce two-by-four a dřevěný obklad Thermowood. Půdorys i dispozici upravíme podle pozemku.",
+      "Dřevěná chata s obkladem o ploše 25 m² nabízí útulné zázemí na víkendy i delší pobyty. Dispozici i vzhled obkladu navrhneme na míru vašemu pozemku.",
+    permit: cabinPermitSentence,
     priceCzk: 625000,
     priceLabel: cabinPriceLabel(625000),
-    image: "chata25",
-    imageAlt: "Chata 25 m² s rámovou konstrukcí a obkladem z thermowoodových palubek",
+    basicPrice: cabinPriceVariants["chata-25"].basic,
+    yearRoundPrice: cabinPriceVariants["chata-25"].yearRound,
+    yearRoundCzk: cabinPriceVariants["chata-25"].yearRoundCzk,
+    image: "vizChata25",
+    imageAlt: "Ilustrační vizualizace dřevěné chaty 25 m² s obkladem",
   },
   {
     anchor: "chata-40",
-    title: "Chata 40 m²",
+    title: "Dřevěná chata 40 m²",
     area: "40 m²",
     use: "Orientační příklad",
     description:
-      "Příklad rozměru kolem 40 m². Stejná rámová konstrukce two-by-four a dřevěný obklad Thermowood, s půdorysem podle pozemku.",
+      "Dřevěná chata s obkladem o ploše 40 m² poskytne víc prostoru pro rodinu i hosty. Vnitřní uspořádání a obklad přizpůsobíme vašim představám.",
+    permit: cabinPermitSentence,
     priceCzk: 1000000,
     priceLabel: cabinPriceLabel(1000000),
-    image: "chata40",
-    imageAlt: "Chata 40 m² s rámovou konstrukcí, obkladem z thermowoodových palubek a krytou terasou",
+    basicPrice: cabinPriceVariants["chata-40"].basic,
+    yearRoundPrice: cabinPriceVariants["chata-40"].yearRound,
+    yearRoundCzk: cabinPriceVariants["chata-40"].yearRoundCzk,
+    image: "vizChata40",
+    imageAlt: "Ilustrační vizualizace dřevěné chaty 40 m² s obkladem",
   },
   {
     anchor: "chata-60",
-    title: "Chata 60 m²",
+    title: "Dřevěná chata 60 m²",
     area: "60 m²",
     use: "Orientační příklad",
     description:
-      "Příklad rozměru kolem 60 m². Větší i menší chatu postavíme v rámové konstrukci two-by-four s dřevěným obkladem Thermowood, podle pozemku.",
+      "Prostorná dřevěná chata s obkladem o ploše 60 m² je vhodná pro pohodlnou rodinnou rekreaci. Půdorys i provedení navrhneme podle toho, jak chcete chatu využívat.",
+    permit: cabinPermitSentence,
     priceCzk: 1500000,
     priceLabel: cabinPriceLabel(1500000),
-    image: "chata60",
-    imageAlt: "Chata 60 m² s rámovou konstrukcí, obkladem z thermowoodových palubek a krytou terasou",
+    basicPrice: cabinPriceVariants["chata-60"].basic,
+    yearRoundPrice: cabinPriceVariants["chata-60"].yearRound,
+    yearRoundCzk: cabinPriceVariants["chata-60"].yearRoundCzk,
+    image: "vizChata60",
+    imageAlt: "Ilustrační vizualizace dřevěné chaty 60 m² s obkladem",
   },
 ];
 
@@ -85,7 +86,6 @@ function cabinImageUrl(image: ImageKey): string {
   return `${siteConfig.siteUrl}${src}`;
 }
 
-/** Product + Offer pro orientační příklady rozměrů chaty. Bez adresy, bez horní ceny. */
 export function buildCabinProductsJsonLd(): Record<string, unknown>[] {
   return cabinOffers.map((cabin) => {
     const url = `${siteConfig.siteUrl}${cabinsPath}#${cabin.anchor}`;
@@ -98,14 +98,25 @@ export function buildCabinProductsJsonLd(): Record<string, unknown>[] {
       image: cabinImageUrl(cabin.image),
       brand: { "@type": "Brand", name: "DRAXOR" },
       areaServed: ["Brno a okolí", { "@type": "AdministrativeArea", name: "Jihomoravský kraj" }],
-      offers: {
-        "@type": "Offer",
-        url,
-        priceCurrency: "CZK",
-        price: cabin.priceCzk,
-        lowPrice: cabin.priceCzk,
-        availability: "https://schema.org/InStock",
-      },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Základní provedení",
+          url,
+          priceCurrency: "CZK",
+          price: cabin.priceCzk,
+          lowPrice: cabin.priceCzk,
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          name: "Celoroční provedení na klíč",
+          url,
+          priceCurrency: "CZK",
+          price: cabin.yearRoundCzk,
+          availability: "https://schema.org/InStock",
+        },
+      ],
     };
   });
 }

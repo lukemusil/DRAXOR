@@ -2,6 +2,9 @@ import { ArrowRight } from "lucide-react";
 import { InquiryForm } from "../components/InquiryForm";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { StickyInquiryBar } from "../components/StickyInquiryBar";
+import { catalogByCategory } from "../content/catalog";
+import { CatalogCard } from "../components/CatalogCard";
+import { IllustrationBadge } from "../components/IllustrationBadge";
 import { gardenItems, type GardenItem } from "../content/garden";
 import { gardenLanding } from "../content/landings";
 import { images } from "../image-manifest";
@@ -107,7 +110,7 @@ export function GardenPage() {
                 </a>
               </div>
             </div>
-            <figure className="border border-[#221c16] bg-[#0c0c0c]">
+            <figure className="relative border border-[#221c16] bg-[#0c0c0c]">
               <ResponsiveImage
                 image={images[gardenLanding.hero.image]}
                 alt={gardenLanding.hero.alt}
@@ -116,23 +119,24 @@ export function GardenPage() {
                 decoding="sync"
                 className="aspect-[4/3] w-full object-cover"
               />
+              <IllustrationBadge className="absolute bottom-5 left-5" />
             </figure>
           </div>
         </section>
 
         <section className="container mx-auto mt-16 px-6">
-          <h2 className="mb-8 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">Služby</h2>
-          <GardenCards
-            items={gardenItems.map((item) => ({
-              ...item,
-              ctaHref: "#poptavka",
-              ctaLabel: gardenLanding.primaryCta,
-            }))}
-          />
+          <h2 className="mb-8 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">Exteriér</h2>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {catalogByCategory("Exteriér").map((item) => (
+              <div key={item.id} className="h-full">
+                <CatalogCard item={item} />
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="container mx-auto mt-16 px-6">
-          <h2 className="mb-8 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">Fotky realizací</h2>
+          <h2 className="mb-8 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">Ilustrační vizualizace</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {gardenLanding.photos.map((item) => (
               <figure key={item.alt} className="overflow-hidden border border-[#221c16] bg-[#0c0c0c]">

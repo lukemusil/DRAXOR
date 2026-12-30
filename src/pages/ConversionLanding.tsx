@@ -3,6 +3,10 @@ import { ResponsiveImage } from "../components/ResponsiveImage";
 import { StickyInquiryBar } from "../components/StickyInquiryBar";
 import { articlesForProduct } from "../content/articles";
 import { cabinOffers, cabinPriceNote } from "../content/cabins";
+import { catalogById } from "../content/catalog";
+import { CatalogCard } from "../components/CatalogCard";
+import { CabinPermitNote } from "../components/CabinPermitNote";
+import { IllustrationBadge } from "../components/IllustrationBadge";
 import {
   pergolaPlacements,
   processSteps,
@@ -12,11 +16,6 @@ import {
 import { images } from "../image-manifest";
 import { siteConfig } from "../site.config";
 
-const cabinCardCopy: Record<string, string> = {
-  "chata-25": "Orientační příklad menšího rozměru. Rozměr i dispozici upravíme.",
-  "chata-40": "Orientační příklad. Není to pevný model.",
-  "chata-60": "Orientační příklad většího rozměru. Větší i menší chatu postavíme na zakázku.",
-};
 
 function HeroCtas({ primaryCta }: { primaryCta: string }) {
   return (
@@ -53,13 +52,14 @@ function CabinSizeCards() {
             id={cabin.anchor}
             className="flex h-full flex-col border border-[#221c16] bg-[#0c0c0c] scroll-mt-28"
           >
-            <div className="border-b border-[#221c16]">
+            <div className="relative border-b border-[#221c16]">
               <ResponsiveImage
                 image={images[cabin.image]}
                 alt={cabin.imageAlt}
                 sizes="(min-width: 768px) 33vw, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />
+              <IllustrationBadge className="absolute bottom-5 left-5" />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <p className="text-[10px] font-semibold uppercase tracking-widest text-[#d8a876]">
@@ -70,13 +70,12 @@ function CabinSizeCards() {
               <h3 className="mt-3 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">
                 {cabin.title}
               </h3>
-              <p className="mt-3 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">
-                {cabinCardCopy[cabin.anchor]}
-              </p>
-              <p className="mt-6 border-t border-[#221c16] pt-4 text-3xl font-bold tracking-tight text-[#d8a876]">
-                {cabin.priceLabel}
-              </p>
-              <p className="mt-2 text-xs font-light text-[#8f8274]">bez základů</p>
+              <p className="mt-3 text-sm font-light leading-relaxed text-[#b8aea2]">{cabin.description}</p>
+              <p className="mt-3 flex-grow text-sm font-light leading-relaxed text-[#b8aea2]">{cabin.permit}</p>
+              <div className="mt-6 space-y-2 border-t border-[#221c16] pt-4 text-sm font-semibold leading-relaxed text-[#d8a876]">
+                <p>{cabin.basicPrice}</p>
+                <p>{cabin.yearRoundPrice}</p>
+              </div>
               <a
                 href="#poptavka"
                 className="mt-5 inline-flex items-center justify-center bg-[#c59b6d] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
@@ -87,6 +86,7 @@ function CabinSizeCards() {
           </article>
         ))}
       </div>
+      <CabinPermitNote />
     </div>
   );
 }
@@ -152,6 +152,7 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
               />
               <figcaption className="border-t border-[#221c16] px-4 py-3 text-xs font-light text-[#b8aea2]">
                 {landing.hero.caption}
+                {landing.hero.caption.includes("Ilustrační") ? "" : " Ilustrační vizualizace."}
               </figcaption>
             </figure>
           </div>
@@ -174,8 +175,17 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
             {landing.variantTitle}
           </h2>
           {landing.path === "/chaty" && <CabinSizeCards />}
-          {landing.path === "/terasy" && <TerraceComparison />}
-          {landing.path === "/bioklimaticke-pergoly" && <PergolaPlacements />}
+          {landing.path === "/terasy" && catalogById("terasova-prkna") && (
+            <div className="max-w-xl">
+              <CatalogCard item={catalogById("terasova-prkna")!} />
+            </div>
+          )}
+          {landing.path === "/bioklimaticke-pergoly" && (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {catalogById("pergoly") && <CatalogCard item={catalogById("pergoly")!} />}
+              {catalogById("kovove-konstrukce-pergol") && <CatalogCard item={catalogById("kovove-konstrukce-pergol")!} />}
+            </div>
+          )}
         </section>
 
         <section className="container mx-auto mt-16 px-6">

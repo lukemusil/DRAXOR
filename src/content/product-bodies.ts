@@ -19,7 +19,7 @@ export const productCopy: ProductCopy[] = [
   {
     "path": "/chaty",
     "title": "Dřevěné chaty s obkladem | Brno a okolí | DRAXOR",
-    "description": "Stavíme jakoukoliv dřevěnou chatu na zakázku v Brně a okolí. Orientační příklady rozměrů: 25 m² od 625 000 Kč, 40 m² od 1 000 000 Kč a 60 m² od 1 500 000 Kč.",
+    "description": "Stavíme jakoukoliv dřevěnou chatu na zakázku v Brně a okolí. Orientační příklady rozměrů: 25 m², 40 m² a 60 m², se základním i celoročním provedením.",
     "h1": "Dřevěná chata na míru od 625 000 Kč",
     "lead": [
       {
@@ -91,7 +91,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "q": "Potřebuji povolení?",
-        "a": "Záleží na velikosti, účelu stavby a pozemku. Než začnete plánovat termín, ověřte podmínky na stavebním úřadu."
+        "a": "Při splnění podmínek stavebního zákona lze tuto stavbu postavit bez stavebního povolení. Podrobnosti jsou v části Podmínky k chatám a garáži."
       }
     ],
     "closing": [
@@ -557,7 +557,7 @@ export const productCopy: ProductCopy[] = [
     "lead": [
       {
         "t": "p",
-        "text": "Altán je místo, kde se na zahradě odehrává život: grilování s přáteli, rodinné oslavy, ranní káva i letní večery, kdy se nechce domů. Navrhujeme a stavíme dřevěné altány na míru, poctivou tesařskou prací a s důrazem na design. Pro zahrady v Brně a po celém Jihomoravském kraji."
+        "text": "Dřevěný altán na míru jako kryté posezení v zahradě. Tesařská konstrukce a návrh podle pozemku, aby altán seděl k zahradě i k okolním stavbám."
       },
       {
         "t": "h2",
@@ -795,7 +795,7 @@ export const productCopy: ProductCopy[] = [
     "lead": [
       {
         "t": "p",
-        "text": "Znáte místnosti, kde se hlas odráží od stěn, hovor u stolu splývá a hudba zní ostře? Dřevěné akustické panely tohle umí zklidnit a zároveň promění stěnu v nejhezčí prvek celého interiéru. Navrhujeme a montujeme akustické lamelové panely na míru v Brně a v celém Jihomoravském kraji."
+        "text": "Akustické dřevěné panely do obytného prostoru i do provozovny. Zklidní zvuk v místnosti a zároveň ji obléknou do dřeva. Návrh podle místnosti."
       },
       {
         "t": "h2",
