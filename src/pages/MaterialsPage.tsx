@@ -9,7 +9,7 @@ const materials = [
   },
   {
     title: "Hliník a kovové střechy",
-    desc: "Bioklimatické pergoly, falcované plechové krytiny a nosné ocelové prvky. Odolnost vůči počasí s nízkou údržbou.",
+    desc: "Bioklimatické pergoly, falcované plechové krytiny a nosné ocelové prvky. Dobře odolávají počasí a nepotřebují velkou údržbu.",
     img: images.pergola,
   },
   {

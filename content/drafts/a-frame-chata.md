@@ -12,7 +12,7 @@ A-frame chatu poznáte na první pohled: strmá sedlová střecha sahající té
 
 ## Co nabízí A-frame chata Alpin
 
-Alpin je ikonická architektura na kompaktní ploše kolem 50 m². Do malého půdorysu jsme vtěsnali všechno, co dělá z chaty místo, kam se chcete vracet:
+Alpin má typický tvar áčkové chaty a kompaktní plochu kolem 50 m². Do malého půdorysu jsme dostali všechno, kvůli čemu se na chatu rádi vracíte:
 
 - **Štítové prosklení**, které do interiéru pustí světlo a z obýváku udělá vyhlídku do krajiny.
 - **Obytné podkroví** pod vrcholem střechy, ideální na spaní nebo klidnou pracovnu.
@@ -23,7 +23,7 @@ Alpin se hodí jako rekreační chata na vlastním pozemku, jako zázemí pro mo
 
 ## Design a řemeslo na prvním místě
 
-Dobrá chata není jen střecha nad hlavou. Má mít správné proporce, poctivé materiály a čisté detaily, které vydrží. Proto ke každé A-frame chatě připravujeme individuální 3D návrh podle vašich představ a konkrétního pozemku. Ještě před stavbou tak přesně uvidíte, jak bude chata vypadat, kam bude mířit prosklený štít a jak se usadí do terénu.
+Dobrá chata není jen střecha nad hlavou. Má mít správné proporce, poctivé materiály a čisté detaily, které vydrží. Proto ke každé A-frame chatě připravujeme 3D návrh podle vašich představ a konkrétního pozemku. Ještě před stavbou tak přesně uvidíte, jak bude chata vypadat, kam bude koukat prosklený štít a jak si sedne do terénu.
 
 Kombinujeme moderní technologie CNC s tradičními tesařskými a truhlářskými postupy. Díky tomu sedí spoje přesně a dřevo vynikne tak, jak má.
 

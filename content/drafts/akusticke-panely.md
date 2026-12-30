@@ -14,7 +14,7 @@ Znáte místnosti, kde se hlas odráží od stěn, hovor u stolu splývá a hudb
 
 Akustický panel tvoří dřevěné lamely osazené na akustickém filcu. Lamely a podklad za nimi pohltí část zvuku, který by se jinak odrážel od tvrdých povrchů, jako jsou holé zdi, okna nebo dlažba. Místnost pak zní klidněji, řeč je srozumitelnější a dozvuk kratší.
 
-Je dobré vědět, co panely umí a co ne. Zlepšují akustiku uvnitř místnosti. Nejsou to zvuková izolace proti hluku od sousedů nebo z ulice.
+Je dobré vědět, co panely umí a co ne. Zlepšují akustiku uvnitř místnosti. Jako zvuková izolace proti hluku od sousedů nebo z ulice ale neslouží.
 
 ## Kde se akustické panely hodí
 
@@ -25,7 +25,7 @@ Je dobré vědět, co panely umí a co ne. Zlepšují akustiku uvnitř místnost
 
 ## Krása dřeva v interiéru
 
-Akustické panely nejsou jen technické řešení. Svislé dřevěné lamely dávají stěně rytmus, hloubku a teplo, které jiný materiál nenabídne. Nabízíme například dubové lamely a kartáčované povrchy, které zvýrazní přirozenou texturu a kresbu dřeva.
+Akustické panely nejsou jen technická věc. Svislé dřevěné lamely dávají stěně rytmus, hloubku a teplo dřeva. Nabízíme například dubové lamely a kartáčované povrchy, které zvýrazní přirozenou texturu a kresbu dřeva.
 
 Dřevinu, povrchovou úpravu, barvu filcu, rozteč i směr lamel volíme individuálně podle vašeho interiéru. Sladíme je s podlahou, nábytkem nebo stropem tak, aby panely do prostoru přirozeně zapadly. Ještě před výrobou vám připravíme vizualizaci, abyste přesně věděli, jak bude stěna vypadat.
 
@@ -56,7 +56,7 @@ Nemusíte. Často stačí obložit jen část plochy, typicky naproti tvrdým po
 Pohledovou vrstvu tvoří dřevěné lamely, nabízíme například dub. Dřevinu, povrch i barvu vybereme individuálně podle interiéru a světla v místnosti.
 
 ### Dají se panely namontovat i na strop?
-Možnosti montáže, ať na stěnu, nebo na strop, posoudíme podle projektu a prostoru. Rádi vám je ukážeme při konzultaci.
+Montáž na stěnu i na strop posoudíme podle projektu a prostoru. Možnosti vám rádi ukážeme při konzultaci.
 
 ### Jak se o akustické panely starat?
 Stačí je občas opatrně oprášit nebo vysát s měkkým kartáčovým nástavcem. Při předání vám vysvětlíme, jak pečovat o konkrétní povrch.

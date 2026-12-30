@@ -169,7 +169,7 @@ export function documentMeta(url: string) {
                   },
                   {
                     q: "Dřevo, hliník, nebo kovová konstrukce?",
-                    a: "Dřevěná pergola, hliníková bioklimatická pergola i kovová konstrukce mají jiné provedení. Porovnáme je podle místa a podle toho, jak má pergola sloužit.",
+                    a: "Dřevěná pergola, hliníková bioklimatická pergola i kovová konstrukce se liší provedením. Porovnáme je podle místa a podle toho, jak má pergola sloužit.",
                   },
                   {
                     q: "Co poslat do poptávky?",

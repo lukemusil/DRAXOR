@@ -8,7 +8,7 @@
 
 # Moderní dřevostavby na míru – Brno a jižní Morava
 
-Dřevostavba může být krásná, úsporná a postavená s precizností, kterou je vidět i cítit. Stavíme zakázkové nízkoenergetické dřevostavby s čistou architekturou: falcovanou střechou, modřínovou fasádou a velkoformátovým prosklením. Pro klienty v Brně a v celém Jihomoravském kraji.
+Dřevostavba může být krásná, úsporná a poctivě, přesně postavená. Stavíme na zakázku nízkoenergetické dřevostavby s čistou architekturou: falcovanou střechou, modřínovou fasádou a velkoformátovým prosklením. Pro klienty v Brně a v celém Jihomoravském kraji.
 
 ## Dřevostavba podle vás, ne z katalogu
 
@@ -25,7 +25,7 @@ Dřevostavby stavíme panelovou technologií. Stěnové panely připravíme pře
 
 ## Kvalita, která se schovává ve stěnách
 
-O tom, jak se v dřevostavbě bude žít, nerozhoduje jen fasáda. Rozhodují vrstvy, které po dokončení nikdo neuvidí. Proto si na nich dáváme nejvíc záležet:
+O tom, jak se v dřevostavbě bude žít, nerozhoduje jen fasáda. Důležité jsou vrstvy, které po dokončení nikdo neuvidí. Proto si na nich dáváme nejvíc záležet:
 
 - **OSB bednění** zpevňuje konstrukci stěn a střechy.
 - **Dřevovláknitá izolace** je přírodní materiál, který dobře izoluje v zimě i v létě.

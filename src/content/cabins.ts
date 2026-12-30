@@ -38,7 +38,7 @@ export const cabinOffers: CabinOffer[] = [
     area: "25 m²",
     use: "Orientační příklad",
     description:
-      "Dřevěná chata s obkladem o ploše 25 m² nabízí útulné zázemí na víkendy i delší pobyty. Dispozici i vzhled obkladu navrhneme na míru vašemu pozemku.",
+      "Dřevěná chata 25 m² s obkladem nabízí útulné zázemí na víkendy i delší pobyty. Dispozici i vzhled obkladu navrhneme na míru vašemu pozemku.",
     permit: cabinPermitSentence,
     priceCzk: 625000,
     priceLabel: cabinPriceLabel(625000),
@@ -54,7 +54,7 @@ export const cabinOffers: CabinOffer[] = [
     area: "40 m²",
     use: "Orientační příklad",
     description:
-      "Dřevěná chata s obkladem o ploše 40 m² poskytne víc prostoru pro rodinu i hosty. Vnitřní uspořádání a obklad přizpůsobíme vašim představám.",
+      "V dřevěné chatě 40 m² s obkladem bude víc místa pro rodinu i hosty. Vnitřní uspořádání a obklad přizpůsobíme vašim představám.",
     permit: cabinPermitSentence,
     priceCzk: 1000000,
     priceLabel: cabinPriceLabel(1000000),
@@ -70,7 +70,7 @@ export const cabinOffers: CabinOffer[] = [
     area: "60 m²",
     use: "Orientační příklad",
     description:
-      "Prostorná dřevěná chata s obkladem o ploše 60 m² je vhodná pro pohodlnou rodinnou rekreaci. Půdorys i provedení navrhneme podle toho, jak chcete chatu využívat.",
+      "Prostorná dřevěná chata 60 m² s obkladem se hodí pro pohodlnou rodinnou rekreaci. Půdorys i provedení navrhneme podle toho, jak chcete chatu využívat.",
     permit: cabinPermitSentence,
     priceCzk: 1500000,
     priceLabel: cabinPriceLabel(1500000),
