@@ -6,6 +6,7 @@ import { IllustrationBadge } from "./IllustrationBadge";
 import { cabinOffers, cabinPriceNote, cabinsPath, type CabinOffer } from "../content/cabins";
 import { catalogByCategory } from "../content/catalog";
 import { images } from "../image-manifest";
+import { pageHref } from "../site.config";
 import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./InfiniteCarousel";
 
 const homeStavbyCatalog = catalogByCategory("Stavby");
@@ -21,7 +22,7 @@ function CabinCard({
   placement: "home" | "page";
   index: number;
 }) {
-  const detailsHref = `${cabinsPath}#${cabin.anchor}`;
+  const detailsHref = pageHref(`${cabinsPath}#${cabin.anchor}`);
   const imageSizes = placement === "home" ? "(min-width: 768px) 42vw, 86vw" : "(min-width: 768px) 33vw, 100vw";
 
   return (
@@ -131,7 +132,7 @@ function HomeCabinOffers({ note }: { note: ReactNode }) {
         <div className="max-w-3xl">
           <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">Stavby</span>
           <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
-            Dřevěné chaty s obkladem
+            Stavby s dřevěným obkladem
           </h3>
           <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed">
             Stavíme jakoukoliv chatu na zakázku v rámové konstrukci two-by-four s dřevěným obkladem Thermowood. Rozměry 25 m², 40 m² a 60 m² jsou orientační příklady.
@@ -143,7 +144,7 @@ function HomeCabinOffers({ note }: { note: ReactNode }) {
       <CabinCards placement="home" carouselRef={carouselRef} />
       <CabinPermitNote />
       <p className="mt-8 text-sm font-light text-[#b8aea2]">
-        <a href={cabinsPath} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+        <a href={pageHref(cabinsPath)} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
           Všechny chaty →
         </a>
       </p>

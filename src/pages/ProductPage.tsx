@@ -7,7 +7,7 @@ import { articlesForProduct } from "../content/articles";
 import { cabinsPath } from "../content/cabins";
 import type { Block, ProductPageData } from "../content/products";
 import { images } from "../image-manifest";
-import { siteConfig } from "../site.config";
+import { pageHref, siteConfig } from "../site.config";
 import { ConversionLanding, conversionLandingFor } from "./ConversionLanding";
 
 function Rich({ text, inquiryHref }: { text: string; inquiryHref: string }) {
@@ -132,7 +132,7 @@ export function ProductPage({ product }: { product: ProductPageData }) {
           <p className="mb-8 max-w-3xl text-sm font-light leading-relaxed text-[#d6cec3]">
             Aktuální nabídka staveb je na stránce chat. Rozměry 25 m², 40 m² a 60 m² jsou orientační příklady.
           </p>
-          <a href="/chaty" className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
+          <a href={pageHref("/chaty")} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
             Dřevěné chaty s obkladem →
           </a>
         </div>
@@ -211,7 +211,7 @@ export function ProductPage({ product }: { product: ProductPageData }) {
               <ul className="space-y-3">
                 {related.map((article) => (
                   <li key={article.slug}>
-                    <a href={`/blog/${article.slug}`} className="text-[#d8a876] underline underline-offset-4">
+                    <a href={pageHref(`/blog/${article.slug}`)} className="text-[#d8a876] underline underline-offset-4">
                       {article.h1}
                     </a>
                   </li>

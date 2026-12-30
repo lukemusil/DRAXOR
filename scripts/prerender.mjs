@@ -96,7 +96,8 @@ for (const route of routes) {
       }
     }
   }
-  if (route.url.startsWith("/blog/") && !jsonLdItems.some((item) => item["@type"] === "Article")) {
+  const routePathname = route.url.length > 1 && route.url.endsWith("/") ? route.url.slice(0, -1) : route.url;
+  if (routePathname.startsWith("/blog/") && !jsonLdItems.some((item) => item["@type"] === "Article")) {
     console.error(`Článek ${route.url} nemá Article JSON-LD.`);
     process.exit(1);
   }
@@ -120,10 +121,23 @@ fs.writeFileSync(
   path.join(root, "dist/robots.txt"),
   "User-agent: *\nAllow: /\n\nSitemap: https://draxor.cz/sitemap.xml\n",
 );
-const blogArticles = routes.filter((route) => route.url.startsWith("/blog/"));
+function routePath(url) {
+  if (url.length > 1 && url.endsWith("/")) return url.slice(0, -1);
+  return url;
+}
+
+const blogArticles = routes.filter((route) => routePath(route.url).startsWith("/blog/"));
 const sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-if (!sitemapLocs.includes("https://draxor.cz/chaty")) {
-  console.error("Sitemap neobsahuje https://draxor.cz/chaty.");
+if (!sitemapLocs.includes("https://draxor.cz/chaty/")) {
+  console.error("Sitemap neobsahuje https://draxor.cz/chaty/.");
+  process.exit(1);
+}
+if (sitemapLocs.some((loc) => loc !== "https://draxor.cz/" && !loc.endsWith("/"))) {
+  console.error("Sitemap má obsahovat jen URL s lomítkem na konci, kromě úvodu.");
+  process.exit(1);
+}
+if (sitemapLocs.some((loc) => loc.includes("/galerie"))) {
+  console.error("Galerie je přesměrování, do sitemap nepatří.");
   process.exit(1);
 }
 if (blogArticles.length === 0) {
@@ -132,14 +146,14 @@ if (blogArticles.length === 0) {
     process.exit(1);
   }
 } else if (
-  !sitemapLocs.includes("https://draxor.cz/blog") ||
-  blogArticles.some((route) => !sitemapLocs.includes(`https://draxor.cz${route.url}`))
+  !sitemapLocs.includes("https://draxor.cz/blog/") ||
+  blogArticles.some((route) => !sitemapLocs.includes(`https://draxor.cz${routePath(route.url)}/`))
 ) {
   console.error("Sitemap neobsahuje blog nebo některý článek.");
   process.exit(1);
 }
 for (const article of articles) {
-  const loc = `https://draxor.cz/blog/${article.slug}`;
+  const loc = `https://draxor.cz/blog/${article.slug}/`;
   if (!sitemap.includes(`<loc>${loc}</loc><lastmod>${article.date}</lastmod>`)) {
     console.error(`Sitemap nemá lastmod ${article.date} u ${loc}`);
     process.exit(1);
@@ -192,6 +206,7 @@ const required = [
   ["úvod", home, "Ocelová zábradlí"],
   ["úvod", home, "Brány a vrata"],
   ["úvod", home, "Kovové konstrukce na pergoly"],
+  ["úvod", home, "Stavby s dřevěným obkladem"],
   ["úvod", home, "Zemní vruty"],
   ["úvod", home, "Poptat zemní vruty"],
   ["úvod", home, "Zemní vruty jako základ pro chaty, pergoly, terasy, altány i ploty. Řešení navrhneme podle pozemku a stavby."],
@@ -412,7 +427,7 @@ if (!chatyLd.some((item) => item["@type"] === "FAQPage")) {
   console.error("Stránka /chaty nemá FAQ JSON-LD.");
   process.exit(1);
 }
-for (const needle of [...homeCabinTitles, ...homeCabinPriceLabels, cabinNote, "základní provedení", "bez základové desky", 'href="/chaty"', "Všechny chaty"]) {
+for (const needle of [...homeCabinTitles, ...homeCabinPriceLabels, cabinNote, "základní provedení", "bez základové desky", 'href="/chaty/"', "Všechny chaty"]) {
   if (!home.includes(needle)) {
     console.error(`Úvodní sekce chat neobsahuje: ${needle}`);
     process.exit(1);
@@ -445,7 +460,7 @@ if (!home.includes("jakoukoliv chatu na zakázku") || !chaty.includes("jakoukoli
   console.error("Chybí věta, že stavíme jakoukoliv chatu na zakázku.");
   process.exit(1);
 }
-if (!home.includes('id="drevene-chaty"') || !home.includes('href="/a-frame-chata"')) {
+if (!home.includes('id="drevene-chaty"') || !home.includes('href="/a-frame-chata/"')) {
   console.error("Úvod má mít chaty v produktech a odkazy na ostatní stavby mají zůstat dostupné.");
   process.exit(1);
 }
@@ -464,7 +479,7 @@ if (
   console.error("Úvodní kategorie Exteriér nemá karty sortimentu 2027 s cenou na zakázku a poptávkou.");
   process.exit(1);
 }
-if (!home.includes("Akustické dřevěné panely") || !home.includes("Dřevěné stropy") || !home.includes("Dřevěné podlahy") || !home.includes('href="/akusticke-panely"')) {
+if (!home.includes("Akustické dřevěné panely") || !home.includes("Dřevěné stropy") || !home.includes("Dřevěné podlahy") || !home.includes('href="/akusticke-panely/"')) {
   console.error("Úvodní kategorie Interiér nemá akustické panely, stropy a podlahy.");
   process.exit(1);
 }
@@ -539,7 +554,7 @@ if (!fs.existsSync(path.join(root, "dist/CNAME"))) {
 
 const gardenHtml = fs.readFileSync(path.join(root, "dist/zahrada/index.html"), "utf8");
 const gardenWorkHtml = fs.readFileSync(path.join(root, "dist/zahradni-prace/index.html"), "utf8");
-for (const needle of ["Exteriér", "Pergoly", "Altány", "Střechy", "Terasová prkna", 'href="/altany"', "Exteriér na míru", "Popsat svůj záměr", 'href="#poptavka"', "Zavolat", "Ilustrační vizualizace"]) {
+for (const needle of ["Exteriér", "Pergoly", "Altány", "Střechy", "Terasová prkna", 'href="/altany/"', "Exteriér na míru", "Popsat svůj záměr", 'href="#poptavka"', "Zavolat", "Ilustrační vizualizace"]) {
   if (!gardenHtml.includes(needle)) {
     console.error(`Stránka /zahrada neobsahuje: ${needle}`);
     process.exit(1);
@@ -567,13 +582,13 @@ if (pergolyHtml.includes("Vydrží pergola sníh a vítr?") || pergolyHtml.inclu
   console.error("Stránka /bioklimaticke-pergoly nesmí slibovat neověřené vlastnosti vůči dešti, větru nebo sněhu.");
   process.exit(1);
 }
-for (const needle of ["Exteriér", "Pergoly", "Altány", 'href="/zahrada"']) {
+for (const needle of ["Exteriér", "Pergoly", "Altány", 'href="/zahrada/"']) {
   if (!home.includes(needle)) {
     console.error(`Úvod neobsahuje: ${needle}`);
     process.exit(1);
   }
 }
-if (!home.includes('href="/zahrada"')) {
+if (!home.includes('href="/zahrada/"')) {
   console.error("Úvod nemá odkaz na /zahrada.");
   process.exit(1);
 }
@@ -581,21 +596,21 @@ if (!home.includes(">Stavby<") || home.includes(">Chaty</button>")) {
   console.error("Filtr Produkty má mít záložku Stavby, ne Chaty.");
   process.exit(1);
 }
-if (!sitemap.includes("<loc>https://draxor.cz/zahrada</loc>") || !sitemap.includes("<loc>https://draxor.cz/zahradni-prace</loc>")) {
+if (!sitemap.includes("<loc>https://draxor.cz/zahrada/</loc>") || !sitemap.includes("<loc>https://draxor.cz/zahradni-prace/</loc>")) {
   console.error("Sitemap neobsahuje /zahrada nebo /zahradni-prace.");
   process.exit(1);
 }
-if (!sitemap.includes("<loc>https://draxor.cz/materialy</loc>") || !sitemap.includes("<loc>https://draxor.cz/spoluprace</loc>")) {
+if (!sitemap.includes("<loc>https://draxor.cz/materialy/</loc>") || !sitemap.includes("<loc>https://draxor.cz/spoluprace/</loc>")) {
   console.error("Sitemap neobsahuje /materialy nebo /spoluprace.");
   process.exit(1);
 }
 const materialsHtml = fs.readFileSync(path.join(root, "dist/materialy/index.html"), "utf8");
 const processHtml = fs.readFileSync(path.join(root, "dist/spoluprace/index.html"), "utf8");
-if (!materialsHtml.includes("Prémiové materiály") || !home.includes('href="/materialy"')) {
+if (!materialsHtml.includes("Prémiové materiály") || !home.includes('href="/materialy/"')) {
   console.error("Chybí stránka /materialy nebo odkaz z úvodu.");
   process.exit(1);
 }
-if (!processHtml.includes("Jak spolupráce probíhá") || !home.includes('href="/spoluprace"')) {
+if (!processHtml.includes("Jak spolupráce probíhá") || !home.includes('href="/spoluprace/"')) {
   console.error("Chybí stránka /spoluprace nebo odkaz z úvodu.");
   process.exit(1);
 }
@@ -611,5 +626,63 @@ for (const needle of ["Zahradní práce", "Cena na zakázku", 'href="/#poptavka"
 }
 if (gardenWorkHtml.includes("Kč")) {
   console.error("Stránka /zahradni-prace nesmí uvádět číselnou cenu.");
+  process.exit(1);
+}
+
+function isFilePath(pathname) {
+  const last = pathname.replace(/\/+$/, "").split("/").pop() ?? "";
+  return last.includes(".");
+}
+
+function subpageWithoutSlash(href) {
+  if (!href.startsWith("/") || href.startsWith("//")) return false;
+  const path = href.split("?")[0].split("#")[0];
+  if (!path || path === "/") return false;
+  if (isFilePath(path)) return false;
+  return !path.endsWith("/");
+}
+
+const galerieHtml = fs.readFileSync(path.join(root, "dist/galerie/index.html"), "utf8");
+if (!galerieHtml.includes('content="noindex, follow"')) {
+  console.error("Galerie má být noindex, protože jen přesměrovává na Instagram sekci.");
+  process.exit(1);
+}
+if (!galerieHtml.includes('rel="canonical" href="https://draxor.cz/galerie/"')) {
+  console.error("Galerie má mít kanonickou URL s lomítkem.");
+  process.exit(1);
+}
+
+for (const file of walk(path.join(root, "dist"))) {
+  if (!file.endsWith(".html")) continue;
+  const html = fs.readFileSync(file, "utf8");
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1] ?? "";
+  if (canonical && canonical !== "https://draxor.cz/" && !canonical.endsWith("/")) {
+    console.error(`Kanonická URL bez lomítka v ${path.relative(root, file)}: ${canonical}`);
+    process.exit(1);
+  }
+  const ogUrl = html.match(/property="og:url" content="([^"]+)"/)?.[1] ?? "";
+  if (ogUrl && ogUrl !== "https://draxor.cz/" && !ogUrl.endsWith("/")) {
+    console.error(`og:url bez lomítka v ${path.relative(root, file)}: ${ogUrl}`);
+    process.exit(1);
+  }
+  for (const href of html.matchAll(/href="(\/[^"]*)"/g)) {
+    if (subpageWithoutSlash(href[1])) {
+      console.error(`Interní odkaz bez lomítka v ${path.relative(root, file)}: ${href[1]}`);
+      process.exit(1);
+    }
+  }
+  for (const block of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) {
+    for (const url of block[1].matchAll(/https:\/\/draxor\.cz[^"\\]*/g)) {
+      const pageUrl = url[0].split("#")[0];
+      if (pageUrl !== "https://draxor.cz/" && !isFilePath(pageUrl.replace("https://draxor.cz", "")) && !pageUrl.endsWith("/")) {
+        console.error(`JSON-LD URL bez lomítka v ${path.relative(root, file)}: ${url[0]}`);
+        process.exit(1);
+      }
+    }
+  }
+}
+
+if (!home.includes('href="/#poptavka"') && !fs.readFileSync(path.join(root, "dist/materialy/index.html"), "utf8").includes('href="/#poptavka"')) {
+  console.error("Kotvy na úvodní poptávku musí zůstat ve tvaru /#poptavka.");
   process.exit(1);
 }

@@ -1,4 +1,4 @@
-import { siteConfig } from "../site.config";
+import { pageHref, siteConfig } from "../site.config";
 
 const TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g;
 
@@ -33,7 +33,7 @@ export function RichText({ text }: { text: string }) {
         const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (link) {
           return (
-            <a key={index} href={link[2]} className="text-[#d8a876] underline underline-offset-4">
+            <a key={index} href={pageHref(link[2])} className="text-[#d8a876] underline underline-offset-4">
               {link[1]}
             </a>
           );

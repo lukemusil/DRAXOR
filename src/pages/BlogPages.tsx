@@ -1,6 +1,7 @@
 import { RichText } from "../components/RichText";
 import type { Article, ArticleBlock } from "../content/articles";
 import { articles } from "../content/articles";
+import { pageHref } from "../site.config";
 
 function Blocks({ blocks }: { blocks: ArticleBlock[] }) {
   return (
@@ -66,7 +67,7 @@ export function BlogIndex() {
             {listed.map((article) => (
               <li key={article.slug}>
                 <p className="text-xs uppercase tracking-[0.16em] text-[#d8a876] mb-2">{article.date}</p>
-                <a href={`/blog/${article.slug}`} className="text-2xl font-bold text-[#fbf8f5] hover:text-[#d8a876]">
+                <a href={pageHref(`/blog/${article.slug}`)} className="text-2xl font-bold text-[#fbf8f5] hover:text-[#d8a876]">
                   {article.h1}
                 </a>
                 <p className="text-[#b8aea2] mt-2 font-light leading-relaxed">{article.description}</p>
@@ -84,7 +85,7 @@ export function BlogArticle({ article }: { article: Article }) {
     <article className="pt-32 pb-20">
       <div className="container mx-auto px-6 max-w-3xl">
         <p className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold mb-3">
-          <a href="/blog" className="hover:text-[#f5eee6]">
+          <a href={pageHref("/blog")} className="hover:text-[#f5eee6]">
             Blog
           </a>
           <span className="mx-2 text-[#8a7d70]">/</span>

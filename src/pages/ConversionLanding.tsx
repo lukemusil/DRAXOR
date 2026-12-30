@@ -14,7 +14,7 @@ import {
   type ProductLanding,
 } from "../content/landings";
 import { images } from "../image-manifest";
-import { siteConfig } from "../site.config";
+import { pageHref, siteConfig } from "../site.config";
 
 
 function HeroCtas({ primaryCta }: { primaryCta: string }) {
@@ -273,7 +273,7 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
           <ul className="space-y-3">
             {related.map((article) => (
               <li key={article.slug}>
-                <a href={`/blog/${article.slug}`} className="text-[#d8a876] underline underline-offset-4">
+                <a href={pageHref(`/blog/${article.slug}`)} className="text-[#d8a876] underline underline-offset-4">
                   {article.h1}
                 </a>
               </li>

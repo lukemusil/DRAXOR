@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { catalogInquiryHref, type CatalogIcon, type CatalogProduct } from "../content/catalog";
 import { images } from "../image-manifest";
+import { pageHref } from "../site.config";
 import { IllustrationBadge } from "./IllustrationBadge";
 import { ResponsiveImage } from "./ResponsiveImage";
 
@@ -53,7 +54,7 @@ export function CatalogCard({
   layout?: "catalog" | "stavby";
 }) {
   const inquiryHref = catalogInquiryHref(item.buildingType);
-  const detailsHref = item.href ?? inquiryHref;
+  const detailsHref = item.href ? pageHref(item.href) : inquiryHref;
   const Icon = catalogIcons[item.icon];
   const photo = item.image ? images[item.image] : null;
   const stavby = layout === "stavby";

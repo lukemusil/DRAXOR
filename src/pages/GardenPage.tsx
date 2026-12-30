@@ -8,7 +8,7 @@ import { IllustrationBadge } from "../components/IllustrationBadge";
 import { gardenItems, type GardenItem } from "../content/garden";
 import { gardenLanding } from "../content/landings";
 import { images } from "../image-manifest";
-import { siteConfig } from "../site.config";
+import { pageHref, siteConfig } from "../site.config";
 
 export function GardenCard({
   item,
@@ -21,7 +21,7 @@ export function GardenCard({
 }) {
   return (
     <article className="group flex h-full flex-col border border-[#221c16] bg-[#0c0c0c]">
-      <a href={item.href} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
+      <a href={pageHref(item.href)} className="relative block aspect-[4/5] overflow-hidden border-b border-[#221c16]">
         <ResponsiveImage
           image={item.image}
           alt={item.imageAlt}
@@ -36,7 +36,7 @@ export function GardenCard({
       </a>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="mb-2 text-xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] group-hover:text-[#d8a876] transition-colors">
-          <a href={item.href}>{item.title}</a>
+          <a href={pageHref(item.href)}>{item.title}</a>
         </h3>
         {item.highlight && (
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#d8a876]">{item.highlight}</p>
@@ -44,7 +44,7 @@ export function GardenCard({
         {item.priceLabel && <p className="mb-2 text-sm font-semibold text-[#d8a876]">{item.priceLabel}</p>}
         <p className="mb-4 flex-grow text-sm leading-relaxed font-light text-[#b8aea2]">{item.description}</p>
         <a
-          href={item.href}
+          href={pageHref(item.href)}
           className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-[#d8a876] hover:text-[#f5eee6] transition-colors"
         >
           <span>{item.linkLabel}</span>
@@ -52,7 +52,7 @@ export function GardenCard({
         </a>
         {item.ctaHref && item.ctaLabel && (
           <a
-            href={item.ctaHref}
+            href={pageHref(item.ctaHref)}
             className="mt-4 inline-flex items-center justify-center bg-[#c59b6d] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#120e0b] hover:bg-[#d8a876]"
           >
             {item.ctaLabel}
