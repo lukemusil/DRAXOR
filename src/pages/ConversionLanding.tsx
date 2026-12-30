@@ -7,7 +7,6 @@ import { catalogById } from "../content/catalog";
 import { CatalogCard } from "../components/CatalogCard";
 import { CabinPermitBenefit } from "../components/CabinPermitBenefit";
 import { CabinPermitNote } from "../components/CabinPermitNote";
-import { IllustrationBadge } from "../components/IllustrationBadge";
 import {
   pergolaPlacements,
   processSteps,
@@ -53,14 +52,13 @@ function CabinSizeCards() {
             id={cabin.anchor}
             className="flex h-full flex-col border border-[#221c16] bg-[#0c0c0c] scroll-mt-28"
           >
-            <div className="relative border-b border-[#221c16]">
+            <div className="border-b border-[#221c16]">
               <ResponsiveImage
                 image={images[cabin.image]}
                 alt={cabin.imageAlt}
                 sizes="(min-width: 768px) 33vw, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />
-              <IllustrationBadge className="absolute bottom-5 left-5" />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <p className="text-[10px] font-semibold uppercase tracking-widest text-[#d8a876]">

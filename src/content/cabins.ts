@@ -43,8 +43,8 @@ export const cabinOffers: CabinOffer[] = [
     basicPrice: cabinPriceVariants["chata-25"].basic,
     yearRoundPrice: cabinPriceVariants["chata-25"].yearRound,
     yearRoundCzk: cabinPriceVariants["chata-25"].yearRoundCzk,
-    image: "vizChata25",
-    imageAlt: "Ilustrační vizualizace dřevěné chaty 25 m² s obkladem",
+    image: "chata25",
+    imageAlt: "Chata 25 m² s rámovou konstrukcí a obkladem z thermowoodových palubek",
   },
   {
     anchor: "chata-40",
@@ -59,8 +59,8 @@ export const cabinOffers: CabinOffer[] = [
     basicPrice: cabinPriceVariants["chata-40"].basic,
     yearRoundPrice: cabinPriceVariants["chata-40"].yearRound,
     yearRoundCzk: cabinPriceVariants["chata-40"].yearRoundCzk,
-    image: "vizChata40",
-    imageAlt: "Ilustrační vizualizace dřevěné chaty 40 m² s obkladem",
+    image: "chata40",
+    imageAlt: "Chata 40 m² s rámovou konstrukcí, obkladem z thermowoodových palubek a krytou terasou",
   },
   {
     anchor: "chata-60",
@@ -75,8 +75,8 @@ export const cabinOffers: CabinOffer[] = [
     basicPrice: cabinPriceVariants["chata-60"].basic,
     yearRoundPrice: cabinPriceVariants["chata-60"].yearRound,
     yearRoundCzk: cabinPriceVariants["chata-60"].yearRoundCzk,
-    image: "vizChata60",
-    imageAlt: "Ilustrační vizualizace dřevěné chaty 60 m² s obkladem",
+    image: "chata60",
+    imageAlt: "Chata 60 m² s rámovou konstrukcí, obkladem z thermowoodových palubek a krytou terasou",
   },
 ];
 
