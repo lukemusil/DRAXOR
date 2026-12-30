@@ -4,7 +4,7 @@
 /*
   Jemně zaoblený rám webu. Tlačítka a pole mají 6px, karty, formulářové boxy
   a samostatné fotky 10px. Celé šířky (hlavička, hero, sekce) zůstávají ostré.
-  Karty mají jemný stín. Měkké světelné kruhy (.blur-3xl) zůstávají kulaté.
+  Karty drží tenká vlasová linka. Měkké světelné kruhy (.blur-3xl) zůstávají kulaté.
 */
 @theme {
   --radius: 6px;
@@ -17,15 +17,19 @@
   --radius-3xl: 10px;
   --radius-4xl: 10px;
 
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   --shadow-inner: 0 0 #0000;
-  --shadow-2xs: 0 4px 12px rgba(0, 0, 0, 0.18);
-  --shadow-xs: 0 6px 16px rgba(0, 0, 0, 0.2);
-  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.32);
-  --shadow-xl: 0 18px 40px rgba(0, 0, 0, 0.36);
-  --shadow-2xl: 0 22px 48px rgba(0, 0, 0, 0.4);
+  --shadow-2xs: 0 1px 4px rgba(0, 0, 0, 0.14);
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.16);
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 6px 18px rgba(0, 0, 0, 0.22);
+  --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.26);
+  --shadow-2xl: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+  --tracking-tighter: -0.022em;
+  --tracking-tight: -0.012em;
+  --tracking-widest: 0.13em;
 }
 
 @layer base {
@@ -194,12 +198,12 @@ span[class*="bg-black/85"] {
   overflow: hidden;
 }
 
-/* Karty a samostatné fotky: jemný stín a měkčí hrana. */
+/* Karty a samostatné fotky: vlasová linka místo stínu. */
 :is(article, figure, form, details, div)[class*="border-[#221c16]"][class*="bg-[#0c0c0c]"],
 :is(article, figure, form, details, div)[class*="border-[#221c16]"][class*="bg-[#121212]"] {
   border-color: rgba(216, 168, 118, 0.14);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  box-shadow: none;
+  transition: border-color 0.22s ease;
 }
 
 :is(a, button)[class~="bg-[#c59b6d]"],
@@ -211,16 +215,7 @@ span[class*="bg-black/85"] {
 @media (prefers-reduced-motion: no-preference) {
   :is(article, figure)[class*="border-[#221c16]"][class*="bg-[#0c0c0c]"]:hover,
   a[class*="border-[#221c16]"][class*="bg-[#0c0c0c]"]:hover {
-    transform: translateY(-2px);
     border-color: rgba(216, 168, 118, 0.28);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
-  }
-
-  :is(a, button)[class~="bg-[#c59b6d]"]:hover,
-  :is(a, button)[class~="bg-[#f5eee6]"]:hover,
-  :is(a, button)[class*="border-[#c59b6d]"]:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
   }
 }
 
@@ -238,6 +233,108 @@ span[class*="bg-black/85"] {
 
   :is(article, figure, a, button):hover {
     transform: none;
+  }
+}
+
+/*
+  Architektonické doladění: vlasové linky, klidnější typografie a pohyb,
+  stejný svislý rytmus sekcí. Hero nadpisu se netýká.
+*/
+:root {
+  --hairline: rgba(216, 168, 118, 0.14);
+}
+
+main h2,
+main h3 {
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+#poptavka h2 {
+  line-height: 1.08;
+}
+
+@media (min-width: 768px) {
+  #produkty,
+  #instagram,
+  #poptavka {
+    padding-block: 6rem;
+  }
+}
+
+/* Popisky nad nadpisy sekcí: jednotné verzálky s krátkou linkou. */
+:is(#produkty, #instagram) :is(p, span)[class~="mb-2"][class~="uppercase"] {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+:is(#produkty, #instagram) :is(p, span)[class~="mb-2"][class~="uppercase"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  margin-right: 0.75rem;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+/* Vlasové linky ve stejném teplém odstínu. Hover a focus ovládacích prvků se nemění. */
+:is(div, article, figure, figcaption, details, form, p, section)[class~="border-[#221c16]"],
+article > a[class~="border-[#221c16]"],
+[class~="border-[#1f1914]"],
+[class~="border-[#1a140f]"],
+#instagram,
+#poptavka,
+#poptavka > .container > div {
+  border-color: var(--hairline);
+}
+
+#poptavka > .container > div {
+  box-shadow: none;
+}
+
+#poptavka .blur-3xl {
+  opacity: 0.5;
+}
+
+#poptavka button[type="submit"] {
+  box-shadow: none;
+}
+
+svg[viewBox="0 18 202 112"] {
+  filter: none;
+}
+
+footer h2 {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+}
+
+a[class~="border-[#c59b6d]"]:hover {
+  border-color: #d8a876;
+  background-color: rgba(197, 155, 109, 0.08);
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid #f5eee6;
+  outline-offset: 3px;
+}
+
+article > a:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  article.group:hover img {
+    scale: 1.025;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  article.group img {
+    scale: none;
+    transition: none;
   }
 }
 
