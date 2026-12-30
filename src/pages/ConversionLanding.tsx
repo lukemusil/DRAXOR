@@ -2,7 +2,8 @@ import { InquiryForm } from "../components/InquiryForm";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { StickyInquiryBar } from "../components/StickyInquiryBar";
 import { articlesForProduct } from "../content/articles";
-import { cabinOffers, cabinPriceNote } from "../content/cabins";
+import { cabinCards, cabinPriceNote } from "../content/cabins";
+import { IllustrationBadge } from "../components/IllustrationBadge";
 import { catalogById } from "../content/catalog";
 import { CatalogCard } from "../components/CatalogCard";
 import { CabinPermitBenefit } from "../components/CabinPermitBenefit";
@@ -46,19 +47,20 @@ function CabinSizeCards() {
         {cabinPriceNote}
       </p>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {cabinOffers.map((cabin) => (
+        {cabinCards.map((cabin) => (
           <article
             key={cabin.anchor}
             id={cabin.anchor}
             className="flex h-full flex-col border border-[#221c16] bg-[#0c0c0c] scroll-mt-28"
           >
-            <div className="border-b border-[#221c16]">
+            <div className="relative border-b border-[#221c16]">
               <ResponsiveImage
                 image={images[cabin.image]}
                 alt={cabin.imageAlt}
                 sizes="(min-width: 768px) 33vw, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />
+              {cabin.illustration && <IllustrationBadge className="absolute bottom-5 left-5" />}
             </div>
             <div className="flex flex-1 flex-col p-6">
               <p className="text-[10px] font-semibold uppercase tracking-widest text-[#d8a876]">
@@ -66,6 +68,9 @@ function CabinSizeCards() {
                 <span className="px-2 text-[#8f8274]">/</span>
                 Orientační příklad
               </p>
+              {cabin.variantLabel && (
+                <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-[#d8a876]">{cabin.variantLabel}</p>
+              )}
               <h3 className="mt-3 font-headline text-2xl font-bold uppercase tracking-tight text-[#fbf8f5]">
                 {cabin.title}
               </h3>
@@ -84,6 +89,11 @@ function CabinSizeCards() {
             </div>
           </article>
         ))}
+        {catalogById("garaz-60") && (
+          <div className="h-full">
+            <CatalogCard item={catalogById("garaz-60")!} layout="stavby" />
+          </div>
+        )}
       </div>
       <CabinPermitNote />
     </div>
