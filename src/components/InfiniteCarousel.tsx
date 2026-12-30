@@ -80,7 +80,7 @@ export const InfiniteCarousel = forwardRef<InfiniteCarouselHandle, InfiniteCarou
     const stepFrameRef = useRef(0);
     const visibleRef = useRef(false);
     const [dragging, setDragging] = useState(false);
-    const [copyCount, setCopyCount] = useState(3);
+    const [copyCount, setCopyCount] = useState(1);
 
     const applyTransform = useCallback(() => {
       const track = trackRef.current;
@@ -185,6 +185,10 @@ export const InfiniteCarousel = forwardRef<InfiniteCarouselHandle, InfiniteCarou
     );
 
     useImperativeHandle(ref, () => ({ prev: () => stepBy(-1), next: () => stepBy(1) }), [stepBy]);
+
+    useEffect(() => {
+      setCopyCount((current) => (current < 3 ? 3 : current));
+    }, []);
 
     useEffect(() => {
       const viewport = viewportRef.current;

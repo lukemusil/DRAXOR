@@ -16,6 +16,7 @@ export const siteConfig = {
   instagramUrl: "https://www.instagram.com/draxor.cz/?__pwa=1",
   instagramProfile: "https://www.instagram.com/draxor.cz/",
   instagramHandle: "@draxor.cz",
+  youtubeUrl: "https://www.youtube.com/channel/UCnii6J0fUeeK06pT5dMcTLQ",
   city: "Brno",
   country: "Česká republika",
   openingHours: "Pondělí – Pátek: 9:00 – 17:00",
@@ -119,9 +120,21 @@ export const routes = {
 
 export const seo = {
   home: {
-    title: "DRAXOR – Dřevostavby, A-frame chaty, sruby a pergoly",
+    title: "DRAXOR Brno – dřevěné chaty s obkladem a terasy",
     description:
-      "DRAXOR z Brna navrhuje a staví dřevěné chaty s obkladem, dřevostavby, A-frame chaty, sruby, hliníkové pergoly a akustické dřevěné panely. Nezávazná kalkulace na míru.",
+      "DRAXOR z Brna staví dřevěné chaty s obkladem, terasy, pergoly a altány na zakázku v Jihomoravském kraji. Podívejte se na naše realizace.",
+  },
+  blog: {
+    title: "Rady ke stavbě chat, teras a pergol | DRAXOR",
+    description:
+      "Články a realizace DRAXOR: dřevěné chaty s obkladem, terasy, zemní vruty, pergoly a altány. Rady pro stavbu v Brně a na jižní Moravě.",
+    h1: "Blog DRAXOR: dřevěné chaty, terasy, pergoly a altány",
+  },
+  pergoly: {
+    title: "Pergoly Brno na míru – návrh a montáž | DRAXOR",
+    description:
+      "Pergoly na míru k domu, chatě i do zahrady. Prohlédněte si možnosti a realizace DRAXOR v Brně a Jihomoravském kraji a pošlete nezávaznou poptávku.",
+    h1: "Pergoly na míru v Brně a okolí",
   },
   privacy: {
     title: "Zásady ochrany osobních údajů | DRAXOR",
@@ -251,23 +264,81 @@ export function seznamVerificationToken(): string | null {
   return value;
 }
 
+export const businessId = `${siteConfig.siteUrl}/#business`;
+
+const areaServed = [
+  { "@type": "City", name: "Brno" },
+  { "@type": "AdministrativeArea", name: "Jihomoravský kraj" },
+];
+
 /** HomeAndConstructionBusiness bez ulice. Jméno značky je DRAXOR, ne sídlo. */
 export function buildLocalBusinessJsonLd(): Record<string, unknown> {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    "@id": businessId,
     name: siteConfig.brandName,
     url: `${siteConfig.siteUrl}/`,
     logo: `${siteConfig.siteUrl}/apple-touch-icon.png`,
     image: `${siteConfig.siteUrl}/og-image.jpg`,
     telephone: siteConfig.phoneTel,
     email: siteConfig.email,
-    description: seo.home.description,
-    areaServed: [
-      { "@type": "City", name: "Brno" },
-      { "@type": "AdministrativeArea", name: "Jihomoravský kraj" },
-    ],
-    sameAs: [siteConfig.instagramProfile],
+    description:
+      "DRAXOR z Brna staví dřevěné chaty s obkladem, terasy, pergoly a altány na zakázku v Brně a Jihomoravském kraji. Terasy a menší chaty staví také na zemních vrutech.",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Brno",
+      addressRegion: "Jihomoravský kraj",
+      addressCountry: "CZ",
+    },
+    areaServed,
+    sameAs: [siteConfig.instagramProfile, siteConfig.youtubeUrl],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Služby DRAXOR",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Dřevěné chaty s obkladem",
+            url: absolutePageUrl("/chaty"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Terasy",
+            url: absolutePageUrl("/terasy"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Pergoly",
+            url: absolutePageUrl("/pergoly"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Dřevěné altány",
+            url: absolutePageUrl("/altany"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Terasy a chaty na zemních vrutech",
+            url: absolutePageUrl("/blog/zemni-vruty-terasa-a-chata"),
+          },
+        },
+      ],
+    },
   };
 
   if (!isPlaceholder(siteConfig.businessName)) {
@@ -283,4 +354,37 @@ export function buildLocalBusinessJsonLd(): Record<string, unknown> {
   }
 
   return data;
+}
+
+export function buildServiceJsonLd(input: {
+  path: string;
+  name: string;
+  serviceType: string;
+}): Record<string, unknown> {
+  const url = absolutePageUrl(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: input.name,
+    serviceType: input.serviceType,
+    url,
+    provider: { "@id": businessId },
+    areaServed,
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: { name: string; path: string }[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? `${siteConfig.siteUrl}/` : absolutePageUrl(item.path),
+    })),
+  };
 }

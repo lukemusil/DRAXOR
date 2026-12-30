@@ -13,6 +13,8 @@ export type ResolvedPage =
   | { kind: "galerie" }
   | { kind: "materials" }
   | { kind: "process" }
+  | { kind: "pergoly" }
+  | { kind: "srubRedirect" }
   | { kind: "product"; product: ProductPageData }
   | { kind: "blog" }
   | { kind: "article"; article: Article }
@@ -26,6 +28,8 @@ export function resolvePage(pathname: string): ResolvedPage {
   if (path === "/galerie") return { kind: "galerie" };
   if (path === "/materialy") return { kind: "materials" };
   if (path === "/spoluprace") return { kind: "process" };
+  if (path === "/pergoly") return { kind: "pergoly" };
+  if (path === "/srub") return { kind: "srubRedirect" };
   if (path === "/blog") return { kind: "blog" };
   if (path.startsWith("/blog/")) {
     const slug = path.slice("/blog/".length);
@@ -45,7 +49,8 @@ export function sitemapPaths(): { loc: string; lastmod?: string }[] {
     gardenPath,
     "/materialy",
     "/spoluprace",
-    ...productPages.map((product) => product.path),
+    "/pergoly",
+    ...productPages.map((product) => product.path).filter((path) => path !== "/srub"),
   ];
   const entries: { loc: string; lastmod?: string }[] = paths.map((path) => ({
     loc: absolutePageUrl(path),
@@ -100,17 +105,31 @@ export function htmlRoutes(): { url: string; file: string; title: string; h1: st
       title: processSeo.title,
       h1: processSeo.h1,
     },
-    ...productPages.map((product) => ({
-      url: pageHref(product.path),
-      file: `dist${product.path}/index.html`,
-      title: product.title,
-      h1: product.h1,
-    })),
+    {
+      url: pageHref("/pergoly"),
+      file: "dist/pergoly/index.html",
+      title: seo.pergoly.title,
+      h1: seo.pergoly.h1,
+    },
+    {
+      url: pageHref("/srub"),
+      file: "dist/srub/index.html",
+      title: "Dřevěné chaty s obkladem | DRAXOR",
+      h1: "Dřevěné chaty s obkladem",
+    },
+    ...productPages
+      .filter((product) => product.path !== "/srub")
+      .map((product) => ({
+        url: pageHref(product.path),
+        file: `dist${product.path}/index.html`,
+        title: product.title,
+        h1: product.h1,
+      })),
     {
       url: pageHref("/blog"),
       file: "dist/blog/index.html",
-      title: "Blog | DRAXOR",
-      h1: "Blog",
+      title: seo.blog.title,
+      h1: seo.blog.h1,
     },
     ...articles.map((article) => ({
       url: pageHref(`/blog/${article.slug}`),

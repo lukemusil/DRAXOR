@@ -124,7 +124,7 @@ export function ProductPage({ product }: { product: ProductPageData }) {
         </>
       )}
 
-      {(product.path === "/a-frame-chata" || product.path === "/srub" || product.path === "/drevostavby") && (
+      {(product.path === "/a-frame-chata" || product.path === "/drevostavby") && (
         <div className="container mx-auto px-6 mt-16">
           <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] mb-6">
             Dřevěné chaty s obkladem
@@ -209,13 +209,46 @@ export function ProductPage({ product }: { product: ProductPageData }) {
                 Mohlo by vás zajímat
               </h2>
               <ul className="space-y-3">
-                {related.map((article) => (
+                {(product.path === "/altany"
+                  ? related.filter((article) =>
+                      [
+                        "jak-vybrat-dreveny-altan",
+                        "dreveny-altan-umisteni-kotveni-zastreseni",
+                        "altan-jako-venkovni-jidelna",
+                      ].includes(article.slug),
+                    )
+                  : related.slice(0, 3)
+                ).map((article) => (
                   <li key={article.slug}>
                     <a href={pageHref(`/blog/${article.slug}`)} className="text-[#d8a876] underline underline-offset-4">
                       {article.h1}
                     </a>
                   </li>
                 ))}
+              </ul>
+            </div>
+          )}
+          {product.path === "/altany" && (
+            <div className="mt-14">
+              <h2 className="text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5] mb-4">
+                Související služby
+              </h2>
+              <ul className="space-y-3">
+                <li>
+                  <a href={pageHref("/terasy")} className="text-[#d8a876] underline underline-offset-4">
+                    Terasy na míru
+                  </a>
+                </li>
+                <li>
+                  <a href={pageHref("/pergoly")} className="text-[#d8a876] underline underline-offset-4">
+                    Pergoly na míru
+                  </a>
+                </li>
+                <li>
+                  <a href={pageHref("/chaty")} className="text-[#d8a876] underline underline-offset-4">
+                    Dřevěné chaty s obkladem
+                  </a>
+                </li>
               </ul>
             </div>
           )}

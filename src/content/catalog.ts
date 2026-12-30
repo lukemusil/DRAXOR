@@ -76,7 +76,7 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Pergoly",
     icon: "pergola",
     ctaLabel: "Poptat pergolu",
-    href: "/bioklimaticke-pergoly",
+    href: "/pergoly",
     image: "vizPergoly",
     imageAlt: "Ilustrační vizualizace dřevěné pergoly u domu",
   },
@@ -211,6 +211,7 @@ export const catalogProducts: CatalogProduct[] = [
     buildingType: "Zemní vruty",
     icon: "screws",
     ctaLabel: "Poptat zemní vruty",
+    href: "/blog/zemni-vruty-terasa-a-chata",
   },
   {
     id: "akusticke-panely",

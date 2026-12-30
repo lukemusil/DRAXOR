@@ -89,8 +89,8 @@ export const gardenItems: GardenItem[] = [
 ];
 
 export const gardenSeo = {
-  title: "Exteriér a zahradní architektura | DRAXOR",
+  title: "Terasy, pergoly a altány Brno | DRAXOR",
   description:
-    "Exteriér DRAXOR z Brna: střechy, pergoly, altány, terasová prkna, ploty a další prvky na míru v Brně a okolí a v Jihomoravském kraji.",
-  h1: "Exteriér na míru",
+    "Terasy, pergoly, altány a další dřevěné prvky do zahrady od jedné firmy. Navrhujeme a stavíme v Brně a celém Jihomoravském kraji.",
+  h1: "Terasa, pergola a zahrada od jedné firmy",
 } as const;

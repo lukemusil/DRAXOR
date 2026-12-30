@@ -33,6 +33,8 @@ import { BlogArticle, BlogIndex } from "./pages/BlogPages";
 import { ProductPage } from "./pages/ProductPage";
 import { GardenPage } from "./pages/GardenPage";
 import { GalerieRedirect } from "./pages/GalerieRedirect";
+import { PergolyPage } from "./pages/PergolyPage";
+import { SrubRedirect } from "./pages/SrubRedirect";
 import { MaterialsPage } from "./pages/MaterialsPage";
 import { ProcessPage } from "./pages/ProcessPage";
 import { InstagramGrid } from "./components/InstagramGrid";
@@ -241,7 +243,11 @@ const Hero = () => {
           <span className="hero-line">a kovu</span>
         </h1>
         <p className="mt-4 max-w-xl text-[15px] font-light leading-relaxed text-[#d6cec3] sm:mt-5 sm:text-base lg:mt-6 lg:max-w-2xl lg:text-lg xl:max-w-2xl xl:text-xl 2xl:max-w-3xl 2xl:text-xl">
-          Dřevěné chaty s obkladem v rámové konstrukci two-by-four, terasy a bioklimatické pergoly na míru v Brně a okolí. Chata 25 m² od 625 000 Kč bez základů.
+          DRAXOR z Brna staví dřevěné chaty s obkladem, terasy, pergoly a altány na zakázku v Brně a v celém Jihomoravském kraji. Terasy i menší chaty umíme postavit také na{" "}
+          <a href={pageHref("/blog/zemni-vruty-terasa-a-chata")} className="text-[#d8a876] underline underline-offset-4">
+            zemních vrutech
+          </a>
+          .
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-8 lg:gap-6">
           <a
@@ -907,11 +913,6 @@ const Footer = ({ onHome }: { onHome: boolean }) => (
               </a>
             </li>
             <li>
-              <a href={pageHref("/srub")} className="hover:text-[#d8a876] transition-colors">
-                Sruby
-              </a>
-            </li>
-            <li>
               <a href={pageHref("/zahrada")} className="hover:text-[#d8a876] transition-colors">
                 Exteriér
               </a>
@@ -1100,6 +1101,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
         {page.kind === "galerie" && <GalerieRedirect />}
         {page.kind === "materials" && <MaterialsPage />}
         {page.kind === "process" && <ProcessPage />}
+        {page.kind === "pergoly" && <PergolyPage />}
+        {page.kind === "srubRedirect" && <SrubRedirect />}
         {page.kind === "product" && <ProductPage product={page.product} />}
         {page.kind === "blog" && <BlogIndex />}
         {page.kind === "article" && <BlogArticle article={page.article} />}

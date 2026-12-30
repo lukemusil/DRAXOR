@@ -35,11 +35,6 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
       { image: "aframe", alt: "A-frame chata Alpin se strmým štítem a prosklením" },
     ],
   },
-  "/srub": {
-    buildingType: "Srub",
-    eyebrow: "Srub Harmonie",
-    gallery: [{ image: "srub", alt: "Srub Harmonie ze severské kulatiny s prosklením" }],
-  },
   "/drevostavby": {
     buildingType: "Dřevostavba",
     eyebrow: "Dřevostavby",

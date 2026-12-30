@@ -22,10 +22,10 @@ const steps = [
 ];
 
 export const processSeo = {
-  title: "Jak spolupráce probíhá | DRAXOR",
+  title: "Jak probíhá stavba na zakázku | DRAXOR",
   description:
-    "Postup zakázky DRAXOR z Brna: konzultace, návrh a nabídka, výroba, montáž a předání dřevostavby, terasy nebo pergoly.",
-  h1: "Jak spolupráce probíhá",
+    "Od konzultace přes návrh, výrobu a montáž až po předání. Přečtěte si, jak u DRAXOR probíhá stavba dřevěné chaty, terasy nebo pergoly.",
+  h1: "Jak probíhá stavba na zakázku u DRAXOR",
 } as const;
 
 export function ProcessPage() {

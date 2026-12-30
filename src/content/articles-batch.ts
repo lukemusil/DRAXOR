@@ -39,7 +39,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Pokud chcete spíš masivní dřevo a pocit srubu, je třetí cestou [srub Harmonie](/srub). To už není souboj dvou střech, ale jiné konstrukce: kulatina místo rámové stavby."
+        "text": "Pokud chcete spíš rámovou [dřevěnou chatu s obkladem](/chaty/), je to jiná cesta než A-frame: svislé stěny, obklad a dispozice podle pozemku."
       },
       {
         "t": "h2",
@@ -339,7 +339,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Zděný dům se naopak skládá přímo na pozemku. Má delší mokré procesy a konstrukce potřebuje čas na vysychání. To není vada, jen jiný rytmus. Kdo chce klasickou zděnou stavbu, musí s tím počítat. My se věnujeme dřevostavbám, chatám a srubům, proto zděné domy nestavíme a nesrovnáváme je jako dvě vlastní nabídky. Umíme ale vysvětlit, čím je dřevěná cesta jiná."
+        "text": "Zděný dům se naopak skládá přímo na pozemku. Má delší mokré procesy a konstrukce potřebuje čas na vysychání. To není vada, jen jiný rytmus. Kdo chce klasickou zděnou stavbu, musí s tím počítat. My se věnujeme dřevostavbám, chatám a chatám, proto zděné domy nestavíme a nesrovnáváme je jako dvě vlastní nabídky. Umíme ale vysvětlit, čím je dřevěná cesta jiná."
       },
       {
         "t": "p",
@@ -379,7 +379,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Dřevostavba se hodí, když chcete stavbu na míru, čistou architekturu a prefabrikaci, která zkrátí práci na pozemku. Oceníte ji u rodinného domu i u celoroční chaty. Pokud je vaším cílem spíš rekreační objekt s přiznaným dřevem, může být vhodnější [A-frame chata](/a-frame-chata) nebo [srub](/srub) než klasický dům."
+        "text": "Dřevostavba se hodí, když chcete stavbu na míru, čistou architekturu a prefabrikaci, která zkrátí práci na pozemku. Oceníte ji u rodinného domu i u celoroční chaty. Pokud je vaším cílem spíš rekreační objekt s přiznaným dřevem, může být vhodnější [A-frame chata](/a-frame-chata) nebo [dřevěná chata](/chaty/) než klasický dům."
       },
       {
         "t": "p",
@@ -397,7 +397,7 @@ export const moreArticles: Article[] = [
       },
       {
         "q": "Umíte postavit i zděný dům?",
-        "a": "Ne. Stavíme dřevostavby, chaty, sruby a navazující dřevěné a kovové konstrukce. Pokud zvažujete dřevěnou cestu, rádi vám ukážeme, jak by mohla vypadat právě u vás."
+        "a": "Ne. Stavíme dřevostavby, chaty, dřevěné chaty a navazující dřevěné a kovové konstrukce. Pokud zvažujete dřevěnou cestu, rádi vám ukážeme, jak by mohla vypadat právě u vás."
       }
     ],
     "closing": [
@@ -425,7 +425,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Plánování nedává smysl od střechy. Nejdřív je potřeba říct, jak chcete stavbu používat. Jinak se navrhuje [moderní dřevostavba](/drevostavby) pro celoroční bydlení, jinak [A-frame chata](/a-frame-chata) na víkendy a jinak [srub](/srub) jako útočiště v krajině. Z účelu plyne velikost, dispozice, vytápění, zateplení i to, jaký komfort očekáváte v zimě a v létě."
+        "text": "Plánování nedává smysl od střechy. Nejdřív je potřeba říct, jak chcete stavbu používat. Jinak se navrhuje [moderní dřevostavba](/drevostavby) pro celoroční bydlení, jinak [A-frame chata](/a-frame-chata) na víkendy a jinak [dřevěná chata](/chaty/) jako útočiště v krajině. Z účelu plyne velikost, dispozice, vytápění, zateplení i to, jaký komfort očekáváte v zimě a v létě."
       },
       {
         "t": "p",
@@ -489,7 +489,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Pokud zvažujete dřevostavbu, A-frame chatu nebo srub v Brně nebo na jižní Moravě, napište nám, co plánujete a kde. Připravíme vám návrh na míru. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+        "text": "Pokud zvažujete dřevostavbu, A-frame chatu nebo dřevěná chata v Brně nebo na jižní Moravě, napište nám, co plánujete a kde. Připravíme vám návrh na míru. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
       }
     ]
   },
@@ -531,7 +531,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "K dřevostavbě, [A-frame chatě](/a-frame-chata) i [srubu](/srub) často padne přírodní dřevo. [Modřín](/blog/modrin-a-sibirsky-modrin) je oblíbená volba: je odolnější než smrk a hezky stárne. [Tepelně upravená borovice](/blog/thermowood-tepelne-upravene-drevo) zase méně pracuje a má sjednocenou barvu. Kdo chce méně olejování a pravidelnější vzhled, může zvolit WPC. Obě cesty s vámi porovnáme."
+        "text": "K dřevostavbě, [A-frame chatě](/a-frame-chata) i [dřevěné chatě](/chaty/) často padne přírodní dřevo. [Modřín](/blog/modrin-a-sibirsky-modrin) je oblíbená volba: je odolnější než smrk a hezky stárne. [Tepelně upravená borovice](/blog/thermowood-tepelne-upravene-drevo) zase méně pracuje a má sjednocenou barvu. Kdo chce méně olejování a pravidelnější vzhled, může zvolit WPC. Obě cesty s vámi porovnáme."
       },
       {
         "t": "p",
@@ -572,6 +572,10 @@ export const moreArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotku domu nebo zahrady a pár slov o tom, jak má terasa sloužit, zda počítáte i s pergolou nebo altánem. Připravíme vám vizualizaci na míru a navrhneme materiál i spád podle místa. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Samotnou [stavbu terasy k domu](/terasy/) řešíme na samostatné stránce."
       }
     ]
   },
@@ -601,7 +605,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Ke stavbě připravíme individuální návrh. U chat, srubů a dřevostaveb jde o 3D návrh podle vašich představ a pozemku. U teras, altánů a pergol ukážeme, jak bude prvek vypadat u vašeho domu nebo na zahradě. Cílem je, abyste stavbu viděli dřív, než půjde do výroby."
+        "text": "Ke stavbě připravíme individuální návrh. U chat a dřevostaveb jde o 3D návrh podle vašich představ a pozemku. U teras, altánů a pergol ukážeme, jak bude prvek vypadat u vašeho domu nebo na zahradě. Cílem je, abyste stavbu viděli dřív, než půjde do výroby."
       },
       {
         "t": "p",
@@ -707,7 +711,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Tvar altánu má ladit s domem, ne s katalogovou představou „zahradní architektury“. K moderní [dřevostavbě](/drevostavby) sedí čistší linie a třeba falcovaná střecha. K chatě nebo [srubu](/srub) může být bližší výraznější tesařská konstrukce. Velikost, sklon střechy i výšku navrhujeme podle místa, ne podle jedné šablony."
+        "text": "Tvar altánu má ladit s domem, ne s katalogovou představou „zahradní architektury“. K moderní [dřevostavbě](/drevostavby) sedí čistší linie a třeba falcovaná střecha. K chatě nebo [chaty](/chaty/) může být bližší výraznější tesařská konstrukce. Velikost, sklon střechy i výšku navrhujeme podle místa, ne podle jedné šablony."
       },
       {
         "t": "p",
@@ -748,6 +752,10 @@ export const moreArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotku pozemku a pár slov o tom, jak má altán sloužit. Připravíme vám vizualizaci na míru. Stavíme v Brně a na jižní Moravě, jinde po domluvě. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Konkrétní provedení najdete u [dřevěných altánů na zakázku](/altany/)."
       }
     ]
   },
@@ -826,6 +834,10 @@ export const moreArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotku terasy nebo domu a napište, jestli hledáte spíš stálý přístřešek, nebo proměnlivé stínění. Připravíme vám návrh na míru pro Brno nebo jižní Moravu a ukážeme ho ve vizualizaci ještě před výrobou. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Nejdřív se podívejte na [přehled pergol](/pergoly/) a na [bioklimatické pergoly](/bioklimaticke-pergoly/)."
       }
     ]
   },
@@ -918,8 +930,8 @@ export const moreArticles: Article[] = [
   {
     "slug": "priprava-chaty-a-drevostavby-na-zimu",
     "title": "Jak připravit chatu na zimu | DRAXOR",
-    "description": "Jak před zimou zkontrolovat chatu, srub a dřevostavbu: střecha, dřevo, terasa, topení a větrání. Praktické rady od DRAXOR.",
-    "h1": "Jak připravit chatu, srub a dřevostavbu na zimu",
+    "description": "Jak před zimou zkontrolovat chatu, dřevěnou chatu a dřevostavbu: střecha, dřevo, terasa, topení a větrání. Praktické rady od DRAXOR.",
+    "h1": "Jak připravit chatu, dřevěnou chatu a dřevostavbu na zimu",
     "perex": "Než na jižní Moravu přijde trvalejší chlad, vyplatí se dřevěnou stavbu projít s klidem. Nejde o složitou zimní uzávěrku, ale o střechu, odvod vody, dřevěné povrchy, terasu a o to, jak bude interiér přes zimu vytápěný a větraný. Jinak vypadá péče u víkendové chaty, jinak u domu, ve kterém se bydlí.",
     "date": "2023-10-19",
     "lead": [
@@ -933,7 +945,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "U [dřevostavby](/drevostavby) i [A-frame chaty](/a-frame-chata) prohlédněte fasádu, zejména sokl a místa u terénu. U [srubu](/srub) věnujte pozornost venkovnímu dřevu na návětrné a jižní straně a stavu nátěru. Nemusíte na podzim vše přetírat. Máte ale vědět, jestli někde nátěr chybí a zatéká do spár. Drobnosti řešte, dokud počasí ještě sluší."
+        "text": "U [dřevostavby](/drevostavby) i [A-frame chaty](/a-frame-chata) prohlédněte fasádu, zejména sokl a místa u terénu. U [chaty](/chaty/) věnujte pozornost venkovnímu dřevu na návětrné a jižní straně a stavu nátěru. Nemusíte na podzim vše přetírat. Máte ale vědět, jestli někde nátěr chybí a zatéká do spár. Drobnosti řešte, dokud počasí ještě sluší."
       },
       {
         "t": "h2",
@@ -953,7 +965,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Pokud ve stavbě bydlíte, řešte spíš pravidelné větrání a stálý, přiměřený provoz vytápění, než extrémní výkyvy. Suchý, přetopený interiér dřevu také nesvědčí, zvlášť u pohledových trámů a srubových stěn. U srubu navíc platí, že konstrukce v prvních letech ještě pracuje; prudké změny klimatu v interiéru tomu neprospívají."
+        "text": "Pokud ve stavbě bydlíte, řešte spíš pravidelné větrání a stálý, přiměřený provoz vytápění, než extrémní výkyvy. Suchý, přetopený interiér dřevu také nesvědčí, zvlášť u pohledových trámů a dřevěného obkladu. U chaty navíc platí, že konstrukce v prvních letech ještě pracuje; prudké změny klimatu v interiéru tomu neprospívají."
       },
       {
         "t": "p",
@@ -965,7 +977,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Krb je v chatě a srubu skvělý základ pro chladné večery, ale není náhrada za bezpečně navržené vytápění celé stavby, pokud má sloužit celou zimu. Komín a spotřebič mají být v pořádku ještě před topnou sezonou."
+        "text": "Krb je v chatě a chaty skvělý základ pro chladné večery, ale není náhrada za bezpečně navržené vytápění celé stavby, pokud má sloužit celou zimu. Komín a spotřebič mají být v pořádku ještě před topnou sezonou."
       }
     ],
     "faqs": [
@@ -978,7 +990,7 @@ export const moreArticles: Article[] = [
         "a": "Úklid je základ, ale podívejte se i na odtok, spáry, kotvení a místa u domu. Právě detaily rozhodnou, v jakém stavu terasu na jaře najdete."
       },
       {
-        "q": "Kdy obnovit nátěr srubu nebo fasády?",
+        "q": "Kdy obnovit nátěr chaty nebo fasády?",
         "a": "Když je povrch poškozený a počasí ještě dovolí natírat suché dřevo. Pokud už prší a teploty padají, je rozumnější počkat na jaro, než nátěr aplikovat za nevhodných podmínek."
       }
     ],
@@ -989,7 +1001,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Pokud máte chatu, srub nebo dřevostavbu na jižní Moravě a chcete vědět, na co se před zimou zaměřit, ozvěte se. Probereme s vámi střechu, dřevěné povrchy, terasu i to, jak interiér přes zimu provozovat, podle toho, zda v objektu bydlíte, nebo ho navštěvujete občas. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+        "text": "Pokud máte chatu nebo dřevostavbu na jižní Moravě a chcete vědět, na co se před zimou zaměřit, ozvěte se. Probereme s vámi střechu, dřevěné povrchy, terasu i to, jak interiér přes zimu provozovat, podle toho, zda v objektu bydlíte, nebo ho navštěvujete občas. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
       }
     ]
   },
@@ -1069,27 +1081,27 @@ export const moreArticles: Article[] = [
   },
   {
     "slug": "srub-nebo-moderna-drevostavba",
-    "title": "Srub, nebo moderní dřevostavba? | DRAXOR",
-    "description": "Čím se liší srub z kulatiny od moderní panelové dřevostavby a který typ se hodí k vašemu pozemku. Srovnání od DRAXOR.",
-    "h1": "Srub, nebo moderní dřevostavba? Dvě různé cesty ze dřeva",
-    "perex": "Srub i dřevostavba jsou ze dřeva, ale chovají se jinak už od základů. Jeden typ stavíme z masivní kulatiny, druhý z přesného rámu a panelů. Výběr proto není o tom, co je „více dřevo“, ale o vzhledu, provozu a o tom, jaký pocit od domu nebo chaty čekáte.",
+    "title": "Dřevěná chata, nebo moderní dřevostavba? | DRAXOR",
+    "description": "Čím se liší dřevěná chata s obkladem od moderní panelové dřevostavby a který typ se hodí k vašemu pozemku. Srovnání od DRAXOR.",
+    "h1": "Dřevěná chata, nebo moderní dřevostavba? Dvě různé cesty ze dřeva",
+    "perex": "Dřevěná chata i dřevostavba jsou ze dřeva, ale chovají se jinak už od základů. Chatu stavíme v rámové konstrukci s dřevěným obkladem, dřevostavbu z přesného rámu a panelů. Výběr proto není o tom, co je „více dřevo“, ale o vzhledu, provozu a o tom, jaký pocit od domu nebo chaty čekáte.",
     "date": "2023-09-20",
     "lead": [
       {
         "t": "h2",
-        "text": "Srub: masivní dřevo, které zůstává vidět"
+        "text": "Dřevěná chata: rámová konstrukce a dřevěný obklad"
       },
       {
         "t": "p",
-        "text": "[Srub Harmonie](/srub) stavíme z masivní severské kulatiny. Stěny jsou samy o sobě konstrukcí i výrazem stavby. Uvnitř je cítit dřevo, typické je panoramatické prosklení, krb a krytá terasa. Model je kompaktní, kolem 50 m², a hodí se jako rekreační chata, víkendové útočiště i stylové ubytování. Dispozici i vybavení upravujeme individuálně."
+        "text": "[Dřevěné chaty s obkladem](/chaty/) stavíme v rámové konstrukci two-by-four. Stěnu tvoří skelet, izolace a fasáda z palubek. Rozměr, dispozici i obklad navrhujeme podle pozemku. Chata se hodí jako rekreační stavba, víkendové útočiště i zázemí pro hosty."
       },
       {
         "t": "p",
-        "text": "Masivní dřevo po stavbě ještě dosychá, proto srub v prvních letech mírně sesedá. Konstrukce s tím musí počítat od začátku, hlavně u oken, dveří a sloupů. Není to vada, ale vlastnost, kterou je potřeba navrhnout a vysvětlit. Venkovní povrch se ošetřuje a jednou ročně prohlíží, nejvíc na straně ke slunci a dešti."
+        "text": "Hranoly KVH a BSH jsou sušené a rozměrově klidnější než mokré řezivo. Fasádu je potřeba chránit nátěrem a pravidelně prohlížet, nejvíc na straně ke slunci a dešti."
       },
       {
         "t": "p",
-        "text": "Srub zvolíte, když chcete právě tenhle charakter: poctivé masivní dřevo, měkké hrany kulatiny a pocit, že stavba je ze dřeva skrz naskrz. Nemusí působit rustikálně za každou cenu; Harmonie ukazuje, že srub může být současný. Pořád je to ale jiný typ stavby než hladká, omítnutá nebo palubkami oděná dřevostavba."
+        "text": "Dřevěnou chatu zvolíte, když chcete rekreační stavbu s dřevěným obkladem a dispozicí podle pozemku. Pořád je to jiný typ stavby než větší dřevostavba určená k dlouhodobějšímu bydlení."
       },
       {
         "t": "h2",
@@ -1101,7 +1113,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Zvenku může dřevostavba vypadat velmi soudobě: [modřínová fasáda](/blog/modrin-a-sibirsky-modrin), falcovaná střecha, velké prosklení. Uvnitř nemusí být dřevo všude na očích, nebo naopak může zůstat v podhledech a detailech. Dispozice je volnější než u srubu z kulatiny a dům se hodí k celoročnímu bydlení stejně jako k větší chatě."
+        "text": "Zvenku může dřevostavba vypadat velmi soudobě: [modřínová fasáda](/blog/modrin-a-sibirsky-modrin), falcovaná střecha, velké prosklení. Uvnitř nemusí být dřevo všude na očích, nebo naopak může zůstat v podhledech a detailech. Dispozice je volnější než u menší chaty a dům se hodí k celoročnímu bydlení stejně jako k větší chatě."
       },
       {
         "t": "p",
@@ -1113,11 +1125,11 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Začněte od pocitu a od pozemku. Chcete vstoupit do prostoru, který voní kulatinou a má srubový charakter? Pak je bližší srub. Chcete dům se soudobou architekturou, panelovou přesností a volnější dispozicí? Pak dřevostavbu. Pokud hledáte výrazný, ale rámový typ rekreační stavby, může být třetí cestou [A-frame chata Alpin](/a-frame-chata)."
+        "text": "Začněte od pocitu a od pozemku. Chcete rekreační stavbu s dřevěným obkladem a dispozicí podle pozemku? Pak je bližší dřevěná chata. Chcete dům se soudobou architekturou, panelovou přesností a volnější dispozicí? Pak dřevostavbu. Pokud hledáte výrazný, ale rámový typ rekreační stavby, může být třetí cestou [A-frame chata Alpin](/a-frame-chata)."
       },
       {
         "t": "p",
-        "text": "Na jižní Moravě oba typy obstojí, pokud návrh počítá se sluncem, se zakládáním v terénu a s tím, jak budete stavbu opravdu používat. Srub je silnější výpověď, dřevostavba umí být tišší a volnější v dispozici. Ani jeden typ není automaticky „teplejší“ nebo „bezúdržbový“. Rozhoduje návrh, provedení a péče o venkovní dřevo."
+        "text": "Na jižní Moravě oba typy obstojí, pokud návrh počítá se sluncem, se zakládáním v terénu a s tím, jak budete stavbu opravdu používat. Dřevěná chata s přiznaným dřevem je silnější výpověď, dřevostavba umí být tišší a volnější v dispozici. Ani jeden typ není automaticky „teplejší“ nebo „bezúdržbový“. Rozhoduje návrh, provedení a péče o venkovní dřevo."
       },
       {
         "t": "p",
@@ -1126,12 +1138,12 @@ export const moreArticles: Article[] = [
     ],
     "faqs": [
       {
-        "q": "Je srub méně vhodný k celoročnímu bydlení?",
-        "a": "Ne nutně. Závisí to na projektu, na vytápění a na tom, jak stavbu chcete používat. Srub Harmonie je kompaktní a často slouží k rekreaci, ale využití se navrhuje individuálně."
+        "q": "Je dřevěná chata méně vhodná k celoročnímu bydlení?",
+        "a": "Ne nutně. Závisí to na projektu, na vytápění a na tom, jak stavbu chcete používat. Skladbu stěny volíme podle toho, zda má chata sloužit sezonně, nebo i v chladnějších měsících."
       },
       {
-        "q": "Sesedá i dřevostavba jako srub?",
-        "a": "Výrazně méně. KVH a BSH se dodávají vysušené a rozměrově stálé. Srub z kulatiny se v prvních letech chová jinak a návrh s tím musí počítat."
+        "q": "Sesedá dřevostavba stejně jako chata?",
+        "a": "Rámová konstrukce z KVH a BSH je rozměrově stálejší. Návrh s pohybem dřeva počítá u obou typů, ale v jiném rozsahu."
       },
       {
         "q": "Lze oba typy postavit na stejném pozemku?",
@@ -1141,7 +1153,7 @@ export const moreArticles: Article[] = [
     "closing": [
       {
         "t": "h2",
-        "text": "Chcete porovnat srub a dřevostavbu na svém pozemku?"
+        "text": "Chcete porovnat dřevěnou chatu a dřevostavbu na svém pozemku?"
       },
       {
         "t": "p",
@@ -1187,7 +1199,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "I když se hrubá stavba posune, podzim je výborný na návrh, zaměření, vizualizace a přípravu výroby. U [A-frame chaty](/a-frame-chata), [srubu](/srub) i dřevostavby lze přes zimu dořešit dispozici, materiál fasády, [terasu](/terasy) a případné stínění. Na jaře se pak nevychází z čistého stolu."
+        "text": "I když se hrubá stavba posune, podzim je výborný na návrh, zaměření, vizualizace a přípravu výroby. U [A-frame chaty](/a-frame-chata), [chaty](/chaty/) i dřevostavby lze přes zimu dořešit dispozici, materiál fasády, [terasu](/terasy) a případné stínění. Na jaře se pak nevychází z čistého stolu."
       },
       {
         "t": "p",
@@ -1261,11 +1273,11 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "h2",
-        "text": "Chata, srub a dřevostavba"
+        "text": "Chata a dřevostavba"
       },
       {
         "t": "p",
-        "text": "U [A-frame chaty](/a-frame-chata), [srubu](/srub) a [dřevostavby](/drevostavby) je potřeba počítat s tím, že stavba obvykle vyžaduje projektovou dokumentaci a jednání se stavebním úřadem. Přesný postup závisí na velikosti, na tom, zda má jít o rekreaci, nebo o bydlení, a na podmínkách pozemku. Některé stavby lze projednat jednodušším postupem, jiné povolení vyžadují."
+        "text": "U [A-frame chaty](/a-frame-chata), [chaty](/chaty/) a [dřevostavby](/drevostavby) je potřeba počítat s tím, že stavba obvykle vyžaduje projektovou dokumentaci a jednání se stavebním úřadem. Přesný postup závisí na velikosti, na tom, zda má jít o rekreaci, nebo o bydlení, a na podmínkách pozemku. Některé stavby lze projednat jednodušším postupem, jiné povolení vyžadují."
       },
       {
         "t": "p",
@@ -1376,7 +1388,7 @@ export const moreArticles: Article[] = [
         "a": "Povrch lamel, zvlášť v tmavém odstínu, může být na dotek teplý. Právě natáčení ale umožní větrat a řídit stín, takže pobytová plocha nemusí být rozpálená jako otevřená terasa. Odstín a boční stínění lze zvolit podle místa."
       },
       {
-        "q": "Hodí se pergola i k dřevostavbě nebo srubu?",
+        "q": "Hodí se pergola i k dřevostavbě nebo chaty?",
         "a": "Ano. Kovovou konstrukci umíme sladit s dřevěnou terasou a fasádou barvou i proporcemi. Pergola má k domu patřit, ne působit jako cizí kus."
       }
     ],
@@ -1417,7 +1429,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Začněte od provozu. Odkud vycházíte s jídlem? Kam chcete sedět ráno a kam večer? Kde je soukromí vůči sousedům? U [dřevostavby](/drevostavby), [A-frame chaty](/a-frame-chata) i [srubu](/srub) k stavbě terasa patří téměř vždy. Nad ní u jižní a západní fasády často dává smysl pergola. Altán pak může sloužit jako druhé místo: u ohniště, u bazénu, nebo jako jídelna v klidnější části zahrady."
+        "text": "Začněte od provozu. Odkud vycházíte s jídlem? Kam chcete sedět ráno a kam večer? Kde je soukromí vůči sousedům? U [dřevostavby](/drevostavby), [A-frame chaty](/a-frame-chata) i [dřevěné chaty](/chaty/) k stavbě terasa patří téměř vždy. Nad ní u jižní a západní fasády často dává smysl pergola. Altán pak může sloužit jako druhé místo: u ohniště, u bazénu, nebo jako jídelna v klidnější části zahrady."
       },
       {
         "t": "p",
@@ -1560,7 +1572,7 @@ export const moreArticles: Article[] = [
     "title": "Základy pod dřevěné stavby | DRAXOR",
     "description": "Jaké základy dávají smysl pod altán, terasu, chatu i dřevostavbu: patky, zemní vruty, pasy a deska. Přehled z Brna od DRAXOR.",
     "h1": "Základy pod dřevěné stavby: patky, zemní vruty a pasy",
-    "perex": "Dřevěná stavba je jen tak stálá, jak stálý je její podklad. Jiný základ potřebuje altán v zahradě, jiný terasa u domu a jiný srub nebo dřevostavba. Vysvětlujeme, kdy se hodí betonové patky, zemní vruty, pasy nebo základová deska, a proč to nejde rozhodnout od stolu.",
+    "perex": "Dřevěná stavba je jen tak stálá, jak stálý je její podklad. Jiný základ potřebuje altán v zahradě, jiný terasa u domu a jiná dřevěná chata nebo dřevostavba. Vysvětlujeme, kdy se hodí betonové patky, zemní vruty, pasy nebo základová deska, a proč to nejde rozhodnout od stolu.",
     "date": "2023-04-05",
     "lead": [
       {
@@ -1605,7 +1617,7 @@ export const moreArticles: Article[] = [
       },
       {
         "t": "p",
-        "text": "Základové pasy a deska patří k těžším a větším stavbám. [Srub](/srub) potřebuje pevný a rovný podklad, obvykle desku nebo pasy. [Dřevostavba](/drevostavby) stojí nejčastěji na základové desce, která musí být připravená před montáží panelů. U [A-frame chaty](/a-frame-chata) přichází v úvahu deska, patky i vruty podle terénu a velikosti."
+        "text": "Základové pasy a deska patří k těžším a větším stavbám. [Dřevěná chata](/chaty/) potřebuje pevný a rovný podklad, obvykle desku nebo pasy. [Dřevostavba](/drevostavby) stojí nejčastěji na základové desce, která musí být připravená před montáží panelů. U [A-frame chaty](/a-frame-chata) přichází v úvahu deska, patky i vruty podle terénu a velikosti."
       },
       {
         "t": "p",
@@ -1623,7 +1635,7 @@ export const moreArticles: Article[] = [
     "faqs": [
       {
         "q": "Který typ základu je nejlepší?",
-        "a": "Žádný univerzálně. Patky a vruty se hodí spíš k menším stavbám a terasám, deska a pasy k domům, srubům a větším objektům. Rozhoduje podloží, velikost, zatížení a projekt."
+        "a": "Žádný univerzálně. Patky a vruty se hodí spíš k menším stavbám a terasám, deska a pasy k domům, chatám a větším objektům. Rozhoduje podloží, velikost, zatížení a projekt."
       },
       {
         "q": "Dají se zemní vruty použít všude?",
@@ -1642,6 +1654,10 @@ export const moreArticles: Article[] = [
       {
         "t": "p",
         "text": "Pošlete nám fotku pozemku a řekněte, co chcete stavět. Navrhneme řešení podle terénu v Brně nebo na jižní Moravě. Zavolejte na **+420 732 527 871** nebo vyplňte [poptávkový formulář](/#poptavka)."
+      },
+      {
+        "t": "p",
+        "text": "Jak na vrutech stavíme terasy a menší chaty, popisujeme v článku [zemní vruty pod terasu a chatu](/blog/zemni-vruty-terasa-a-chata/)."
       }
     ]
   }
