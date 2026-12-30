@@ -131,10 +131,10 @@ export const seo = {
     h1: "Blog DRAXOR: dřevěné chaty, terasy, pergoly a altány",
   },
   pergoly: {
-    title: "Pergoly Brno na míru – návrh a montáž | DRAXOR",
+    title: "Pergoly na míru Brno – dřevěné pergoly | DRAXOR",
     description:
-      "Pergoly na míru k domu, chatě i do zahrady. Prohlédněte si možnosti a realizace DRAXOR v Brně a Jihomoravském kraji a pošlete nezávaznou poptávku.",
-    h1: "Pergoly na míru v Brně a okolí",
+      "Dřevěné pergoly na míru k domu, chatě i do zahrady a přehled dalších možností. Brno a Jihomoravský kraj. Pošlete nezávaznou poptávku.",
+    h1: "Pergoly na míru: dřevěné pergoly k domu i do zahrady",
   },
   privacy: {
     title: "Zásady ochrany osobních údajů | DRAXOR",
@@ -281,13 +281,13 @@ export function buildLocalBusinessJsonLd(): Record<string, unknown> {
     url: `${siteConfig.siteUrl}/`,
     logo: `${siteConfig.siteUrl}/apple-touch-icon.png`,
     image: `${siteConfig.siteUrl}/og-image.jpg`,
-    telephone: siteConfig.phoneTel,
+    telephone: siteConfig.phoneDisplay,
     email: siteConfig.email,
     description:
       "DRAXOR z Brna staví dřevěné chaty s obkladem, terasy, pergoly a altány na zakázku v Brně a Jihomoravském kraji. Terasy a menší chaty staví také na zemních vrutech.",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Brno",
+      addressLocality: "Újezd u Brna",
       addressRegion: "Jihomoravský kraj",
       addressCountry: "CZ",
     },
@@ -343,14 +343,6 @@ export function buildLocalBusinessJsonLd(): Record<string, unknown> {
 
   if (!isPlaceholder(siteConfig.businessName)) {
     data.legalName = siteConfig.businessName;
-  }
-
-  if (!isPlaceholder(siteConfig.ico)) {
-    data.identifier = {
-      "@type": "PropertyValue",
-      name: "IČO",
-      value: siteConfig.ico,
-    };
   }
 
   return data;

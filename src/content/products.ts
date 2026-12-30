@@ -1,5 +1,6 @@
 import type { images } from "../image-manifest";
 import { productCopy, type CopyBlock } from "./product-bodies";
+import { aFrameSeo, podlahySeo, strechySeo } from "./seo10";
 
 export type ImageKey = keyof typeof images;
 export type Block = CopyBlock;
@@ -32,7 +33,8 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
     buildingType: "A-frame chata",
     eyebrow: "Chata se štítem",
     gallery: [
-      { image: "aframe", alt: "A-frame chata Alpin se strmým štítem a prosklením" },
+      { image: "aframe", alt: aFrameSeo.imageAlts[0] },
+      { image: "wood", alt: aFrameSeo.imageAlts[1] },
     ],
   },
   "/drevostavby": {
@@ -70,6 +72,23 @@ const extras: Record<string, Pick<ProductPageData, "buildingType" | "eyebrow" | 
       { image: "brushed", alt: "Kartáčovaný dřevěný povrch pro zahradní prvky na míru" },
       { image: "wood", alt: "Příprava dřevěné konstrukce" },
       { image: "timberHouse", alt: "Dřevěné napojení stavby na zahradu a terasu" },
+    ],
+  },
+  "/podlahy": {
+    buildingType: "Dřevěné podlahy",
+    eyebrow: "Interiér",
+    gallery: [
+      { image: "vizPodlahy", alt: podlahySeo.imageAlts[0] },
+      { image: "brushed", alt: podlahySeo.imageAlts[1] },
+    ],
+  },
+  "/strechy": {
+    buildingType: "Střechy",
+    eyebrow: "Exteriér",
+    gallery: [
+      { image: "vizStrechy", alt: strechySeo.imageAlts[0] },
+      { image: "vizPanely", alt: strechySeo.imageAlts[1] },
+      { image: "vizOplechovani", alt: strechySeo.imageAlts[2] },
     ],
   },
 };

@@ -338,12 +338,20 @@ if (jsonLd["@type"] !== "HomeAndConstructionBusiness" || jsonLd.name !== "DRAXOR
   console.error("JSON-LD musí být HomeAndConstructionBusiness se jménem DRAXOR.");
   process.exit(1);
 }
-if (jsonLd.legalName !== "Lukáš Musil" || jsonLd.identifier?.value !== "13999508") {
-  console.error("JSON-LD neobsahuje legalName nebo IČO.");
+if (jsonLd.legalName !== "Lukáš Musil") {
+  console.error("JSON-LD neobsahuje legalName.");
   process.exit(1);
 }
-if (jsonLd.address?.streetAddress || jsonLd.telephone !== "+420732527871") {
+if (jsonLd.identifier) {
+  console.error("JSON-LD nesmí obsahovat IČO.");
+  process.exit(1);
+}
+if (jsonLd.address?.streetAddress || jsonLd.telephone !== "+420 732 527 871") {
   console.error("JSON-LD nesmí mít ulici a musí mít telefon.");
+  process.exit(1);
+}
+if (jsonLd.address?.addressLocality !== "Újezd u Brna") {
+  console.error("JSON-LD musí mít addressLocality Újezd u Brna.");
   process.exit(1);
 }
 if (jsonLd.name !== "DRAXOR" || jsonLd["@id"] !== "https://draxor.cz/#business") {
@@ -378,7 +386,7 @@ for (const needle of [
   "Poptat moji chatu",
   'href="#poptavka"',
   "Dřevěné chaty s obkladem",
-  "Dřevěné chaty s obkladem na zakázku – Brno a okolí",
+  "Dřevěné chaty s obkladem 25, 40 a 60 m² na zakázku",
   "od 625 000 Kč",
   "Zavolat",
 ]) {
@@ -580,7 +588,7 @@ if (!fs.existsSync(path.join(root, "dist/CNAME"))) {
 
 const gardenHtml = fs.readFileSync(path.join(root, "dist/zahrada/index.html"), "utf8");
 const gardenWorkHtml = fs.readFileSync(path.join(root, "dist/zahradni-prace/index.html"), "utf8");
-for (const needle of ["Exteriér", "Pergoly", "Altány", "Střechy", "Terasová prkna", 'href="/altany/"', "Terasa, pergola a zahrada od jedné firmy", "Popsat svůj záměr", 'href="#poptavka"', "Zavolat", "Ilustrační vizualizace"]) {
+for (const needle of ["Exteriér", "Pergoly", "Altány", "Střechy", "Terasová prkna", 'href="/altany/"', "Zahrada a exteriér: přehled prvků k domu i chatě", "Popsat svůj záměr", 'href="#poptavka"', "Zavolat", "Ilustrační vizualizace"]) {
   if (!gardenHtml.includes(needle)) {
     console.error(`Stránka /zahrada neobsahuje: ${needle}`);
     process.exit(1);
@@ -732,13 +740,17 @@ if (!sitemap.includes("<loc>https://draxor.cz/pergoly/</loc>") || !sitemap.inclu
   process.exit(1);
 }
 const pergolyPage = fs.readFileSync(path.join(root, "dist/pergoly/index.html"), "utf8");
-if (!pergolyPage.includes("Pergoly na míru v Brně a okolí") || !pergolyPage.includes('href="/bioklimaticke-pergoly/"') || !pergolyPage.includes("Kovové konstrukce na pergoly") || !pergolyPage.includes('href="/#poptavka"')) {
+if (!pergolyPage.includes("Pergoly na míru: dřevěné pergoly k domu i do zahrady") || !pergolyPage.includes('href="/bioklimaticke-pergoly/"') || !pergolyPage.includes("kovová konstrukce") || !pergolyPage.includes('href="/#poptavka"')) {
   console.error("Stránka /pergoly/ nemá požadovaný obsah nebo odkazy.");
   process.exit(1);
 }
 const zemniHtml = fs.readFileSync(path.join(root, "dist/blog/zemni-vruty-terasa-a-chata/index.html"), "utf8");
-if (!zemniHtml.includes("Zemní vruty pod terasu a chatu: stavby DRAXOR v Brně a okolí") || zemniHtml.includes("[DOPL") || zemniHtml.includes("foto bude doplněno")) {
+if (!zemniHtml.includes("Zemní vruty pro terasu a chatu v Brně") || zemniHtml.includes("[DOPL") || zemniHtml.includes("foto bude doplněno")) {
   console.error("Článek o zemních vrutech nemá správné H1 nebo obsahuje zástupný text.");
+  process.exit(1);
+}
+if (!sitemap.includes("<loc>https://draxor.cz/podlahy/</loc>") || !sitemap.includes("<loc>https://draxor.cz/strechy/</loc>")) {
+  console.error("Sitemap musí obsahovat /podlahy/ a /strechy/.");
   process.exit(1);
 }
 if (!chaty.includes("/blog/zemni-vruty-terasa-a-chata/") || !terasyHtml.includes("/blog/zemni-vruty-terasa-a-chata/")) {

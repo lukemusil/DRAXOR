@@ -1,5 +1,6 @@
 import { images } from "../image-manifest";
 import type { ResponsiveAsset } from "../components/ResponsiveImage";
+import { zahradaSeoCopy } from "./seo10";
 
 export const gardenPath = "/zahrada";
 export const gardenWorkPath = "/zahradni-prace";
@@ -89,8 +90,7 @@ export const gardenItems: GardenItem[] = [
 ];
 
 export const gardenSeo = {
-  title: "Terasy, pergoly a altány Brno | DRAXOR",
-  description:
-    "Terasy, pergoly, altány a další dřevěné prvky do zahrady od jedné firmy. Navrhujeme a stavíme v Brně a celém Jihomoravském kraji.",
-  h1: "Terasa, pergola a zahrada od jedné firmy",
+  title: zahradaSeoCopy.title,
+  description: zahradaSeoCopy.description,
+  h1: zahradaSeoCopy.h1,
 } as const;

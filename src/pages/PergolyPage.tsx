@@ -1,101 +1,72 @@
 import { InquiryForm } from "../components/InquiryForm";
-import { pageHref } from "../site.config";
+import { ResponsiveImage } from "../components/ResponsiveImage";
+import { RichText } from "../components/RichText";
+import { faqsFromSeo, linkSentence, pergolySeo } from "../content/seo10";
+import { images } from "../image-manifest";
+
+const gallery = [
+  { image: images.vizPergoly, alt: pergolySeo.imageAlts[0] },
+  { image: images.pergola, alt: pergolySeo.imageAlts[1] },
+  { image: images.vizTerasovaPrkna, alt: pergolySeo.imageAlts[2] },
+];
 
 export function PergolyPage() {
+  const faqs = faqsFromSeo(pergolySeo.faqs);
+
   return (
     <>
       <article className="pt-32 pb-16">
         <div className="container mx-auto max-w-3xl px-6">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">Pergoly</p>
           <h1 className="mb-6 font-headline text-4xl font-bold tracking-tight text-[#fbf8f5] md:text-5xl">
-            Pergoly na míru v Brně a okolí
+            {pergolySeo.h1}
           </h1>
-          <p className="text-base font-light leading-relaxed text-[#d6cec3]">
-            Navrhujeme a stavíme pergoly na míru k domu, chatě i do zahrady v Brně a v Jihomoravském kraji.
-            Rozměr, umístění i napojení na terasu řešíme podle místa.
-          </p>
 
-          <h2 className="mt-12 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
-            Jakou pergolu postavíme
-          </h2>
-          <p className="mt-5 text-base font-light leading-relaxed text-[#d6cec3]">
-            Stavíme dřevěné pergoly i hliníkové{" "}
-            <a href={pageHref("/bioklimaticke-pergoly")} className="text-[#d8a876] underline underline-offset-4">
-              bioklimatické pergoly
-            </a>{" "}
-            s natáčecími lamelami. Nosnou část může tvořit také{" "}
-            <a href="/?typ=Kovové konstrukce na pergoly#poptavka" className="text-[#d8a876] underline underline-offset-4">
-              kovová konstrukce na pergoly
-            </a>
-            . Materiál a provedení volíme podle místa a podle toho, jak má pergola sloužit.
-          </p>
+          {pergolySeo.sections.map((section) => (
+            <section key={section.h2}>
+              <h2 className="mt-12 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
+                {section.h2}
+              </h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="mt-5 text-base font-light leading-relaxed text-[#d6cec3]">
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+          ))}
 
-          <h2 className="mt-12 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
-            Pergola k domu, k chatě nebo samostatně v zahradě
-          </h2>
-          <p className="mt-5 text-base font-light leading-relaxed text-[#d6cec3]">
-            Pergola může stát u domu, u chaty, nebo samostatně v zahradě. Rozměry a umístění navrhneme podle
-            pozemku a podle toho, odkud chcete mít stín a kam má vést posezení.
-          </p>
-
-          <h2 className="mt-12 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
-            Pergola s terasou
-          </h2>
-          <p className="mt-5 text-base font-light leading-relaxed text-[#d6cec3]">
-            Pokud k pergole patří i terasa, navrhneme obě části společně. Více o dřevěných a WPC terasách je na
-            stránce{" "}
-            <a href={pageHref("/terasy")} className="text-[#d8a876] underline underline-offset-4">
-              terasy na míru
-            </a>
-            .
-          </p>
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {gallery.map((item) => (
+              <div key={item.alt} className="overflow-hidden rounded-lg border border-[#221c16] bg-[#0c0c0c]">
+                <ResponsiveImage
+                  image={item.image}
+                  alt={item.alt}
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
 
           <h2 className="mt-12 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
             Časté otázky
           </h2>
           <div className="mt-6 space-y-6">
-            <section>
-              <h3 className="mb-2 text-lg font-bold text-[#fbf8f5]">Kam pergolu umístit?</h3>
-              <p className="text-sm font-light leading-relaxed text-[#d6cec3]">
-                K domu, k chatě, k terase, nebo samostatně v zahradě. Umístění volíme podle slunce, provozu a
-                pozemku.
-              </p>
-            </section>
-            <section>
-              <h3 className="mb-2 text-lg font-bold text-[#fbf8f5]">Dřevo, hliník, nebo kovová konstrukce?</h3>
-              <p className="text-sm font-light leading-relaxed text-[#d6cec3]">
-                Dřevěná pergola, hliníková bioklimatická pergola i kovová konstrukce mají jiné provedení.
-                Porovnáme je podle místa a podle toho, jak má pergola sloužit.
-              </p>
-            </section>
-            <section>
-              <h3 className="mb-2 text-lg font-bold text-[#fbf8f5]">Co poslat do poptávky?</h3>
-              <p className="text-sm font-light leading-relaxed text-[#d6cec3]">
-                Přibližný rozměr, obec, fotku místa a zda má pergola navazovat na terasu nebo na dům.
-              </p>
-            </section>
+            {faqs.map((faq) => (
+              <section key={faq.q}>
+                <h3 className="mb-2 text-lg font-bold text-[#fbf8f5]">{faq.q}</h3>
+                <p className="text-sm font-light leading-relaxed text-[#d6cec3]">{faq.a}</p>
+              </section>
+            ))}
           </div>
 
-          <h2 className="mt-12 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
-            Související služby
-          </h2>
-          <ul className="mt-5 space-y-3 text-base font-light text-[#d6cec3]">
-            <li>
-              <a href={pageHref("/bioklimaticke-pergoly")} className="text-[#d8a876] underline underline-offset-4">
-                Bioklimatické pergoly
-              </a>
-            </li>
-            <li>
-              <a href={pageHref("/terasy")} className="text-[#d8a876] underline underline-offset-4">
-                Terasy na míru
-              </a>
-            </li>
-            <li>
-              <a href={pageHref("/altany")} className="text-[#d8a876] underline underline-offset-4">
-                Dřevěné altány
-              </a>
-            </li>
-          </ul>
+          <div className="mt-12 space-y-4 text-base font-light leading-relaxed text-[#d6cec3]">
+            {pergolySeo.links.map((link) => (
+              <p key={link.sentence}>
+                <RichText text={linkSentence(link)} />
+              </p>
+            ))}
+          </div>
 
           <p className="mt-10">
             <a
@@ -110,7 +81,7 @@ export function PergolyPage() {
       <InquiryForm
         preferredType="Pergoly"
         heading="Poptat pergolu"
-        lead="Napište rozměr a umístění a popište nám místo. Cena na zakázku."
+        lead="Napište rozměr, umístění a přiložte popis místa. Cena na zakázku."
       />
     </>
   );

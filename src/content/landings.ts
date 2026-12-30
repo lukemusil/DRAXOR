@@ -1,4 +1,5 @@
 import type { ImageKey } from "./products";
+import { bioklimatickeSeo, chatySeo, faqsFromSeo, terasySeo, zahradaSeoCopy } from "./seo10";
 
 export const conversionPaths = ["/chaty", "/terasy", "/bioklimaticke-pergoly", "/zahrada"] as const;
 
@@ -36,7 +37,7 @@ export const processSteps = ["Konzultace", "Návrh", "Výroba", "Montáž"] as c
 export const chatyLanding: ProductLanding = {
   path: "/chaty",
   eyebrow: "Dřevěné chaty",
-  h1: "Dřevěné chaty s obkladem na zakázku – Brno a okolí",
+  h1: chatySeo.h1,
   subtitle: "25 m² od 625 000 Kč bez základů. Rozměr i dispozici upravíme. Brno a jižní Morava.",
   primaryCta: "Poptat moji chatu",
   inquiryType: "Dřevěná chata s obkladem",
@@ -105,13 +106,13 @@ export const chatyLanding: ProductLanding = {
 export const terasyLanding: ProductLanding = {
   path: "/terasy",
   eyebrow: "Terasy",
-  h1: "Dřevěné a WPC terasy na míru – Brno a jižní Morava",
+  h1: terasySeo.h1,
   subtitle: "Terasová prkna pro terasu u domu, chaty i kolem bazénu. Výběr a skladba podle místa, napojení na dům a zahradu.",
   primaryCta: "Poptat terasová prkna",
   inquiryType: "Terasová prkna",
   hero: {
     image: "vizTerasovaPrkna",
-    alt: "Ilustrační vizualizace terasy z dřevěných prken",
+    alt: terasySeo.imageAlts[0],
     caption: "Ilustrační vizualizace terasy z dřevěných prken",
   },
   why: [
@@ -124,8 +125,18 @@ export const terasyLanding: ProductLanding = {
   photos: [
     {
       image: "vizTerasovaPrkna",
-      alt: "Ilustrační vizualizace terasy z dřevěných prken",
+      alt: terasySeo.imageAlts[0],
       caption: "Ilustrační vizualizace terasy z dřevěných prken",
+    },
+    {
+      image: "timberHouse",
+      alt: terasySeo.imageAlts[1],
+      caption: "Ilustrační vizualizace terasy z WPC prken",
+    },
+    {
+      image: "vizTerasovaPrkna",
+      alt: terasySeo.imageAlts[2],
+      caption: "Ilustrační vizualizace terasového ochozu kolem bazénu",
     },
   ],
   materialVisible: [
@@ -139,21 +150,7 @@ export const terasyLanding: ProductLanding = {
     "U bazénu musí být plocha dobře odvodněná a navržená tak, aby dřevo nebo kompozit mohly vysychat.",
     "Spodní konstrukce se ukládá na stabilní podklad. Pod terasou má proudit vzduch a voda má kam odtéct.",
   ],
-  faqs: [
-    {
-      q: "Dřevo, nebo WPC?",
-      a: "Dřevo má přirozenou kresbu a potřebuje péči o povrch. WPC se neolejuje, ale vypadá jinak a tmavé odstíny se na slunci mohou víc zahřívat.",
-    },
-    { q: "Jak se o terasu starat?", a: "Modřín se pro udržení barvy olejuje. WPC stačí pravidelně zametat a mýt." },
-    {
-      q: "Hodí se terasa k bazénu?",
-      a: "Ano, dřevěná i WPC. Navrhneme ji tak, aby voda odtékala a materiál mohl vysychat.",
-    },
-    {
-      q: "Kolik bude stát?",
-      a: "Záleží na velikosti, materiálu a terénu. Pošlete přibližné rozměry a fotku místa.",
-    },
-  ],
+  faqs: faqsFromSeo(terasySeo.faqs),
   formTitle: "Poptat terasu",
   formLead: "Pošlete přibližné rozměry a fotku místa. Cena na zakázku.",
 };
@@ -161,7 +158,7 @@ export const terasyLanding: ProductLanding = {
 export const pergolyLanding: ProductLanding = {
   path: "/bioklimaticke-pergoly",
   eyebrow: "Pergoly",
-  h1: "Bioklimatické pergoly na míru – Brno a jižní Morava",
+  h1: bioklimatickeSeo.h1,
   subtitle: "Pergola na míru k domu, chatě nebo terase. Kryté posezení, které propojí dům se zahradou, navržené podle místa a způsobu užívání.",
   primaryCta: "Poptat pergolu",
   inquiryType: "Pergoly",
@@ -222,7 +219,7 @@ export const productLandings: Record<ProductLanding["path"], ProductLanding> = {
 export const gardenLanding = {
   path: "/zahrada" as const,
   eyebrow: "Exteriér",
-  h1: "Terasa, pergola a zahrada od jedné firmy",
+  h1: zahradaSeoCopy.h1,
   subtitle: "Střechy, pergoly, altány, terasová prkna, ploty a další prvky k domu, chatě i zahradě. Brno a okolí.",
   primaryCta: "Popsat svůj záměr",
   inquiryType: "Zahrada",

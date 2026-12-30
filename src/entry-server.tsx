@@ -8,6 +8,7 @@ import { gardenSeo } from "./content/garden";
 import { materialsSeo } from "./pages/MaterialsPage";
 import { processSeo } from "./pages/ProcessPage";
 import { htmlRoutes, resolvePage, sitemapPaths } from "./content/routes";
+import { faqsFromSeo, pergolySeo } from "./content/seo10";
 import {
   absolutePageUrl,
   analyticsHeadHtml,
@@ -76,6 +77,9 @@ const servicePages: Record<string, { name: string; serviceType: string }> = {
   "/drevostavby": { name: "Stavba dřevostaveb na míru", serviceType: "Dřevostavby" },
   "/zahradni-prace": { name: "Zahradní práce a dřevěné prvky", serviceType: "Zahradní práce" },
   "/akusticke-panely": { name: "Montáž dřevěných akustických panelů", serviceType: "Akustické panely" },
+  "/podlahy": { name: "Pokládka dřevěných podlah na míru", serviceType: "Dřevěné podlahy" },
+  "/strechy": { name: "Opravy střech a sendvičové panely", serviceType: "Střechy" },
+  "/zahrada": { name: "Zahrada a exteriér na míru", serviceType: "Zahrada a exteriér" },
 };
 
 export function documentMeta(url: string) {
@@ -161,23 +165,10 @@ export function documentMeta(url: string) {
         : page.kind === "pergoly"
           ? [
               buildServiceJsonLd({ path: "/pergoly", ...servicePages["/pergoly"] }),
-              faqJsonLd({
-                faqs: [
-                  {
-                    q: "Kam pergolu umístit?",
-                    a: "K domu, k chatě, k terase, nebo samostatně v zahradě. Umístění volíme podle slunce, provozu a pozemku.",
-                  },
-                  {
-                    q: "Dřevo, hliník, nebo kovová konstrukce?",
-                    a: "Dřevěná pergola, hliníková bioklimatická pergola i kovová konstrukce se liší provedením. Porovnáme je podle místa a podle toho, jak má pergola sloužit.",
-                  },
-                  {
-                    q: "Co poslat do poptávky?",
-                    a: "Přibližný rozměr, obec, fotku místa a zda má pergola navazovat na terasu nebo na dům.",
-                  },
-                ],
-              }),
+              faqJsonLd({ faqs: faqsFromSeo(pergolySeo.faqs) }),
             ]
+        : page.kind === "garden"
+          ? buildServiceJsonLd({ path: "/zahrada", ...servicePages["/zahrada"] })
         : product
           ? [
               ...(servicePages[product.path]

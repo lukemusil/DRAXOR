@@ -9,6 +9,8 @@ import { gardenItems, type GardenItem } from "../content/garden";
 import { gardenLanding } from "../content/landings";
 import { images } from "../image-manifest";
 import { pageHref, siteConfig } from "../site.config";
+import { linkSentence, zahradaSeoCopy } from "../content/seo10";
+import { RichText } from "../components/RichText";
 
 export function GardenCard({
   item,
@@ -154,6 +156,13 @@ export function GardenPage() {
             ))}
           </div>
           <p className="mt-8 text-sm font-semibold text-[#d8a876]">Cena na zakázku</p>
+          <div className="mt-8 space-y-4 text-base font-light leading-relaxed text-[#d6cec3]">
+            {zahradaSeoCopy.links.map((link) => (
+              <p key={link.sentence}>
+                <RichText text={linkSentence(link)} />
+              </p>
+            ))}
+          </div>
         </section>
       </article>
 

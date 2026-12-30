@@ -8,6 +8,8 @@ import { cabinCards, cabinPriceNote, cabinsPath, type CabinOffer } from "../cont
 import { catalogByCategory } from "../content/catalog";
 import { images } from "../image-manifest";
 import { pageHref } from "../site.config";
+import { homepageAframeLink, linkSentence } from "../content/seo10";
+import { RichText } from "./RichText";
 import { CarouselNav, InfiniteCarousel, type InfiniteCarouselHandle } from "./InfiniteCarousel";
 
 const homeStavbyCatalog = catalogByCategory("Stavby");
@@ -150,6 +152,9 @@ function HomeCabinOffers({ note }: { note: ReactNode }) {
         <a href={pageHref(cabinsPath)} className="text-[#d8a876] underline underline-offset-4 hover:text-[#f5eee6]">
           Všechny chaty →
         </a>
+      </p>
+      <p className="mt-4 text-sm font-light leading-relaxed text-[#b8aea2]">
+        <RichText text={linkSentence(homepageAframeLink)} />
       </p>
     </div>
   );

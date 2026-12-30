@@ -1,14 +1,16 @@
 import type { Article } from "./articles";
+import { zemniVrutySeo } from "./seo10";
 
 export const zemniVrutyArticle: Article = {
   slug: "zemni-vruty-terasa-a-chata",
-  title: "Zemní vruty pod terasu a chatu v Brně | DRAXOR",
-  description:
-    "DRAXOR staví terasy a menší dřevěné chaty na zemních vrutech v Brně a Jihomoravském kraji. Přečtěte si, kdy se vruty hodí a co připravit k poptávce.",
-  h1: "Zemní vruty pod terasu a chatu: stavby DRAXOR v Brně a okolí",
+  title: zemniVrutySeo.title,
+  description: zemniVrutySeo.description,
+  h1: zemniVrutySeo.h1,
   perex:
     "Hledáte informace o zemních vrutech a zvažujete, co na nich postavit? DRAXOR z Brna staví na zemních vrutech terasy i menší dřevěné domy a chaty s obkladem. V tomto článku vysvětlujeme, co jsou zemní vruty, kdy se nad nimi zamyslet a co si připravit, než nás kvůli stavbě v Brně nebo v Jihomoravském kraji kontaktujete.",
   date: "2026-12-30",
+  image: "wood",
+  imageAlt: zemniVrutySeo.imageAlt,
   lead: [
     { t: "h2", text: "Co jsou zemní vruty" },
     {
