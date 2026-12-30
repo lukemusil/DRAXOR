@@ -3,7 +3,8 @@ import { ResponsiveImage } from "./ResponsiveImage";
 import { CatalogCard } from "./CatalogCard";
 import { CabinPermitBenefit } from "./CabinPermitBenefit";
 import { CabinPermitNote } from "./CabinPermitNote";
-import { cabinOffers, cabinPriceNote, cabinsPath, type CabinOffer } from "../content/cabins";
+import { IllustrationBadge } from "./IllustrationBadge";
+import { cabinCards, cabinPriceNote, cabinsPath, type CabinOffer } from "../content/cabins";
 import { catalogByCategory } from "../content/catalog";
 import { images } from "../image-manifest";
 import { pageHref } from "../site.config";
@@ -31,7 +32,7 @@ function CabinCard({
       className="flex h-full flex-col border border-[#221c16] bg-[#0c0c0c] scroll-mt-28"
     >
       {placement === "home" ? (
-        <a href={detailsHref} className="block border-b border-[#221c16]">
+        <a href={detailsHref} className="relative block border-b border-[#221c16]">
           <ResponsiveImage
             image={images[cabin.image]}
             alt={cabin.imageAlt}
@@ -39,15 +40,17 @@ function CabinCard({
             decoding="async"
             className="aspect-[4/3] w-full object-cover"
           />
+          {cabin.illustration && <IllustrationBadge className="absolute bottom-5 left-5" />}
         </a>
       ) : (
-        <div className="border-b border-[#221c16]">
+        <div className="relative border-b border-[#221c16]">
           <ResponsiveImage
             image={images[cabin.image]}
             alt={cabin.imageAlt}
             sizes={imageSizes}
             className="aspect-[4/3] w-full object-cover"
           />
+          {cabin.illustration && <IllustrationBadge className="absolute bottom-5 left-5" />}
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
@@ -56,6 +59,9 @@ function CabinCard({
           <span className="px-2 text-[#8f8274]">/</span>
           {cabin.use}
         </p>
+        {cabin.variantLabel && (
+          <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-[#d8a876]">{cabin.variantLabel}</p>
+        )}
         <h3 className="mt-3 text-2xl font-bold font-headline uppercase tracking-tight text-[#fbf8f5]">
           {placement === "home" ? (
             <a href={detailsHref} className="hover:text-[#d8a876] transition-colors">
@@ -85,7 +91,7 @@ function CabinCard({
 function HomeCabinCarousel({ carouselRef }: { carouselRef: RefObject<InfiniteCarouselHandle | null> }) {
   return (
     <InfiniteCarousel ref={carouselRef} label="Dřevěné chaty" gapClassName="gap-6" gap="1.5rem">
-      {cabinOffers.map((cabin, index) => (
+      {cabinCards.map((cabin, index) => (
         <div key={cabin.anchor} className="h-full">
           <CabinCard cabin={cabin} placement="home" index={index} />
         </div>
@@ -110,7 +116,7 @@ function CabinCards({
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {cabinOffers.map((cabin, index) => (
+      {cabinCards.map((cabin, index) => (
         <div key={cabin.anchor} className="h-full">
           <CabinCard cabin={cabin} placement="page" index={index} />
         </div>

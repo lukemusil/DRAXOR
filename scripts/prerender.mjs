@@ -399,12 +399,25 @@ if (!chaty.includes("Podmínky k chatám a garáži") || !chaty.includes("Ilustr
   console.error("Stránka /chaty nemá podmínky k chatám a garáži nebo označení ilustrační vizualizace.");
   process.exit(1);
 }
+if (!chaty.includes("Moderní vizualizace") || !chaty.includes('id="chata-25-vizualizace"') || !chaty.includes("vizChata25")) {
+  console.error("Stránka /chaty nemá druhou sadu chat s moderní vizualizací.");
+  process.exit(1);
+}
+if (!chaty.includes("Garáž 60 m²") || !chaty.includes("Poptat garáž")) {
+  console.error("Stránka /chaty má mít garáž za kartami chat.");
+  process.exit(1);
+}
 const chatyLd = [...chaty.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((match) =>
   JSON.parse(match[1]),
 );
 const cabinProducts = chatyLd.filter((item) => item["@type"] === "Product");
 if (cabinProducts.length !== 3) {
   console.error(`Stránka /chaty má mít 3 Product JSON-LD, má ${cabinProducts.length}.`);
+  process.exit(1);
+}
+const cabinProductUrls = cabinProducts.map((item) => item.url);
+if (new Set(cabinProductUrls).size !== cabinProductUrls.length) {
+  console.error("Product JSON-LD chat má duplicitní URL.");
   process.exit(1);
 }
 const expectedBasic = [625000, 1000000, 1500000];
@@ -454,8 +467,8 @@ if (!home.includes("Garáž 60 m²") || !home.includes("Poptat garáž") || home
   console.error("Úvodní kategorie Stavby má mít garáž ve stejném posuvu jako chaty, bez další sekce.");
   process.exit(1);
 }
-if (chaty.includes("Garáž 60 m²") || chaty.includes("Poptat garáž")) {
-  console.error("Stránka /chaty nemá obsahovat garáž.");
+if (!home.includes("Moderní vizualizace") || !home.includes("vizChata25") || !home.includes("chata25-")) {
+  console.error("Úvodní sekce Stavby má mít původní fotky chat i moderní vizualizace.");
   process.exit(1);
 }
 if (home.includes("s DPH") || home.includes("highPrice")) {

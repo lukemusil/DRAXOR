@@ -22,6 +22,8 @@ export type CabinOffer = {
   yearRoundCzk: number;
   image: ImageKey;
   imageAlt: string;
+  variantLabel?: string;
+  illustration?: boolean;
 };
 
 function cabinPriceLabel(amount: number): string {
@@ -78,6 +80,37 @@ export const cabinOffers: CabinOffer[] = [
     image: "chata60",
     imageAlt: "Chata 60 m² s rámovou konstrukcí, obkladem z thermowoodových palubek a krytou terasou",
   },
+];
+
+const visualizationImages = {
+  "chata-25": {
+    image: "vizChata25" as const,
+    imageAlt: "Ilustrační vizualizace dřevěné chaty 25 m² s obkladem",
+  },
+  "chata-40": {
+    image: "vizChata40" as const,
+    imageAlt: "Ilustrační vizualizace dřevěné chaty 40 m² s obkladem",
+  },
+  "chata-60": {
+    image: "vizChata60" as const,
+    imageAlt: "Ilustrační vizualizace dřevěné chaty 60 m² s obkladem",
+  },
+};
+
+/** Karty na webu: nejdřív původní fotky, potom vizualizace. Schéma zůstává u tří chat. */
+export const cabinCards: CabinOffer[] = [
+  ...cabinOffers,
+  ...cabinOffers.map((cabin) => {
+    const visual = visualizationImages[cabin.anchor as keyof typeof visualizationImages];
+    return {
+      ...cabin,
+      anchor: `${cabin.anchor}-vizualizace`,
+      image: visual.image,
+      imageAlt: visual.imageAlt,
+      variantLabel: "Moderní vizualizace",
+      illustration: true,
+    };
+  }),
 ];
 
 function cabinImageUrl(image: ImageKey): string {
