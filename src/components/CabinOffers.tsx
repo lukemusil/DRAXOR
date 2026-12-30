@@ -3,7 +3,6 @@ import { ResponsiveImage } from "./ResponsiveImage";
 import { CatalogCard } from "./CatalogCard";
 import { CabinPermitBenefit } from "./CabinPermitBenefit";
 import { CabinPermitNote } from "./CabinPermitNote";
-import { IllustrationBadge } from "./IllustrationBadge";
 import { cabinOffers, cabinPriceNote, cabinsPath, type CabinOffer } from "../content/cabins";
 import { catalogByCategory } from "../content/catalog";
 import { images } from "../image-manifest";
@@ -32,7 +31,7 @@ function CabinCard({
       className="flex h-full flex-col border border-[#221c16] bg-[#0c0c0c] scroll-mt-28"
     >
       {placement === "home" ? (
-        <a href={detailsHref} className="relative block border-b border-[#221c16]">
+        <a href={detailsHref} className="block border-b border-[#221c16]">
           <ResponsiveImage
             image={images[cabin.image]}
             alt={cabin.imageAlt}
@@ -40,17 +39,15 @@ function CabinCard({
             decoding="async"
             className="aspect-[4/3] w-full object-cover"
           />
-          <IllustrationBadge className="absolute bottom-5 left-5" />
         </a>
       ) : (
-        <div className="relative border-b border-[#221c16]">
+        <div className="border-b border-[#221c16]">
           <ResponsiveImage
             image={images[cabin.image]}
             alt={cabin.imageAlt}
             sizes={imageSizes}
             className="aspect-[4/3] w-full object-cover"
           />
-          <IllustrationBadge className="absolute bottom-5 left-5" />
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
