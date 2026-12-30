@@ -206,7 +206,8 @@ const required = [
   ["úvod", home, "Ocelová zábradlí"],
   ["úvod", home, "Brány a vrata"],
   ["úvod", home, "Kovové konstrukce na pergoly"],
-  ["úvod", home, "Stavby s dřevěným obkladem"],
+  ["úvod", home, "Chaty a garáže s dřevěným obkladem"],
+  ["úvod", home, "Chaty 25, 40 a 60 m² stavíme podle vašeho pozemku. Při splnění podmínek stavebního zákona je lze postavit bez stavebního povolení, což ušetří čas i náklady na projekt a povolování."],
   ["úvod", home, "Zemní vruty"],
   ["úvod", home, "Poptat zemní vruty"],
   ["úvod", home, "Zemní vruty jako základ pro chaty, pergoly, terasy, altány i ploty. Řešení navrhneme podle pozemku a stavby."],
@@ -380,6 +381,10 @@ for (const needle of [
 }
 if (chaty.includes("s DPH") || chaty.includes("highPrice")) {
   console.error("Stránka /chaty nesmí uvádět cenu s DPH ani horní cenu.");
+  process.exit(1);
+}
+if (!chaty.includes("Chaty 25, 40 a 60 m² stavíme podle vašeho pozemku. Při splnění podmínek stavebního zákona je lze postavit bez stavebního povolení, což ušetří čas i náklady na projekt a povolování.")) {
+  console.error("Stránka /chaty nemá zvýrazněnou větu o povolení.");
   process.exit(1);
 }
 if (!chaty.includes("Podmínky k chatám a garáži") || !chaty.includes("Ilustrační vizualizace")) {

@@ -1,6 +1,7 @@
 import { useRef, type ReactNode, type RefObject } from "react";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { CatalogCard } from "./CatalogCard";
+import { CabinPermitBenefit } from "./CabinPermitBenefit";
 import { CabinPermitNote } from "./CabinPermitNote";
 import { IllustrationBadge } from "./IllustrationBadge";
 import { cabinOffers, cabinPriceNote, cabinsPath, type CabinOffer } from "../content/cabins";
@@ -132,8 +133,9 @@ function HomeCabinOffers({ note }: { note: ReactNode }) {
         <div className="max-w-3xl">
           <span className="text-xs uppercase tracking-[0.2em] text-[#d8a876] font-bold block mb-2">Stavby</span>
           <h3 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-headline uppercase text-[#fbf8f5]">
-            Stavby s dřevěným obkladem
+            Chaty a garáže s dřevěným obkladem
           </h3>
+          <CabinPermitBenefit className="mb-4" />
           <p className="text-[#b8aea2] text-base md:text-lg font-light leading-relaxed">
             Stavíme jakoukoliv chatu na zakázku v rámové konstrukci two-by-four s dřevěným obkladem Thermowood. Rozměry 25 m², 40 m² a 60 m² jsou orientační příklady.
           </p>

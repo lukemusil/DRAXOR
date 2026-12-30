@@ -5,6 +5,7 @@ import { articlesForProduct } from "../content/articles";
 import { cabinOffers, cabinPriceNote } from "../content/cabins";
 import { catalogById } from "../content/catalog";
 import { CatalogCard } from "../components/CatalogCard";
+import { CabinPermitBenefit } from "../components/CabinPermitBenefit";
 import { CabinPermitNote } from "../components/CabinPermitNote";
 import { IllustrationBadge } from "../components/IllustrationBadge";
 import {
@@ -139,6 +140,7 @@ export function ConversionLanding({ landing }: { landing: ProductLanding }) {
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#d8a876]">{landing.eyebrow}</p>
               <h1 className="font-headline text-4xl font-bold tracking-tight text-[#fbf8f5] md:text-5xl">{landing.h1}</h1>
               <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-[#d6cec3]">{landing.subtitle}</p>
+              {landing.path === "/chaty" && <CabinPermitBenefit className="mt-5" />}
               <HeroCtas primaryCta={landing.primaryCta} />
             </div>
             <figure className="border border-[#221c16] bg-[#0c0c0c]">

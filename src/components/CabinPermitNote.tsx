@@ -1,8 +1,8 @@
-import { cabinGarageApprovedNote, cabinGaragePermitNote } from "../content/assortment";
+import { cabinGarageApprovedNote, cabinGaragePermitNote, cabinPermitNoteId } from "../content/assortment";
 
 export function CabinPermitNote() {
   return (
-    <details className="mt-8 max-w-3xl border border-[#221c16] bg-[#0c0c0c]">
+    <details id={cabinPermitNoteId} className="mt-8 max-w-3xl scroll-mt-28 border border-[#221c16] bg-[#0c0c0c]">
       <summary className="cursor-pointer px-5 py-4 text-sm font-bold uppercase tracking-wider text-[#d8a876]">
         Podmínky k chatám a garáži
       </summary>
