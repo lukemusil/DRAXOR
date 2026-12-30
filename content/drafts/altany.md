@@ -26,7 +26,7 @@ Stavíme z kvalitního severského dřeva: borovice, modřínu a severského smr
 
 ## Střecha a detaily
 
-Střecha rozhoduje o tom, jak bude altán vypadat i jak dlouho vydrží. Altán můžeme zastřešit například moderní falcovanou plechovou krytinou, která je odolná a k dřevu se skvěle hodí. Krytinu ale vždy vybíráme podle projektu a vašich představ. Stejnou péči věnujeme i detailům, jako je kotvení sloupů, okapy nebo napojení na terasu.
+Na střeše záleží, jak bude altán vypadat i jak dlouho vydrží. Zastřešit ho můžeme třeba moderní falcovanou plechovou krytinou, která je odolná a k dřevu se dobře hodí. Krytinu ale vždy vybíráme podle projektu a vašich představ. Stejnou péči věnujeme i detailům, jako je kotvení sloupů, okapy nebo napojení na terasu.
 
 ## Altán, terasa a pergola v jednom návrhu
 

@@ -121,7 +121,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Alpin je ikonická architektura na kompaktní ploše kolem 50 m². Do malého půdorysu jsme vtěsnali všechno, co dělá z chaty místo, kam se chcete vracet:"
+        "text": "Alpin má typický tvar áčkové chaty a kompaktní plochu kolem 50 m². Do malého půdorysu jsme dostali všechno, kvůli čemu se na chatu rádi vracíte:"
       },
       {
         "t": "ul",
@@ -142,7 +142,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Dobrá chata není jen střecha nad hlavou. Má mít správné proporce, poctivé materiály a čisté detaily, které vydrží. Proto ke každé A-frame chatě připravujeme individuální 3D návrh podle vašich představ a konkrétního pozemku. Ještě před stavbou tak přesně uvidíte, jak bude chata vypadat, kam bude mířit prosklený štít a jak se usadí do terénu."
+        "text": "Dobrá chata není jen střecha nad hlavou. Má mít správné proporce, poctivé materiály a čisté detaily, které vydrží. Proto ke každé A-frame chatě připravujeme 3D návrh podle vašich představ a konkrétního pozemku. Ještě před stavbou tak přesně uvidíte, jak bude chata vypadat, kam bude koukat prosklený štít a jak si sedne do terénu."
       },
       {
         "t": "p",
@@ -223,7 +223,7 @@ export const productCopy: ProductCopy[] = [
     "lead": [
       {
         "t": "p",
-        "text": "Dřevostavba může být krásná, úsporná a postavená s precizností, kterou je vidět i cítit. Stavíme zakázkové nízkoenergetické dřevostavby s čistou architekturou: falcovanou střechou, modřínovou fasádou a velkoformátovým prosklením. Pro klienty v Brně a v celém Jihomoravském kraji."
+        "text": "Dřevostavba může být krásná, úsporná a poctivě, přesně postavená. Stavíme na zakázku nízkoenergetické dřevostavby s čistou architekturou: falcovanou střechou, modřínovou fasádou a velkoformátovým prosklením. Pro klienty v Brně a v celém Jihomoravském kraji."
       },
       {
         "t": "h2",
@@ -256,7 +256,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "O tom, jak se v dřevostavbě bude žít, nerozhoduje jen fasáda. Rozhodují vrstvy, které po dokončení nikdo neuvidí. Proto si na nich dáváme nejvíc záležet:"
+        "text": "O tom, jak se v dřevostavbě bude žít, nerozhoduje jen fasáda. Důležité jsou vrstvy, které po dokončení nikdo neuvidí. Proto si na nich dáváme nejvíc záležet:"
       },
       {
         "t": "ul",
@@ -475,7 +475,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Střecha rozhoduje o tom, jak bude altán vypadat i jak dlouho vydrží. Altán můžeme zastřešit například moderní falcovanou plechovou krytinou, která je odolná a k dřevu se skvěle hodí. Krytinu ale vždy vybíráme podle projektu a vašich představ. Stejnou péči věnujeme i detailům, jako je kotvení sloupů, okapy nebo napojení na terasu."
+        "text": "Na střeše záleží, jak bude altán vypadat i jak dlouho vydrží. Zastřešit ho můžeme třeba moderní falcovanou plechovou krytinou, která je odolná a k dřevu se dobře hodí. Krytinu ale vždy vybíráme podle projektu a vašich představ. Stejnou péči věnujeme i detailům, jako je kotvení sloupů, okapy nebo napojení na terasu."
       },
       {
         "t": "h2",
@@ -693,7 +693,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Je dobré vědět, co panely umí a co ne. Zlepšují akustiku uvnitř místnosti. Nejsou to zvuková izolace proti hluku od sousedů nebo z ulice."
+        "text": "Je dobré vědět, co panely umí a co ne. Zlepšují akustiku uvnitř místnosti. Jako zvuková izolace proti hluku od sousedů nebo z ulice ale neslouží."
       },
       {
         "t": "h2",
@@ -714,7 +714,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Akustické panely nejsou jen technické řešení. Svislé dřevěné lamely dávají stěně rytmus, hloubku a teplo, které jiný materiál nenabídne. Nabízíme například dubové lamely a kartáčované povrchy, které zvýrazní přirozenou texturu a kresbu dřeva."
+        "text": "Akustické panely nejsou jen technická věc. Svislé dřevěné lamely dávají stěně rytmus, hloubku a teplo dřeva. Nabízíme například dubové lamely a kartáčované povrchy, které zvýrazní přirozenou texturu a kresbu dřeva."
       },
       {
         "t": "p",
@@ -765,7 +765,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "q": "Dají se panely namontovat i na strop?",
-        "a": "Možnosti montáže, ať na stěnu, nebo na strop, posoudíme podle projektu a prostoru. Rádi vám je ukážeme při konzultaci."
+        "a": "Montáž na stěnu i na strop posoudíme podle projektu a prostoru. Možnosti vám rádi ukážeme při konzultaci."
       },
       {
         "q": "Jak se o akustické panely starat?",
@@ -791,7 +791,7 @@ export const productCopy: ProductCopy[] = [
     "lead": [
       {
         "t": "p",
-        "text": "Zahrada často potřebuje víc než terasu, pergolu nebo altán. Děláme kompletaci zahradních prací: dřevěné prvky do zahrady na míru, drobné tesařské a zahradní stavby a úpravy okolí chaty či terasy. Působíme v Brně a okolí a v celém Jihomoravském kraji."
+        "text": "Zahrada často potřebuje víc než terasu, pergolu nebo altán. Děláme kompletní zahradní práce: dřevěné prvky do zahrady na míru, drobné tesařské a zahradní stavby a úpravy okolí chaty či terasy. Působíme v Brně a okolí a v celém Jihomoravském kraji."
       },
       {
         "t": "p",
@@ -803,7 +803,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Kompletaci zahradních prací vedeme jako jednu zakázku: od jednotlivých dřevěných prvků po úpravy okolí chaty, terasy nebo bazénu. Rozsah složíme podle pozemku, ať potřebujete jeden kus, nebo víc navazujících prací najednou."
+        "text": "Zahradní práce bereme jako jednu zakázku: od jednotlivých dřevěných prvků po úpravy okolí chaty, terasy nebo bazénu. Rozsah poskládáme podle pozemku, ať potřebujete jeden kus, nebo víc navazujících prací najednou."
       },
       {
         "t": "h2",
@@ -837,7 +837,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Na venkovní prvky volíme dřevo, které má v zahradě smysl, typicky severský smrk, borovici nebo modřín. Povrch můžeme nechat kartáčovat a ošetřit olejem. Konkrétní dřevinu, kotvení a ochranu proti vlhkosti navrhneme podle místa: jinak se chová prvek u terasy, jinak plot na hranici pozemku."
+        "text": "Na venkovní prvky vybíráme dřevo, které má v zahradě smysl, typicky severský smrk, borovici nebo modřín. Povrch můžeme vykartáčovat a ošetřit olejem. Konkrétní dřevinu, kotvení a ochranu proti vlhkosti navrhneme podle místa: jinak se chová prvek u terasy a jinak plot na hranici pozemku."
       },
       {
         "t": "h2",
@@ -858,7 +858,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "t": "p",
-        "text": "Sídlíme v Brně. Zahradní práce děláme v Brně a okolí a v Jihomoravském kraji. Jinde po domluvě, stačí napsat, kde pozemek leží."
+        "text": "Sídlíme v Brně. Zahradní práce děláme v Brně a okolí a v Jihomoravském kraji. Jinam přijedeme po domluvě, stačí napsat, kde pozemek je."
       }
     ],
     "faqs": [
@@ -868,7 +868,7 @@ export const productCopy: ProductCopy[] = [
       },
       {
         "q": "Jaká je cena zahradních prací?",
-        "a": "Cena na zakázku. Částku stanovíme podle rozsahu, materiálu, přístupu na pozemek a toho, co má být hotové. Číselný ceník u těchto prací neuvádíme."
+        "a": "Cena na zakázku. Částku určíme podle rozsahu, materiálu, přístupu na pozemek a toho, co má být hotové. Číselný ceník u těchto prací neuvádíme."
       },
       {
         "q": "Uděláte jen jeden prvek, třeba záhon nebo schody?",

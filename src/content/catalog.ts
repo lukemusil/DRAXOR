@@ -45,7 +45,7 @@ export const catalogProducts: CatalogProduct[] = [
     id: "garaz-60",
     title: "Garáž 60 m²",
     description:
-      "Garáž o ploše 60 m² vytvoří praktické zázemí u domu nebo chaty pro auto i uložení vybavení. Navrhneme ji podle vašeho pozemku a potřeb.",
+      "V garáži 60 m² u domu nebo chaty budete mít praktické zázemí pro auto i místo na vybavení. Navrhneme ji podle vašeho pozemku a potřeb.",
     extra: "Při splnění podmínek stavebního zákona lze tuto stavbu postavit bez stavebního povolení.",
     category: "Stavby",
     buildingType: "Garáž 60 m²",

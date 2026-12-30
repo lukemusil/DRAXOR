@@ -110,7 +110,7 @@ export function PergolyPage() {
       <InquiryForm
         preferredType="Pergoly"
         heading="Poptat pergolu"
-        lead="Napište rozměr, umístění a přiložte popis místa. Cena na zakázku."
+        lead="Napište rozměr a umístění a popište nám místo. Cena na zakázku."
       />
     </>
   );

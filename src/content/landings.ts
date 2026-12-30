@@ -78,7 +78,7 @@ export const chatyLanding: ProductLanding = {
     "Skladbu stěny a izolaci volíme podle toho, jestli chatu chcete na sezonu, nebo na celý rok.",
   ],
   materialDetails: [
-    "Nosné hranoly jsou smrk KVH nebo BSH: sušené, tříděné a rozměrově klidné. Rámová konstrukce drží stěny rovné a nechává místo na izolaci.",
+    "Nosné hranoly jsou smrk KVH nebo BSH: sušené, tříděné a rozměrově stálé. Rámová konstrukce drží stěny rovné a nechává místo na izolaci.",
     "Na fasádu se hodí thermowoodové palubky, tepelně upravené dřevo s klidnějším povrchem, nebo modřín. Konkrétní dřevinu volíme podle užívání a pozemku.",
     "Částky u příkladů platí pro základní provedení. Základová deska ani jiné základy v nich nejsou. Založení — patky, zemní vruty, nebo deska — záleží na terénu a podloží.",
     "Stavíme jakoukoliv chatu na zakázku. Uvedené rozměry 25 m², 40 m² a 60 m² jsou jen orientační příklady.",
@@ -99,7 +99,7 @@ export const chatyLanding: ProductLanding = {
     },
   ],
   formTitle: "Poptat moji chatu",
-  formLead: "Napište rozměr, pozemek a jak má chata sloužit. Ozveme se s nezávaznou nabídkou.",
+  formLead: "Napište nám rozměr, něco o pozemku a k čemu má chata sloužit. Ozveme se s nezávaznou nabídkou.",
 };
 
 export const terasyLanding: ProductLanding = {
@@ -210,7 +210,7 @@ export const pergolyLanding: ProductLanding = {
     },
   ],
   formTitle: "Poptat pergolu",
-  formLead: "Napište rozměr, umístění a přiložte popis místa. Cena na zakázku.",
+  formLead: "Napište rozměr a umístění a popište nám místo. Cena na zakázku.",
 };
 
 export const productLandings: Record<ProductLanding["path"], ProductLanding> = {
