@@ -727,6 +727,26 @@ if (sitemap.includes("https://draxor.cz/srub/") || sitemap.includes("https://dra
   console.error("Sitemap nesmí obsahovat /srub/.");
   process.exit(1);
 }
+const recenzeHtml = fs.readFileSync(path.join(root, "dist/recenze/index.html"), "utf8");
+if (
+  !recenzeHtml.includes("Děkujeme, že jste si vybrali DRAXOR") ||
+  !recenzeHtml.includes("Budeme rádi za vaše hodnocení.") ||
+  !recenzeHtml.includes("Ohodnotit na Seznamu") ||
+  !recenzeHtml.includes("https://www.firmy.cz/detail/14105998-draxor-ujezd-u-brna.html") ||
+  !recenzeHtml.includes('content="noindex, follow"') ||
+  recenzeHtml.includes("Ohodnotit na Googlu")
+) {
+  console.error("Stránka /recenze/ nemá požadovaný obsah, noindex, nebo skrývá prázdný odkaz na Google.");
+  process.exit(1);
+}
+if (sitemap.includes("/recenze")) {
+  console.error("Sitemap nesmí obsahovat /recenze/.");
+  process.exit(1);
+}
+if (home.includes("/recenze")) {
+  console.error("Úvod nesmí odkazovat na /recenze/.");
+  process.exit(1);
+}
 if (!sitemap.includes("<loc>https://draxor.cz/pergoly/</loc>") || !sitemap.includes("<loc>https://draxor.cz/blog/zemni-vruty-terasa-a-chata/</loc>")) {
   console.error("Sitemap musí obsahovat /pergoly/ a článek o zemních vrutech.");
   process.exit(1);
